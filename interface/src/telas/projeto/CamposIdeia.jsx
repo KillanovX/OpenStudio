@@ -1,22 +1,25 @@
 // PANDORA (versão gratuita) - Copyright (C) 2026 Suavi
 // SPDX-License-Identifier: LicenseRef-PANDORA-Gratuito
-import { Feather, Lightbulb, Sparkles } from "lucide-react";
+import { Feather, Lightbulb } from "lucide-react";
 import Segmentos from "./Segmentos.jsx";
 import { IDIOMAS, TIPOS } from "./dados.js";
 
 const OPCOES_TIPO = TIPOS.map(([v, rotulo, dica]) => ({ v, rotulo, dica }));
 
 // o miolo do cartão "A ideia": serve ao criar (sem projeto) e na etapa Ideia (grava ao sair de cada linha)
-export default function CamposIdeia({ v, mudar, sair = () => {}, canais, canaisErro, aoTentarCanais, tipo, aoTipo, ocupado, pedido, temaRef, nota, erroTema }) {
+// dobrar: público, tom, idioma, canal, capa e tipo ficam num "Mais detalhes" fechado (todos têm padrão)
+export default function CamposIdeia({ v, mudar, sair = () => {}, canais, canaisErro, aoTentarCanais, tipo, aoTipo, ocupado, pedido, temaRef, nota, erroTema, dobrar }) {
   const campo = k => ({ value: v[k] || "", onChange: ev => mudar(k, ev.target.value), onBlur: () => sair(k) });
+  const preenchidos = ["publico", "tom", "canal", "texto_capa"].filter(k => (v[k] || "").trim()).length + (tipo ? 1 : 0);
+  const Mais = dobrar ? "details" : "div";
   return (
     <>
       <div className="bloco-cab">
         <span className="bloco-ico"><Lightbulb className="ico" /></span>
-        <div className="bloco-tit"><h3 id="t-ideia">A ideia</h3><p>Nada roda ainda: o projeto nasce como rascunho e só produz quando você mandar.</p></div>
+        <div className="bloco-tit"><h3 id="t-ideia">A ideia</h3><p>{dobrar ? "O que o vídeo conta. O resto já vem no padrão." : "Nada roda ainda: o projeto nasce como rascunho e só produz quando você mandar."}</p></div>
       </div>
 
-      {pedido && (
+      {pedido && pedido.trim() !== (v.titulo || "").trim() && (
         <div className="pedido">
           <Feather className="ico ico-p" />
           <div><span className="rotulo">Pedido do vídeo</span><p>“{pedido}”</p></div>
@@ -30,11 +33,15 @@ export default function CamposIdeia({ v, mudar, sair = () => {}, canais, canaisE
             aria-invalid={!!erroTema} aria-describedby={erroTema ? "c-titulo-erro" : undefined} />
           {erroTema && <p id="c-titulo-erro" className="texto-p dica-erro">{erroTema}</p>}
         </div>
-        <div className="campo-bloco" data-fn="nv_angulo_publico_tom">
+        <div className={dobrar ? "campo-bloco campo-largo" : "campo-bloco"} data-fn="nv_angulo_publico_tom">
           <label className="rotulo" htmlFor="c-texto">Ângulo</label>
           <textarea className="campo proj-area" id="c-texto" rows={2} maxLength={2000} placeholder="o que você quer contar, em uma ou duas frases" {...campo("texto")} />
           <div className="contador"><span>{(v.texto || "").length}/2.000 caracteres</span></div>
         </div>
+      </div>
+      <Mais className={dobrar ? "mais-ideia" : "campos-resto"}>
+        {dobrar && <summary>Público, tom, idioma, canal e capa{preenchidos ? <span className="texto-3"> · {preenchidos} preenchido{preenchidos > 1 ? "s" : ""}</span> : <span className="texto-3"> · opcional</span>}</summary>}
+      <div className="campos">
         <div className="campo-bloco" data-fn="nv_angulo_publico_tom">
           <label className="rotulo" htmlFor="c-publico">Público</label>
           <input className="campo" id="c-publico" type="text" maxLength={120} placeholder="Ex.: geral, quem gosta de cães e de história" {...campo("publico")} />
@@ -43,11 +50,8 @@ export default function CamposIdeia({ v, mudar, sair = () => {}, canais, canaisE
           <label className="rotulo" htmlFor="c-tom">Tom</label>
           <div className="campo-com-bt">
             <input className="campo" id="c-tom" type="text" maxLength={160} placeholder="Ex.: documental, emocionante" {...campo("tom")} />
-            <button type="button" className="bt bt-pequeno" disabled aria-disabled="true" title="Ainda não existe no PANDORA">
-              <Sparkles className="ico ico-p" />Sugerir tom com IA<span className="selo selo-breve">em breve</span>
-            </button>
           </div>
-          <span className="campo-nota">Escreva do seu jeito. Na etapa Referência, a Pandora também lê o tom dos roteiros que você anexar.</span>
+          <span className="campo-nota">Escreva do seu jeito. Com referências, a Pandora também lê o tom dos roteiros que você anexar.</span>
         </div>
         <div className="campo-bloco" data-fn="nv_idioma">
           <label className="rotulo" htmlFor="c-idioma">Idioma do vídeo</label>
@@ -81,6 +85,7 @@ export default function CamposIdeia({ v, mudar, sair = () => {}, canais, canaisE
           <span className="campo-nota">Define a pré-produção (material e câmera); dá para mudar cada um depois.</span>
         </div>
       </div>
+      </Mais>
       {nota && <p className="sub-nota">{nota}</p>}
     </>
   );

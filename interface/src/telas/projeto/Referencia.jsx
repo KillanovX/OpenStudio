@@ -25,7 +25,8 @@ export default function Referencia({ params, ir }) {
   );
 }
 
-function Miolo({ p, id, ir, recarregar }) {
+// embutido: mora dentro da Ideia (o plano numa tela só), sem cabeçalho nem rodapé próprios
+export function Miolo({ p, id, ir, recarregar, embutido }) {
   const semMimico = useFora().includes("mimico");
   const avisar = useAvisar();
   const [ocupado, rodar] = useAcao(avisar);
@@ -44,20 +45,20 @@ function Miolo({ p, id, ir, recarregar }) {
   const ler = () => rodar("ler", async () => setJeito(await lerJeito(await fresca())));
   const semRef = sim => rodar("sem", async () => {
     await configurar(id, { sem_referencias: sim });
-    if (sim) ir("/p/" + U(id) + "/tamanho");
-    else { await recarregar(); avisar("As referências voltaram a valer neste roteiro."); }
+    await recarregar();
+    avisar(sim ? "Sem referências neste roteiro." : "As referências voltaram a valer neste roteiro.");
   });
 
   return (
     <div className="pp-tela">
-      <div className="pp-cab-tela">
+      {!embutido && <div className="pp-cab-tela">
         <div>
           <span className="rotulo">2 · Roteiros de referência</span>
           <h2 className="titulo-secao">Referências</h2>
           <p className="subtitulo">Traga até 3 roteiros que você gosta. A Pandora usa o jeito deles, nunca o texto.</p>
         </div>
         <span className="texto-p fila"><Info className="ico ico-p" />Opcional · dá para seguir sem</span>
-      </div>
+      </div>}
 
       <div className="pp-refs-grade">
         <section className="cartao" aria-label="Roteiros de referência">
@@ -85,7 +86,7 @@ function Miolo({ p, id, ir, recarregar }) {
                   <button type="button" disabled>Metade</button>
                   <button type="button" disabled>Tudo</button>
                 </div>
-                <span className="selo selo-breve">em breve</span>
+                <span className="selo selo-breve breve-marca">em breve</span>
               </div>
             </div>
             <p className="pp-aviso"><Info className="ico ico-p" />
@@ -110,16 +111,16 @@ function Miolo({ p, id, ir, recarregar }) {
               </button>
             ) : (
               <button type="button" className="bt bt-pequeno bt-fantasma" onClick={() => semRef(true)} disabled={!!ocupado} data-fn="nv_sem_referencias">
-                Seguir sem referências<ArrowRight className="ico ico-p" />
+                Não usar referências
               </button>
             )}
             <button type="button" className="bt bt-pequeno bt-fantasma" disabled aria-disabled="true">
-              <Sparkles className="ico ico-p" />Sugerir tom com IA sem referência<span className="selo selo-breve">em breve</span>
+              <Sparkles className="ico ico-p" />Sugerir tom com IA sem referência<span className="selo selo-breve breve-marca">em breve</span>
             </button>
             {/* na versão sem o Mímico o botão some: lá "em breve" seria promessa que não se cumpre */}
             {!semMimico && (
               <button type="button" className="bt bt-pequeno bt-fantasma" disabled aria-disabled="true">
-                <Layers className="ico ico-p" />Usar um estudo do Mímico<span className="selo selo-breve">em breve</span>
+                <Layers className="ico ico-p" />Usar um estudo do Mímico<span className="selo selo-breve breve-marca">em breve</span>
               </button>
             )}
           </nav>
@@ -129,12 +130,12 @@ function Miolo({ p, id, ir, recarregar }) {
         <RefJeito p={p} id={id} jeito={jeito} aoDescartar={() => setJeito(null)} rodar={rodar} ocupado={ocupado} recarregar={recarregar} avisar={avisar} />
       </div>
 
-      <footer className="pp-rodape">
+      {!embutido && <footer className="pp-rodape">
         {!e.animado && <a className="bt bt-pequeno bt-fantasma" href={hrefDe("/p/" + U(id) + "/motion")}>
-          <Palette className="ico ico-p" />Recomendar o estilo pela referência (na etapa Motion)
+          <Palette className="ico ico-p" />Recomendar o estilo pela referência (em Motion)
         </a>}
         <a className="bt bt-principal" href={hrefDe("/p/" + U(id) + "/tamanho")}>Seguir para o Tamanho<ArrowRight className="ico ico-p" /></a>
-      </footer>
+      </footer>}
 
       <AnimatePresence>
         {janela && (

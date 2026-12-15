@@ -37,23 +37,18 @@ import T34 from "./oraculo/Rotinas.jsx";
 import T35 from "./projeto/Abrir.jsx";
 import T36 from "./projeto/Entrega.jsx";
 import T37 from "./projeto/Ideia.jsx";
-import T38 from "./projeto/Material.jsx";
-import T39 from "./projeto/Motion.jsx";
-import T40 from "./projeto/NovoAnimado.jsx";
-import T41 from "./projeto/NovoLongo.jsx";
-import T42 from "./projeto/Previa.jsx";
-import T43 from "./projeto/Producao.jsx";
-import T44 from "./projeto/Referencia.jsx";
-import T45 from "./projeto/Roteiro.jsx";
-import T46 from "./projeto/Tamanho.jsx";
-import T47 from "./projeto/Voz.jsx";
-import T48 from "./projetos/Projetos.jsx";
-import T49 from "./vozes/AjustesMotor.jsx";
-import T50 from "./vozes/Biblioteca.jsx";
-import T51 from "./vozes/Favoritas.jsx";
-import T52 from "./vozes/Gerar.jsx";
-import T53 from "./vozes/Guia.jsx";
-import T54 from "./vozes/Historico.jsx";
+import T38 from "./projeto/NovoAnimado.jsx";
+import T39 from "./projeto/NovoLongo.jsx";
+import T40 from "./projeto/Previa.jsx";
+import T41 from "./projeto/Producao.jsx";
+import T42 from "./projeto/Roteiro.jsx";
+import T43 from "./projetos/Projetos.jsx";
+import T44 from "./vozes/AjustesMotor.jsx";
+import T45 from "./vozes/Biblioteca.jsx";
+import T46 from "./vozes/Favoritas.jsx";
+import T47 from "./vozes/Gerar.jsx";
+import T48 from "./vozes/Guia.jsx";
+import T49 from "./vozes/Historico.jsx";
 
 // endereço, componente e a cerca do CSS dele (classes e-<arquivo>, postas no <main> pelo App)
 export const ROTAS = [
@@ -79,8 +74,8 @@ export const ROTAS = [
   ["/inteligencia", T12, "e-cerebro"],
   ["/marlene", T3, "e-marlene"],
   ["/navegador", T21, "e-fila"],
-  ["/novo/animado", T40, "e-projeto"],
-  ["/novo/longo", T41, "e-projeto"],
+  ["/novo/animado", T38, "e-projeto"],
+  ["/novo/longo", T39, ""],
   ["/oraculo", T33, "e-oraculo e-oraculo-canais"],
   ["/oraculo/analise", T29, "e-oraculo-b"],
   ["/oraculo/calendario", T30, "e-oraculo e-oraculo-canais"],
@@ -93,24 +88,24 @@ export const ROTAS = [
   ["/p/:id/conversa", T15, "e-conversa-nova e-projeto"],
   ["/p/:id/direcao", T16, "e-direcao e-projeto"],
   ["/p/:id/entrega", T36, "e-projeto e-projeto-entrega"],
-  ["/p/:id/ideia", T37, "e-projeto"],
+  ["/p/:id/ideia", T37, "e-projeto e-projeto-plano"],
   ["/p/:id/linha", T24, "e-conversa-nova e-linha e-projeto"],
-  ["/p/:id/material", T38, "e-projeto e-projeto-plano"],
-  ["/p/:id/motion", T39, "e-projeto e-projeto-plano"],
-  ["/p/:id/previa", T42, "e-linha e-projeto e-projeto-producao"],
-  ["/p/:id/producao", T43, "e-linha e-projeto e-projeto-producao"],
-  ["/p/:id/referencia", T44, "e-projeto e-projeto-plano"],
-  ["/p/:id/roteiro", T45, "e-projeto e-projeto-roteiro"],
-  ["/p/:id/tamanho", T46, "e-projeto e-projeto-plano"],
-  ["/p/:id/voz", T47, "e-projeto e-projeto-voz"],
+  ["/p/:id/material", T37, "e-projeto e-projeto-plano"],
+  ["/p/:id/motion", T37, "e-projeto e-projeto-plano"],
+  ["/p/:id/previa", T40, "e-linha e-projeto e-projeto-producao"],
+  ["/p/:id/producao", T41, "e-linha e-projeto e-projeto-producao"],
+  ["/p/:id/referencia", T37, "e-projeto e-projeto-plano"],
+  ["/p/:id/roteiro", T42, "e-projeto e-projeto-roteiro e-projeto-voz"],
+  ["/p/:id/tamanho", T37, "e-projeto e-projeto-plano"],
+  ["/p/:id/voz", T42, "e-projeto e-projeto-roteiro e-projeto-voz"],
   ["/paga", T26, "e-mapa e-vitrine"],
   ["/primeira-abertura", T27, "e-mapa"],
-  ["/projetos", T48, "e-projetos"],
+  ["/projetos", T43, "e-projetos"],
   ["/turbo", T28, "e-mapa"],
-  ["/voz", T52, "e-vozes"],
-  ["/voz/ajustes", T49, "e-vozes-biblioteca"],
-  ["/voz/biblioteca", T50, "e-vozes-biblioteca"],
-  ["/voz/favoritas", T51, "e-vozes-biblioteca"],
-  ["/voz/guia", T53, "e-vozes"],
-  ["/voz/historico", T54, "e-vozes"],
+  ["/voz", T47, "e-vozes"],
+  ["/voz/ajustes", T44, "e-vozes-biblioteca"],
+  ["/voz/biblioteca", T45, "e-vozes-biblioteca"],
+  ["/voz/favoritas", T46, "e-vozes-biblioteca"],
+  ["/voz/guia", T48, "e-vozes"],
+  ["/voz/historico", T49, "e-vozes"],
 ];

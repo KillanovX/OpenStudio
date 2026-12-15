@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
 import { ChevronDown, RotateCcw } from "lucide-react";
 
-export const Breve = () => <span className="selo selo-breve">em breve</span>;
+export const Breve = () => <span className="selo selo-breve breve-marca">em breve</span>;
 
 // entrada em cascata curta; quem pediu menos movimento vê a lista parada
 export function useEntrada() {

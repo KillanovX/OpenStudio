@@ -3,27 +3,35 @@
 import { useEffect, useState } from "react";
 import { api } from "../../api.js";
 
-// as etapas do vídeo longo, na ordem da trilha (a mesma de P.ETAPAS_LONGO na tela atual)
-export const ETAPAS = [["ideia", "Ideia"], ["referencia", "Referência"], ["tamanho", "Tamanho"], ["motion", "Motion"], ["material", "Material"],
-  ["roteiro", "Roteiro"], ["voz", "Voz"], ["producao", "Produção"], ["entrega", "Entrega"]];
+// as etapas do vídeo longo, na ordem da trilha: as mesmas 3 fases do motor (preparar, cada bloco, fechar) e a entrega.
+// Referência, Tamanho, Motion e Material moram na Ideia (o plano); a Voz mora no Roteiro; o resto vira aba da Produção.
+export const ETAPAS = [["ideia", "Ideia"], ["roteiro", "Roteiro"], ["producao", "Produção"], ["entrega", "Entrega"]];
 // o resumo do que já foi feito olha só as etapas do plano (como ORDEM em longo.js)
 export const ORDEM_PLANO = ["ideia", "referencia", "tamanho", "motion", "material", "roteiro", "voz"];
 // telas que moram dentro de uma etapa da trilha
-export const TRILHA_DE = { previa: "producao", linha: "producao" };
-export const ROTULO_ETAPA = { ...Object.fromEntries(ETAPAS), previa: "Prévia", linha: "Linha do tempo", conversa: "Conversa" };
+export const TRILHA_DE = { referencia: "ideia", tamanho: "ideia", motion: "ideia", material: "ideia", voz: "roteiro",
+  previa: "producao", linha: "producao", audio: "producao", cenas: "producao", direcao: "producao" };
+export const ROTULO_ETAPA = { ...Object.fromEntries(ETAPAS), referencia: "Ideia", tamanho: "Ideia", motion: "Ideia", material: "Ideia", voz: "Roteiro",
+  previa: "Prévia", linha: "Linha do tempo", audio: "Áudio e legenda", conversa: "Conversa" };
+// as abas da Produção: as telas que antes ficavam soltas (o vídeo animado não tem cenas, direção nem linha do tempo)
+export const ABAS_PRODUCAO = [["producao", "Andamento"], ["previa", "Prévia"], ["cenas", "Cenas", 1], ["direcao", "Direção", 1],
+  ["audio", "Áudio e legenda"], ["linha", "Linha do tempo", 1]];
 
 // o capítulo do guia de cada etapa (o "Ver no guia" da faixa)
 export const CAP_DA_ETAPA = { ideia: "cap-inicio", referencia: "cap-inicio", tamanho: "cap-inicio", motion: "cap-inicio", material: "cap-inicio",
   roteiro: "cap-roteiro", voz: "cap-roteiro", producao: "cap-producao", previa: "cap-producao", linha: "cap-linha", entrega: "cap-entrega", conversa: "cap-comecar" };
 export const FAIXA = {
-  ideia: "monta o plano do vídeo, começando pela ideia. Nada roda ainda: o projeto nasce como rascunho.",
+  ideia: "o plano do vídeo numa tela só: a ideia, o tamanho e o jeito de produzir. Referências, motion e material já vêm no padrão; abra só o que quiser mudar. Nada roda ainda.",
   referencia: "anexa até 3 roteiros de referência. A Pandora usa o jeito deles, nunca o texto.",
   tamanho: "escolhe o tamanho do roteiro, em caracteres com espaços. Os minutos são estimativa.",
   motion: "escolhe o estilo de motion, o efeito e a câmera do vídeo.",
   material: "diz de que é feita cada cena. As partes somam sempre 100%.",
-  roteiro: "a Pandora escreve o roteiro com tudo o que você escolheu. Você lê, aprova ou pede mudança.",
+  roteiro: "a Pandora escreve o roteiro com tudo o que você escolheu. Você lê, aprova ou pede mudança, e escolhe quem narra logo abaixo.",
   voz: "escolhe quem narra e manda narrar o roteiro aprovado.",
-  producao: "acompanha a produção das cenas e a montagem do vídeo.",
+  producao: "acompanha a produção bloco a bloco. As abas abrem a prévia, as cenas, a direção, o áudio e a linha do tempo.",
+  cenas: "confira o que acompanha cada trecho da narração e troque a mídia que não gostou.",
+  direcao: "o storyboard: o que aparece em cada take, os guias de direção e o avatar.",
+  audio: "ajuste a música, os efeitos e a legenda antes da montagem final.",
   previa: "mostra os primeiros segundos do vídeo para você conferir antes de montar o resto.",
   linha: "mostra o vídeo cena por cena, na linha do tempo.",
   conversa: "a conversa com a Pandora só sobre este vídeo: peça mudanças, tire dúvidas, peça para conferir.",
@@ -43,9 +51,9 @@ export const etapaOk = (p, n) => (p.etapas || []).some(x => x.nome === n && x.st
 export const roteiroLiberado = p => !!(p.roteiro && p.roteiro.texto) && (!!(p.aprovacoes || {}).roteiro || (p.entrada || {}).revisao === "direto"
   || !!(p.entrada || {}).audio_importado || etapaOk(p, "voz"));
 
-export const MAT = [["video_real", "Vídeo real", "banco de vídeos da internet", "#6fcf97"], ["imagem_real", "Imagem real", "fotos de banco e de arquivo", "#4fa77a"],
-  ["video_gerado", "Vídeo gerado", "vídeo feito por IA", "#9563d1"], ["imagem_gerada", "Imagem gerada", "imagem feita por IA", "#b893ea"],
-  ["motion_inteiro", "Motion inteiro", "a cena inteira é motion", "#e6a43c"]];
+export const MAT = [["video_real", "Vídeo real", "banco de vídeos da internet", "#2f8a5b"], ["imagem_real", "Imagem real", "fotos de banco e de arquivo", "#1f6a45"],
+  ["video_gerado", "Vídeo gerado", "vídeo feito por IA", "#6b4fa8"], ["imagem_gerada", "Imagem gerada", "imagem feita por IA", "#8e74c4"],
+  ["motion_inteiro", "Motion inteiro", "a cena inteira é motion", "#b9761a"]];
 // as 8 famílias de estrutura do PANDORA, na mesma ordem do servidor (o índice é o que vai em "molde")
 export const MOLDES = ["investigação com revelações progressivas", "linha do tempo do começo ao fim", "contagem regressiva de itens",
   "ensaio com tese, objeções e conclusão", "história de um personagem com virada", "pergunta central respondida no fim",

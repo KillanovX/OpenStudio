@@ -2,11 +2,10 @@
 // SPDX-License-Identifier: LicenseRef-PANDORA-Gratuito
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotionConfig } from "motion/react";
-import { ArrowLeft, Coins, Search, SlidersHorizontal, Upload } from "lucide-react";
+import { Coins, Search, SlidersHorizontal, Upload } from "lucide-react";
 import Projeto from "../../casco/Projeto.jsx";
 import { useAvisar } from "../../casco/avisos.jsx";
-import { hrefDe } from "../../rota.js";
-import { U, useProjeto } from "../../projeto.js";
+import { useProjeto } from "../../projeto.js";
 import { etapaOk, useNomesEstilo } from "../projeto/comum.js";
 import { filtrar, importarVarios, lerPainel } from "./dados.js";
 import ListaCenas from "./ListaCenas.jsx";
@@ -73,14 +72,12 @@ export default function Cenas({ params, config }) {
     ) : <p className="texto-p cn-carregando" role="status">Abrindo o projeto…</p>;
   }
   const bloqueado = p.estado === "rodando";
-  const prod = hrefDe("/p/" + U(id) + "/producao");
 
   return (
     <Projeto p={p} id={id} etapa="producao" recarregar={recarregar}>
       <section className="cn-tela" aria-labelledby="cn-titulo">
         <header className="cn-topo">
           <div className="cn-topo-texto">
-            <a className="bt bt-fantasma bt-pequeno cn-voltar" href={prod}><ArrowLeft className="ico ico-p" />Voltar à Produção</a>
             <h2 id="cn-titulo" className="cn-titulo">Cenas e materiais</h2>
             <p className="texto-p">Confira o que acompanha cada trecho da narração, troque a mídia que não gostou e ajuste a busca.</p>
           </div>

@@ -66,7 +66,7 @@ export function ItemMenu({ Icone, titulo, nota, breve, href, ...resto }) {
     <>
       {Icone && <Icone className="ico ico-p" />}
       <span className="pd-mais-texto"><span>{titulo}</span>{nota && <small>{nota}</small>}</span>
-      {breve && <span className="selo selo-breve">em breve</span>}
+      {breve && <span className="selo selo-breve breve-marca">em breve</span>}
     </>
   );
   if (href) return <a role="menuitem" href={href} {...resto}>{miolo}</a>;

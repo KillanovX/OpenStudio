@@ -93,14 +93,14 @@ export default function RoteiroVoz({ p, id, config, aprov, editado, rodando, ocu
 
         <div className="divisor" />
         <div className="grupo-lado em-breve">
-          <span className="rotulo">Vozes parecidas com a referência <span className="selo selo-breve">em breve</span></span>
+          <span className="rotulo">Vozes parecidas com a referência <span className="selo selo-breve breve-marca">em breve</span></span>
           <button type="button" className="bt bt-pequeno" disabled aria-disabled="true">Procurar vozes parecidas</button>
           <p className="texto-p texto-3">Compara com a narração da referência. Não clona ninguém.</p>
         </div>
 
         <div className="divisor" />
         <div className="grupo-lado em-breve">
-          <span className="rotulo">Ritmo e pausas <span className="selo selo-breve">em breve</span></span>
+          <span className="rotulo">Ritmo e pausas <span className="selo selo-breve breve-marca">em breve</span></span>
           <div className="ajuste">
             <div className="ajuste-cab"><label htmlFor="rt-ritmo">Velocidade</label></div>
             <input type="range" id="rt-ritmo" min="0.8" max="1.2" step="0.05" defaultValue="1" disabled aria-disabled="true" />
@@ -120,7 +120,7 @@ export default function RoteiroVoz({ p, id, config, aprov, editado, rodando, ocu
         <p className="status-voz" role="status">
           <span className={rodando ? "ponto lilas" : "ponto desligado"} />
           <span>{rodando ? `${frase(p)} · esta tela atualiza sozinha` : "A narração usa a placa de vídeo por alguns minutos, na tela da Voz."}</span>
-          <button type="button" className="bt bt-fantasma bt-pequeno" disabled aria-disabled="true">Liberar a placa<span className="selo selo-breve">em breve</span></button>
+          <button type="button" className="bt bt-fantasma bt-pequeno" disabled aria-disabled="true">Liberar a placa<span className="selo selo-breve breve-marca">em breve</span></button>
         </p>
       </section>
 

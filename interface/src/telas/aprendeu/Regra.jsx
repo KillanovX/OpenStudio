@@ -26,7 +26,7 @@ export default function Regra({ r, i, ocupado, aoDesfazer, mov }) {
         <span className="ap-liga em-breve" aria-disabled="true" data-fn="pandora_aprendeu">
           <span>Ligada</span>
           <button type="button" className="ap-chave" role="switch" aria-checked="true" disabled aria-label="Ligar ou desligar esta regra (em breve)" />
-          <span className="selo selo-breve">em breve</span>
+          <span className="selo selo-breve breve-marca">em breve</span>
         </span>
       </div>
 
@@ -57,7 +57,7 @@ export default function Regra({ r, i, ocupado, aoDesfazer, mov }) {
           <>
             <button type="button" className="bt bt-fantasma bt-pequeno ap-editar em-breve" disabled aria-disabled="true"
               aria-label="Editar a regra (em breve)" data-fn="pandora_aprendeu">
-              <Pencil className="ico ico-p" aria-hidden="true" /><span className="selo selo-breve">em breve</span>
+              <Pencil className="ico ico-p" aria-hidden="true" /><span className="selo selo-breve breve-marca">em breve</span>
             </button>
             <button type="button" className="bt bt-fantasma bt-icone bt-pequeno ap-desfazer" onClick={() => setConfirmar(true)}
               disabled={ocupado} aria-label="Desfazer a regra" title="Desfazer a regra" data-fn="conversa_desfazer_regra">

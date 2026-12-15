@@ -35,7 +35,7 @@ export default function Turbo() {
           <Zap className="ico ico-p tb-raio" />
           <span className="rotulo">Turbo · {atual.nome}</span>
           <span className="selo selo-turbo">⚡ PANDORA TURBO</span>
-          <span className="selo selo-breve">em breve</span>
+          <span className="selo selo-breve breve-marca">em breve</span>
           <button type="button" className="bt bt-icone bt-pequeno bt-fantasma" aria-pressed={faixa} onClick={() => mostrar(!faixa)}
             aria-label="O que esta tela faz" title="O que esta tela faz"><CircleHelp className="ico ico-p" /></button>
         </div>
@@ -60,7 +60,7 @@ export default function Turbo() {
               <Info className="ico" />
               <p><strong>O que esta tela faz:</strong> {atual.faixa}</p>
               <button type="button" className="tb-faixa-guia" disabled aria-disabled="true">
-                <BookOpen className="ico ico-p" />Ver no guia<span className="selo selo-breve">em breve</span>
+                <BookOpen className="ico ico-p" />Ver no guia<span className="selo selo-breve breve-marca">em breve</span>
               </button>
               <button type="button" className="bt bt-icone bt-pequeno bt-fantasma" onClick={() => mostrar(false)}
                 aria-label="Fechar esta explicação" title="Fechar esta explicação"><X className="ico ico-p" /></button>
@@ -76,28 +76,28 @@ export default function Turbo() {
           {aba === "rotinas" && (
             <Futuro Icone={Repeat} titulo="Rotinas do canal" texto="Passos de produção salvos para cada canal, que rodam sozinhos nos dias e horários que você escolher.">
               <button type="button" className="bt bt-principal" disabled aria-disabled="true" data-fn="turbo_rotinas">
-                <Repeat className="ico ico-p" />Criar uma rotina<span className="selo selo-breve">em breve</span>
+                <Repeat className="ico ico-p" />Criar uma rotina<span className="selo selo-breve breve-marca">em breve</span>
               </button>
             </Futuro>
           )}
           {aba === "estilo" && (
             <Futuro Icone={Palette} titulo="Kit para criar estilo" texto="Importa, conserta e confere um estilo novo de animação. É a saída “Copiar o visual” do Mímico.">
               <button type="button" className="bt bt-principal" disabled aria-disabled="true" data-fn="turbo_kit_estilo">
-                <Palette className="ico ico-p" />Criar um estilo<span className="selo selo-breve">em breve</span>
+                <Palette className="ico ico-p" />Criar um estilo<span className="selo selo-breve breve-marca">em breve</span>
               </button>
             </Futuro>
           )}
           {aba === "personagens" && (
             <Futuro Icone={Box} titulo="Personagens 3D" texto="Cria e refina personagens para os motores 3D.">
               <button type="button" className="bt bt-principal" disabled aria-disabled="true" data-fn="turbo_personagens_3d">
-                <Box className="ico ico-p" />Criar um personagem<span className="selo selo-breve">em breve</span>
+                <Box className="ico ico-p" />Criar um personagem<span className="selo selo-breve breve-marca">em breve</span>
               </button>
             </Futuro>
           )}
           {aba === "analise" && (
             <Futuro Icone={TrendingUp} titulo="Análise do canal" texto="Números e ideias do seu canal dentro do PANDORA.">
               <button type="button" className="bt bt-principal" disabled aria-disabled="true" data-fn="turbo_analise_youtube">
-                <TrendingUp className="ico ico-p" />Analisar o canal<span className="selo selo-breve">em breve</span>
+                <TrendingUp className="ico ico-p" />Analisar o canal<span className="selo selo-breve breve-marca">em breve</span>
               </button>
             </Futuro>
           )}

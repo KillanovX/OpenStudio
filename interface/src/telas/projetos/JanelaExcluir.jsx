@@ -34,7 +34,7 @@ export default function JanelaExcluir({ p, aoSalvar, aoFechar }) {
         </label>
         <div className="fila em-breve" aria-disabled="true">
           <button type="button" className="bt bt-pequeno" disabled>Abrir a Lixeira do Windows</button>
-          <span className="selo selo-breve">em breve</span>
+          <span className="selo selo-breve breve-marca">em breve</span>
         </div>
       </form>
     </Janela>

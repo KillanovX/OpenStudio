@@ -87,7 +87,7 @@ export default function Cena({ id, p, c, cs, bloqueado, aoMudou, aoIr, aoAba, ao
               <span className="mini-duracao">{Math.round(dur)} s</span>
             </div>
             {c.tipo_planejado && c.tipo !== c.tipo_planejado && <span className="texto-p">Planejado: {MATERIAL[c.tipo_planejado] || c.tipo_planejado}</span>}
-            <span className="texto-p fila">Amostras do plano: ainda não disponível<span className="selo selo-breve">em breve</span></span>
+            <span className="texto-p fila">Amostras do plano: ainda não disponível<span className="selo selo-breve breve-marca">em breve</span></span>
           </div>
 
           <div className="dv-plano-campos">
@@ -118,7 +118,7 @@ export default function Cena({ id, p, c, cs, bloqueado, aoMudou, aoIr, aoAba, ao
                   <Palette className="ico ico-p" /><span>{nomeEstilo}</span></button></div>
               <div className="dv-cg"><span className="rotulo">Movimento de câmera</span>
                 <button type="button" className="campo dv-sel" disabled aria-disabled="true">
-                  <Camera className="ico ico-p" /><span>Por plano</span><span className="selo selo-breve">em breve</span></button></div>
+                  <Camera className="ico ico-p" /><span>Por plano</span><span className="selo selo-breve breve-marca">em breve</span></button></div>
             </div>
             <div className="dv-cg">
               <div className="dv-cg-cab">
@@ -131,7 +131,7 @@ export default function Cena({ id, p, c, cs, bloqueado, aoMudou, aoIr, aoAba, ao
                     <span className="dv-av" aria-hidden="true">{(x.nome || "?").trim().charAt(0).toUpperCase() || "?"}</span>
                     <span className="dv-pers-txt"><span className="dv-pers-nome">{x.nome || "Sem nome"}</span><span className="texto-p">{(x.descricao || "").slice(0, 70)}</span></span>
                     <button type="button" className="bt bt-fantasma bt-pequeno" disabled aria-disabled="true" aria-label={`Tirar ${x.nome || "o personagem"} desta cena (em breve)`}>
-                      <Trash2 className="ico ico-p" /><span className="selo selo-breve">em breve</span></button>
+                      <Trash2 className="ico ico-p" /><span className="selo selo-breve breve-marca">em breve</span></button>
                   </li>
                 )) : <li className="dv-vazio-p">{(e.personagens || []).length ? "Nenhum personagem liberado para esta cena." : "Nenhum personagem no vídeo. Adicione na aba Visual."}</li>}
               </ul>
@@ -142,7 +142,7 @@ export default function Cena({ id, p, c, cs, bloqueado, aoMudou, aoIr, aoAba, ao
         <div className="fila dv-plano-acoes">
           <button type="button" className="bt bt-pequeno bt-principal" onClick={salvar} disabled={bloqueado || !!ocupado}>
             <Save className="ico ico-p" />{ocupado === "salvar" ? "Salvando…" : "Salvar alteração"}</button>
-          <button type="button" className="bt bt-pequeno" disabled aria-disabled="true"><LayoutGrid className="ico ico-p" />Gerar amostras<span className="selo selo-breve">em breve</span></button>
+          <button type="button" className="bt bt-pequeno" disabled aria-disabled="true"><LayoutGrid className="ico ico-p" />Gerar amostras<span className="selo selo-breve breve-marca">em breve</span></button>
           <a className="bt bt-pequeno" href={hrefDe("/p/" + U(id) + "/producao")} title="A prévia e a busca do material desta cena rodam na Produção (placa de vídeo)">
             <Play className="ico ico-p" />Gerar prévia desta cena</a>
           <button type="button" className="bt bt-pequeno" onClick={aoPrevia}><Imagem className="ico ico-p" />Prévia ilustrativa</button>

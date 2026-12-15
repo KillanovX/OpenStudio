@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
 import { ChevronDown, RefreshCw } from "lucide-react";
 
-export const Breve = () => <span className="selo selo-breve">em breve</span>;
+export const Breve = () => <span className="selo selo-breve breve-marca">em breve</span>;
 
 // erro de leitura: aparece para a pessoa, com o botão de tentar de novo
 export function ErroCarga({ texto, aoTentar }) {

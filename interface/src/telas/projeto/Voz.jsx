@@ -28,9 +28,15 @@ const NUVEM = {
 };
 
 // etapa 7 do vídeo longo: quem narra e narrar o roteiro aprovado (mesmas rotas da tela atual)
-export default function Voz({ params, fila, config, ir }) {
+export default function Voz(props) {
+  const proj = useProjeto(props.params.id);
+  return <VozCorpo {...props} proj={proj} />;
+}
+
+// embutido: mora na tela do Roteiro (escolher quem narra faz parte da etapa Roteiro), sem a moldura do projeto
+export function VozCorpo({ params, fila, config, ir, proj, embutido }) {
   const id = params.id;
-  const { p, erro, recarregar } = useProjeto(id);
+  const { p, erro, recarregar } = proj;
   const avisar = useAvisar();
   const padrao = ((config && config.dados) || {}).voz_motor || "vozlab";
   const [bib, setBib] = useState(null);
@@ -148,8 +154,8 @@ export default function Voz({ params, fila, config, ir }) {
     setImportar(false); avisar("Narração importada: entrou na fila."); lerFila(); await recarregar();
   });
 
-  return (
-    <Projeto p={p} id={id} etapa="voz" recarregar={recarregar}>
+  const corpo = (
+    <>
       <div className="voz-tela">
         {erro && (
           <div className="proj-aviso erro voz-carga" role="alert">
@@ -196,6 +202,7 @@ export default function Voz({ params, fila, config, ir }) {
         )}
         {importar && <VozImportar key="importar" ocupado={ocupado === "importar"} aoFechar={() => { if (ocupado !== "importar") setImportar(false); }} aoEnviar={enviarAudio} />}
       </AnimatePresence>
-    </Projeto>
+    </>
   );
+  return embutido ? corpo : <Projeto p={p} id={id} etapa="voz" recarregar={recarregar}>{corpo}</Projeto>;
 }

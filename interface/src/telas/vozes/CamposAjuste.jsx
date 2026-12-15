@@ -44,7 +44,7 @@ export function Interruptor({ id, rotulo, sub, ligado, aoMudar, desligado, breve
   return (
     <div className="vb-liga">
       <div>
-        <label htmlFor={id}>{rotulo}{breve && <span className="selo selo-breve">em breve</span>}</label>
+        <label htmlFor={id}>{rotulo}{breve && <span className="selo selo-breve breve-marca">em breve</span>}</label>
         {sub && <span className="texto-p">{sub}</span>}
       </div>
       <span className="vb-interruptor">

@@ -2,7 +2,7 @@
 .vt-texto { max-width: 62ch; text-align: center; color: var(--texto-2); font-size: 15px; }
 .vt-demo { width: 100%; display: flex; flex-direction: column; align-items: center; gap: var(--e2); min-width: 0; }
 .vt-fig { margin: 0; width: 100%; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-.vt-fig video, .vt-fig img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--borda); background: #000; }
+.vt-fig video, .vt-fig img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--borda); background: #ffffff; }
 /* vídeo em pé (Short 9:16) não pode ocupar a coluna inteira: a altura manda e a largura acompanha */
 .vt-fig video { width: auto; max-width: 100%; max-height: 72vh; margin: 0 auto; }
 .vt-fig figcaption { text-align: center; }

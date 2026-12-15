@@ -11,7 +11,7 @@ export default function Ferramentas({ id, e, ed, salvo, aoDesfazer, aoRefazer, a
     <div className="lt-topo">
       <div className="ferramentas" role="toolbar" aria-label="Ações da edição">
         <button type="button" className="bt bt-fantasma bt-pequeno" disabled aria-disabled="true" title="Procurar tudo · Ctrl K">
-          <Search className="ico ico-p" />Procurar<span className="selo selo-breve">em breve</span>
+          <Search className="ico ico-p" />Procurar<span className="selo selo-breve breve-marca">em breve</span>
         </button>
         <span className="separador" aria-hidden="true" />
         <button type="button" className="bt bt-fantasma bt-pequeno" data-fn="li_desfazer" onClick={aoDesfazer} disabled={!e.pode_desfazer}
@@ -32,7 +32,7 @@ export default function Ferramentas({ id, e, ed, salvo, aoDesfazer, aoRefazer, a
           <CircleDot className="ico ico-p" />Gravar o vídeo
         </DoisToques>
         <button type="button" className="bt bt-principal bt-pequeno" disabled aria-disabled="true" title="Só as partes alteradas são refeitas. O resto fica como está.">
-          <RefreshCw className="ico ico-p" />Regravar só o que mudou<span className="selo selo-breve">em breve</span>
+          <RefreshCw className="ico ico-p" />Regravar só o que mudou<span className="selo selo-breve breve-marca">em breve</span>
         </button>
       </div>
     </div>

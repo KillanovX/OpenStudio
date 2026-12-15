@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-PANDORA-Gratuito
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
-import { ArrowLeft, BookOpen, Check, CircleHelp as HelpCircle, Film, Info, X } from "lucide-react";
+import { BookOpen, Check, CircleHelp as HelpCircle, Film, Info, X } from "lucide-react";
 import { hrefDe } from "../../rota.js";
 import { U } from "../../projeto.js";
 import { etapaOk, fmt, seg } from "../projeto/comum.js";
@@ -23,7 +23,6 @@ export default function Topo({ p, id }) {
     <>
       <header className="au-topo">
         <div>
-          <a className="au-link-p" href={hrefDe("/p/" + U(id) + "/voz")}><ArrowLeft className="ico ico-p" />Voltar para a Voz</a>
           <h2 className="au-titulo">Áudio e legenda</h2>
           <p className="subtitulo">Ajuste o som e confira a legenda antes da montagem final.</p>
         </div>

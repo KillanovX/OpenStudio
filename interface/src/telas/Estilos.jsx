@@ -54,7 +54,7 @@ function Animacao({ ir }) {
         <h3>Estilos de animação: só na versão Pro</h3>
         <p>São os motores de animação 3D do Estúdio de Shorts, que fazem parte da versão Pro. Um deles, o História de palito, já vem nesta versão: no Início, escolha “Vídeo 100% animado”. Os estilos de motion desta versão estão todos na aba Biblioteca de motion.</p>
         <button type="button" className="bt bt-principal" onClick={ir}>Ver a Biblioteca de motion</button>
-        <span className="chip em-breve" aria-disabled="true" data-fn="es_3d_educativo_lowpoly">3D educativo <span className="selo selo-breve">em breve</span></span>
+        <span className="chip em-breve" aria-disabled="true" data-fn="es_3d_educativo_lowpoly">3D educativo <span className="selo selo-breve breve-marca">em breve</span></span>
       </div>
     );
   }
@@ -64,7 +64,7 @@ function Animacao({ ir }) {
       <h3>Estilos de animação: ainda não disponível aqui</h3>
       <p>Esta tela ainda não recebe do servidor a lista dos estilos de animação. A Biblioteca de motion já está completa.</p>
       <button type="button" className="bt bt-principal" onClick={ir}>Ver a Biblioteca de motion</button>
-      <span className="chip em-breve" aria-disabled="true" data-fn="es_3d_educativo_lowpoly">3D educativo <span className="selo selo-breve">em breve</span></span>
+      <span className="chip em-breve" aria-disabled="true" data-fn="es_3d_educativo_lowpoly">3D educativo <span className="selo selo-breve breve-marca">em breve</span></span>
     </div>
   );
 }
@@ -172,10 +172,11 @@ export default function Estilos() {
             <Info className="ico" />
           </button>
           {/* versão sem o Turbo: o endereço mostra a vitrine (App.jsx), o servidor recusa a importação */}
-          <a href={hrefDe("/estilos/importar")} className="bt" data-fn="es_estilo_novo_soltando_a_pasta"
-            title={estaFora("turbo") ? "Importar estilo: só na versão Pro. Veja a demonstração." : "Trazer um estilo novo: solte o .zip ou a pasta dele"}>
-            <Plus className="ico" />Importar estilo{estaFora("turbo") && <span className="selo">só na Pro</span>}
-          </a>
+          {!estaFora("turbo") && (
+            <a href={hrefDe("/estilos/importar")} className="bt" data-fn="es_estilo_novo_soltando_a_pasta" title="Trazer um estilo novo: solte o .zip ou a pasta dele">
+              <Plus className="ico" />Importar estilo
+            </a>
+          )}
         </div>
       </header>
 
@@ -197,11 +198,10 @@ export default function Estilos() {
       <div className="abas-linha">
         <LayoutGroup id="estilos-abas">
           <div className="abas aba-desliza" role="tablist" aria-label="Tipo de estilo">
-            {[["animacao", "Estilos de animação", null], ["motion", "Biblioteca de motion", lista ? lista.length : null]].map(([k, t, n]) => (
+            {[["animacao", "Estilos de animação", null], ["motion", "Biblioteca de motion", lista ? lista.length : null]].filter(([k]) => k !== "animacao" || !estaFora("shorts")).map(([k, t, n]) => (
               <button key={k} type="button" role="tab" id={`aba-${k}`} aria-selected={aba === k} aria-controls="estilos-painel"
                 className={aba === k ? "aba ativo" : "aba"} onClick={() => setAba(k)} data-fn={k === "motion" ? "es_galeria" : undefined}>
                 {t}{n != null && <span className="conta-aba">{fmt(n)}</span>}
-                {k === "animacao" && estaFora("shorts") && <span className="selo">só na Pro</span>}
                 {aba === k && <motion.span className="aba-risco" layoutId="estilos-aba-risco" transition={pilula} />}
               </button>
             ))}

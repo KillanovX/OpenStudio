@@ -77,7 +77,7 @@ export default function Sons({ config }) {
         <div className="bb-topo-acoes">
           <Reabrir estado={explica} />
           <button type="button" className="bt" disabled aria-disabled="true" title="Ouvir todas as faixas da aba aberta, uma depois da outra" data-fn="so_musicas_ouvir_todas">
-            <Headphones className="ico" />Ouvir todas<span className="selo selo-breve">em breve</span>
+            <Headphones className="ico" />Ouvir todas<span className="selo selo-breve breve-marca">em breve</span>
           </button>
           <button type="button" className="bt bt-principal" onClick={() => setJanela({ tipo: "som" })} data-fn="so_adicionar">
             <Plus className="ico" />Adicionar um som seu
@@ -109,8 +109,8 @@ export default function Sons({ config }) {
           <Search className="ico ico-p" />
           <input type="search" className="campo" placeholder="Buscar som…" aria-label="Buscar som" value={busca} onChange={ev => setBusca(ev.target.value)} />
         </label>
-        <button type="button" className="chip" disabled aria-disabled="true"><Star className="ico" />Favoritos<span className="selo selo-breve">em breve</span></button>
-        <button type="button" className="chip" disabled aria-disabled="true"><ArrowDownWideNarrow className="ico" />Mais usados<span className="selo selo-breve">em breve</span></button>
+        <button type="button" className="chip" disabled aria-disabled="true"><Star className="ico" />Favoritos<span className="selo selo-breve breve-marca">em breve</span></button>
+        <button type="button" className="chip" disabled aria-disabled="true"><ArrowDownWideNarrow className="ico" />Mais usados<span className="selo selo-breve breve-marca">em breve</span></button>
       </div>
 
       {!base ? (

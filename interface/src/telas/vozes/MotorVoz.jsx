@@ -48,7 +48,7 @@ export default function MotorVoz({ fila, erroAviso }) {
           <RefreshCw className="ico ico-p" aria-hidden="true" />{lendo ? "Verificando…" : "Verificar serviço"}
         </button>
         <button type="button" className="bt bt-fantasma bt-pequeno" disabled aria-disabled="true">
-          <ScrollText className="ico ico-p" aria-hidden="true" />Ver log <span className="selo selo-breve">em breve</span>
+          <ScrollText className="ico ico-p" aria-hidden="true" />Ver log <span className="selo selo-breve breve-marca">em breve</span>
         </button>
       </div>
       <p className="vb-servico" role="status">

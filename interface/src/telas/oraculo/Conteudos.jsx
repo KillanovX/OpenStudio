@@ -23,7 +23,7 @@ export default function Conteudos({ oraculo, aoNovo, aoEditar }) {
           <p className="texto-p">Ideias, conteúdos em produção e publicações · {contar(todos.length, "conteúdo", "conteúdos")}</p>
           <span className="texto-p or-feita-por">
             <Sparkles className="ico ico-p" aria-hidden="true" />Preenchida pelo PANDORA a cada etapa e na entrega
-            <span className="selo selo-breve">em breve</span>
+            <span className="selo selo-breve breve-marca">em breve</span>
           </span>
         </div>
         <button type="button" className="bt bt-principal bt-pequeno" onClick={aoNovo}>

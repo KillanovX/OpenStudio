@@ -82,7 +82,7 @@ export function JanelaEstimar({ id, p, cs, prev, aoPrev, aoFechar }) {
           <span className="texto-p">Calcular não gera imagem nem gasta crédito.</span>
         </div>
         <div className="dv-medicao em-breve" aria-disabled="true">
-          <p className="dv-lado-nome">Registrar uma medição <span className="selo selo-breve">em breve</span></p>
+          <p className="dv-lado-nome">Registrar uma medição <span className="selo selo-breve breve-marca">em breve</span></p>
           <p className="texto-p">Depois de produzir, anote quanto custou de verdade. A próxima estimativa fica mais certa.</p>
           <div className="dv-par">
             <label className="dv-cg"><span className="rotulo">Quanto custou</span><input className="campo" type="number" disabled /></label>

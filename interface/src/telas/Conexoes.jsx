@@ -170,9 +170,9 @@ export default function Conexoes({ config: casco }) {
           <div className="cx-fn" data-fn="cx_youtube">{linha("youtube", 3)}</div>
           <div className="cx-fn" data-fn="cx_bancos_unsplash_europeana">{linha("unsplash", 4)}{linha("europeana", 5)}</div>
           <div className="cx-fn" data-fn="cx_chaves_bancos_extras">{linha("openverse", 6)}{linha("mapillary", 7)}</div>
-          <div className="cx-breve em-breve" aria-disabled="true" data-fn="cx_painel_fontes"><span>Ligar ou desligar cada fonte e ver quanto sobra do limite do dia</span><span className="selo selo-breve">em breve</span></div>
-          <div className="cx-breve em-breve" aria-disabled="true" data-fn="cx_banco_flickr"><span>Flickr: fotos em volta do lugar, só licença comercial</span><span className="selo selo-breve">em breve</span></div>
-          <div className="cx-breve em-breve" aria-disabled="true" data-fn="cx_fonte_videos_curtos"><span>Vídeos curtos (TikTok, Instagram) e sites de notícia</span><span className="selo selo-breve">em breve</span></div>
+          <div className="cx-breve em-breve" aria-disabled="true" data-fn="cx_painel_fontes"><span>Ligar ou desligar cada fonte e ver quanto sobra do limite do dia</span><span className="selo selo-breve breve-marca">em breve</span></div>
+          <div className="cx-breve em-breve" aria-disabled="true" data-fn="cx_banco_flickr"><span>Flickr: fotos em volta do lugar, só licença comercial</span><span className="selo selo-breve breve-marca">em breve</span></div>
+          <div className="cx-breve em-breve" aria-disabled="true" data-fn="cx_fonte_videos_curtos"><span>Vídeos curtos (TikTok, Instagram) e sites de notícia</span><span className="selo selo-breve breve-marca">em breve</span></div>
         </div>
       </section>
 
@@ -192,9 +192,9 @@ export default function Conexoes({ config: casco }) {
           <span className="rotulo grupo-rotulo">Contas nos sites</span>
           <div className="cx-fn" data-fn="cx_flow">{linha("flow", 0)}</div>
           <div className="cx-fn" data-fn="cx_entrar_chatgpt">{linha("chatgpt", 1)}</div>
-          <div className="cx-breve em-breve" aria-disabled="true" data-fn="cx_veo"><span>Vídeo no Flow (Veo 3.1 lite): gasta crédito</span><span className="selo selo-breve">em breve</span></div>
-          <div className="cx-breve em-breve" aria-disabled="true" data-fn="ext_pro_lote"><span>Lote automático (versão pro): envia a lista de prompts sozinho</span><span className="selo selo-breve">em breve</span></div>
-          <div className="cx-breve em-breve" aria-disabled="true" data-fn="nv_navegador_embutido"><span>Navegador do PANDORA, já com a extensão, minimizado</span><span className="selo selo-breve">em breve</span></div>
+          <div className="cx-breve em-breve" aria-disabled="true" data-fn="cx_veo"><span>Vídeo no Flow (Veo 3.1 lite): gasta crédito</span><span className="selo selo-breve breve-marca">em breve</span></div>
+          <div className="cx-breve em-breve" aria-disabled="true" data-fn="ext_pro_lote"><span>Lote automático (versão pro): envia a lista de prompts sozinho</span><span className="selo selo-breve breve-marca">em breve</span></div>
+          <div className="cx-breve em-breve" aria-disabled="true" data-fn="nv_navegador_embutido"><span>Navegador do PANDORA, já com a extensão, minimizado</span><span className="selo selo-breve breve-marca">em breve</span></div>
         </div>
       </section>
 
@@ -229,7 +229,7 @@ export default function Conexoes({ config: casco }) {
                 const m = (f.efetiva || [])[0] || (f.id === "diretor" ? "" : config.modelo_llm);
                 return <tr key={f.id}><td>{AREA[f.id] || f.nome}</td><td className="cx-quem-ia">{m ? NOME_IA[m] || m : "desligado"}</td></tr>;
               })}
-              <tr><td title="Vale para o projeto que não escolheu a voz; a etapa Voz do projeto pode trocar">Voz (padrão)</td>
+              <tr><td title="Vale para o projeto que não escolheu a voz; o Roteiro do projeto pode trocar">Voz (padrão)</td>
                 <td><Seletor campo="voz_motor" valor={config.voz_motor || "vozlab"} rotulo="Quem atende a voz" aoMudar={mudar} /></td></tr>
               <tr><td>Imagens geradas</td>
                 <td><Seletor campo="imagem_ia" valor={config.imagem_ia || "auto"} rotulo="Quem gera as imagens" aoMudar={mudar} data-fn="cx_imagem_externo" /></td></tr>
@@ -240,7 +240,7 @@ export default function Conexoes({ config: casco }) {
             </tbody>
           </table>
           {["google_tts", "elevenlabs", "gemini_tts"].includes(config.voz_motor) && (
-            <p className="texto-p">Com {{ google_tts: "o Google", gemini_tts: "o Gemini" }[config.voz_motor] || "a ElevenLabs"}, cada projeto escolhe a voz na etapa Voz. Se o projeto não tiver voz escolhida, a produção para e mostra um aviso; nunca troca de voz sozinha.</p>
+            <p className="texto-p">Com {{ google_tts: "o Google", gemini_tts: "o Gemini" }[config.voz_motor] || "a ElevenLabs"}, cada projeto escolhe a voz no Roteiro (Voz e narração). Se o projeto não tiver voz escolhida, a produção para e mostra um aviso; nunca troca de voz sozinha.</p>
           )}
           {config.voz_motor === "google_tts" && <AvisoGoogle />}
           {config.voz_motor === "gemini_tts" && <AvisoGemini />}

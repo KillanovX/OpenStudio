@@ -8,10 +8,10 @@
 .marlene-ico {
   position: relative;
   width: 88px; height: 88px; border-radius: 50%; margin-bottom: var(--e3);
-  display: grid; place-items: center; color: #ffca85;
+  display: grid; place-items: center; color: #8e550b;
   background: radial-gradient(circle at 50% 35%, rgba(239, 170, 69, .18), rgba(239, 170, 69, .06) 70%);
   border: 1px solid rgba(239, 170, 69, .35);
-  box-shadow: var(--brilho-topo), 0 0 32px rgba(239, 170, 69, .22), 0 0 0 8px rgba(239, 170, 69, .04);
+  box-shadow: 0 0 0 8px rgba(239, 170, 69, .04);
 }
 .marlene-ico .ico { width: 40px; height: 40px; stroke-width: 1.4; }
 .marlene .selo { margin-bottom: var(--e1); }

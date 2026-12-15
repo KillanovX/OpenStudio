@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: LicenseRef-PANDORA-Gratuito
 import { useEffect, useRef } from "react";
 import { motion, useReducedMotionConfig } from "motion/react";
-import { hrefDe } from "../../rota.js";
 import AcoesDaMensagem from "./AcoesDaMensagem.jsx";
 import { AVATAR } from "./dados.js";
 
@@ -45,7 +44,7 @@ export default function Mensagens(props) {
             <p>{temProjetos
               ? "Escolha acima o vídeo sobre o qual quer conversar. A Pandora olha o estado dele e sugere o próximo passo; nada roda sem o seu clique."
               : "Ainda não há vídeos. Crie um e depois converse com a Pandora sobre ele."}</p>
-            {!temProjetos && <a className="bt bt-pequeno" href={hrefDe("/novo/longo")}>Novo vídeo</a>}
+            {!temProjetos && <a className="bt bt-pequeno" href="#/?novo=longo">Novo vídeo</a>}
           </div>
         )}
       </div>

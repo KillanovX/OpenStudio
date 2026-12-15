@@ -2,7 +2,7 @@
  "rotas": {"/p/:id/producao": "src/telas/projeto/Producao.jsx", "/p/:id/previa": "src/telas/projeto/Previa.jsx"},
  "arquivos": ["src/telas/projeto/Producao.jsx", "src/telas/projeto/Previa.jsx", "src/telas/projeto/dadosProducao.js", "src/telas/projeto/PdPecas.jsx",
   "src/telas/projeto/PdPlayer.jsx", "src/telas/projeto/PdEtapas.jsx", "src/telas/projeto/PdBloco.jsx", "src/telas/projeto/PdLado.jsx",
-  "src/telas/projeto/PdLinha.jsx", "src/telas/projeto/PdJanelas.jsx", "src/estilo/projeto-producao.css"],
+  "src/telas/projeto/PdJanelas.jsx", "src/estilo/projeto-producao.css"],
  "funcoes": {
   "pr_previa_10s": "feito", "pr_andamento_do_bloco": "feito", "pr_aprovar_bloco": "feito", "pr_storyboard": "feito", "pr_refazer_trecho": "feito", "pr_corrigir_bloco": "feito",
   "pr_trocar_cena": "feito", "pd_pedido_cena": "feito","pr_pausar": "feito", "pr_zoom": "feito", "pr_conferir": "feito", "pr_revisao_auto": "feito", "pr_mapa": "feito", "atraso_por_tipo_de_etapa": "feito",

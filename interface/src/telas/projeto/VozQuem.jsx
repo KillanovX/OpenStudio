@@ -13,7 +13,7 @@ export default function VozQuem({ motorTela, aoMotor, ocupado, edge, aoNuvem, po
     <section className="cartao voz-quem" aria-labelledby="voz-quem-titulo" data-fn="vz_voz_escolhida">
       <div className="cartao-cab quebra">
         <div>
-          <span className="rotulo">7 · A voz · biblioteca de vozes</span>
+          <span className="rotulo">Biblioteca de vozes</span>
           <h2 className="titulo-secao" id="voz-quem-titulo">Quem narra</h2>
         </div>
       </div>

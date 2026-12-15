@@ -24,7 +24,7 @@ export default function CriarEstilo() {
         <VenetianMask className="ico" />
         <p><strong>Tem um vídeo com o visual que você quer?</strong> No Mímico, “Copiar o visual” vai estudar o vídeo e entregar o estilo aqui, pronto para conferir.</p>
         <button type="button" className="bt bt-pequeno" disabled aria-disabled="true" data-fn="turbo_kit_estilo">
-          Copiar o visual<span className="selo selo-breve">em breve</span>
+          Copiar o visual<span className="selo selo-breve breve-marca">em breve</span>
         </button>
       </div>
 
@@ -63,7 +63,7 @@ export default function CriarEstilo() {
             <div className="fila">
               <a href={hrefDe("/estilos")} className="bt bt-fantasma">Cancelar</a>
               <button type="button" className="bt" disabled aria-disabled="true" data-fn="turbo_kit_estilo">
-                Próximo: Referências<ArrowRight className="ico" /><span className="selo selo-breve">em breve</span>
+                Próximo: Referências<ArrowRight className="ico" /><span className="selo selo-breve breve-marca">em breve</span>
               </button>
             </div>
           </div>
@@ -85,12 +85,12 @@ export default function CriarEstilo() {
             </ul>
           </div>
           <button type="button" className="bt bt-principal ek-previa-bt" disabled aria-disabled="true" data-fn="turbo_kit_estilo">
-            <Zap className="ico" />Gerar teste<span className="selo selo-breve">em breve</span>
+            <Zap className="ico" />Gerar teste<span className="selo selo-breve breve-marca">em breve</span>
           </button>
           <p className="texto-p ek-centro">1 cena 16:9 e 1 cena 9:16 na sua placa · ~1 min, estimativa</p>
           <div className="ek-previa-depois">
             <button type="button" className="bt bt-pequeno" disabled aria-disabled="true" data-fn="turbo_kit_estilo">
-              Aplicar a um projeto<span className="selo selo-breve">em breve</span>
+              Aplicar a um projeto<span className="selo selo-breve breve-marca">em breve</span>
             </button>
             <p className="texto-p">Libera depois do teste conferido. O estilo aprovado entra em Estilos de animação.</p>
           </div>

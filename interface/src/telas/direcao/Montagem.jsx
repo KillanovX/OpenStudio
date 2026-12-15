@@ -25,7 +25,7 @@ function Fita({ itens, sobre, D }) {
 
 function Barra({ prev, cs }) {
   const avisos = (prev.avisos || []).map((a, i) => <div key={i} className="proj-aviso"><Info className="ico ico-p" /><p>{a}</p></div>);
-  if (prev.sem_audio) return <div className="proj-aviso"><Info className="ico ico-p" /><p>Gere a narração (etapa Voz) antes: a barra do tempo é calculada sobre o áudio real.</p></div>;
+  if (prev.sem_audio) return <div className="proj-aviso"><Info className="ico ico-p" /><p>Gere a narração antes (no Roteiro, em Voz e narração): a barra do tempo é calculada sobre o áudio real.</p></div>;
   const pl = prev.plano, custo = custoTexto(prev.custo);
   if (!pl) return <>{avisos}</>;
   const D = pl.duracao || 1, pedido = (prev.ritmo || {}).tipos || {}, sobre = pl.sobre || [];
@@ -66,7 +66,7 @@ export default function Montagem({ id, p, cs, bloqueado, aoMudou, prev, aoPrev }
   const ritmoAtual = PM_RITMOS.find(x => x[0] === r.ritmo);
   const resumo = Object.keys(t).length
     ? Object.entries(t).map(([k, v]) => `${PM_NOME[k] || k} ${v}%`).join(" · ") + (r.sobre_min ? ` · motion por cima ${virgula(r.sobre_min)} por minuto` : "")
-    : "Ainda com as escolhas antigas: confira os materiais na etapa Material.";
+    : "Ainda com as escolhas antigas: confira os materiais no plano (Ideia › De que é feita cada cena).";
 
   // o servidor normaliza (soma 100, limites) e recalcula a barra sobre o áudio real; aplicar grava o resultado
   const calcular = async salvar => {
@@ -162,7 +162,7 @@ export default function Montagem({ id, p, cs, bloqueado, aoMudou, prev, aoPrev }
           <span className="dv-linha-opcao"><span className="ponto" />Câmera estática (sem custo extra)</span>
           <span className="dv-linha-opcao apagada"><Camera className="ico ico-p" />Câmera dinâmica não disponível</span>
         </div>
-        <a className="texto-p" href={hrefDe("/p/" + U(id) + "/motion")}>Escolher a câmera na etapa Motion</a>
+        <a className="texto-p" href={hrefDe("/p/" + U(id) + "/motion")}>Escolher a câmera no plano (Ideia › Motion)</a>
       </div>
     </section>
   );

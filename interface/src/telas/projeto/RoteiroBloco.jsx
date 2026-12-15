@@ -35,7 +35,7 @@ export default function RoteiroBloco({ i, valor, salvo, ultimo, desligado, aoMud
           <span className="bloco-breve em-breve">
             <button type="button" className="bt bt-fantasma bt-icone bt-pequeno" disabled aria-disabled="true" aria-label="Ouvir este bloco (em breve)"><Play className="ico" /></button>
             <button type="button" className="bt bt-fantasma bt-icone bt-pequeno" disabled aria-disabled="true" aria-label="Reescrever este bloco (em breve)"><RefreshCw className="ico" /></button>
-            <span className="selo selo-breve">em breve</span>
+            <span className="selo selo-breve breve-marca">em breve</span>
           </span>
           {apagando ? (
             <>

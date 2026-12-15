@@ -107,7 +107,7 @@ export default function Previa({ params, fila, ir }) {
             <p className="texto-p pd-nota">A prévia é o começo do bloco 1 (cerca de 1 min de fala). Ele fica pronto inteiro e entra no vídeo final: nada é jogado fora. Não gostou de algo? Diga na conversa (“legenda menor”, “menos zoom”) e peça outra prévia.</p>
             <div className="fila">
               <a className="bt bt-pequeno" href={producao}>Ir para a produção</a>
-              {!b && B && B.ligado && <a className="bt bt-pequeno bt-fantasma" href={hrefDe("/p/" + U(id) + "/voz")}>Gerar na etapa Voz</a>}
+              {!b && B && B.ligado && <a className="bt bt-pequeno bt-fantasma" href={hrefDe("/p/" + U(id) + "/voz")}>Gerar no Roteiro, em Voz e narração</a>}
             </div>
           </div>
 

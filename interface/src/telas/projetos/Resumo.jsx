@@ -6,7 +6,7 @@ import { hrefDe } from "../../rota.js";
 import { ETAPA_NOME, duracao, ehShort, estadoDe, fmt, fora, inicio, maiuscula, quando } from "./dados.js";
 
 const STATUS = { ok: "feita", rodando: "em andamento", falhou: "parou aqui", pulada: "pulada" };
-const Breve = () => <span className="selo selo-breve">em breve</span>;
+const Breve = () => <span className="selo selo-breve breve-marca">em breve</span>;
 
 // resumo de um projeto (protótipo 17): só o que o servidor devolve; o resto fica à vista como "em breve"
 export default function Resumo({ id, item, aoDuplicar, ocupado }) {

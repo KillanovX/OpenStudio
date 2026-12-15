@@ -48,7 +48,7 @@ export default function Analise() {
           <button type="button" className="bt bt-pequeno" disabled aria-disabled="true" title="Procurar projetos, blocos, ações, estilos, vozes, telas (em breve)">
             <Search className="ico ico-p" />Procurar<span className="ob-tecla">Ctrl K</span>
           </button>
-          <span className="selo selo-breve">em breve</span>
+          <span className="selo selo-breve breve-marca">em breve</span>
         </div>
       </header>
 

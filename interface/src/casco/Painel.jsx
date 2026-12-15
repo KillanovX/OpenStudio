@@ -2,12 +2,11 @@
 // SPDX-License-Identifier: LicenseRef-PANDORA-Gratuito
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
-import { Castle, Copy, Eye, House, Layers, LifeBuoy, ListTodo, Mic, PanelLeftClose, PanelLeftOpen, RefreshCw, Search, Sparkles,SlidersHorizontal, Video, Wrench, Zap } from "lucide-react";
+import { Castle, Copy, Eye, House, Layers, ListTodo, Mic, PanelLeftClose, PanelLeftOpen, RefreshCw, Search, SlidersHorizontal, Video } from "lucide-react";
 import { api } from "../api.js";
 import { estaFora, foraRespondeu, useFora } from "../dados.js";
 import PainelListas from "./PainelListas.jsx";
 import { abrirNovidades } from "./Novidades.jsx";
-import { abrirConserte } from "./Conserte.jsx";
 import { hrefDe } from "../rota.js";
 import { lerNavegador } from "../telas/fila/dados.js";
 
@@ -26,7 +25,6 @@ const seg = s => { s = Math.max(0, Math.round(+s || 0)); return `${String(Math.f
 const lerJeito = () => { try { return localStorage.getItem(CHAVE) === "inteiro" ? "inteiro" : "compacto"; } catch { return "compacto"; } };
 
 // a conferência da versão (rotas_atualizacao.conferir_versao): sem resposta é "não conferiu", nunca "atualizado"
-const VERSAO_CURTA = { atualizado: "✓ Atualizado", nova: "Versão nova disponível", sem_conferir: "Não consegui conferir a versão" };
 const SEM_CONFERIR = { estado: "sem_conferir", msg: "Não consegui conferir se há versão nova (o PANDORA não respondeu)." };
 
 const MOVIMENTO = { sistema:["seguindo o Windows", "sempre"], sempre: ["ligadas", "nunca"], nunca: ["paradas", "sistema"] };
@@ -64,7 +62,7 @@ function Rodape({ fila, config, nFila, movimento }) {
   return (
     <ul className="placa-linhas">
       <li>
-        <a href={hrefDe("/inteligencia")} data-fn="rodape_cerebro" title={selo ? selo.detalhe || selo.texto || "" : "Inteligência"}>IA de texto: {selo ? selo.curto + (selo.testada === false ? " - não testada" : "") : "ainda não disponível"}</a>
+        <a href={hrefDe("/cerebro")} data-fn="rodape_cerebro" title={selo ? selo.detalhe || selo.texto || "" : "Inteligência"}>IA de texto: {selo ? selo.curto + (selo.testada === false ? " - não testada" : "") : "ainda não disponível"}</a>
         {extra.vencidos && extra.vencidos.length > 0 && <> · <a href={hrefDe("/conexoes/cerebros")} className="lin-aviso" data-fn="rodape_cerebro" title={extra.vencidos.join(", ")}>login vencido</a></>}
       </li>
       <li>Placa de vídeo: {g.ocupada ? `${tarefaPlaca(g)} · há ${seg(g.desde_s)}` : fila.dados ? "livre" : "ainda não disponível"}</li>
@@ -109,7 +107,6 @@ export default function Painel({ fila, config, rota, movimento }) {
   const inteiro = jeito === "inteiro";
   const shorts = rota.startsWith("/shorts");
   const semShorts = useFora().includes("shorts");
-  const semTurbo = useFora().includes("turbo");
   // o Mímico só entra no menu da versão que tem o Mímico, e só depois de o servidor responder de verdade: na gratuita o
   // item nunca pisca nem aparece quando a pergunta falha (o useFora acima redesenha o painel quando a resposta chega)
   const temMimico = foraRespondeu() && !estaFora("mimico");
@@ -175,30 +172,32 @@ export default function Painel({ fila, config, rota, movimento }) {
         aria-label={inteiro ? "Recolher o painel" : "Expandir o painel"} title={inteiro ? "Recolher a barra" : "Abrir a barra"} data-fn="barra_recolher">
         {inteiro ? <PanelLeftClose className="ico" /> : <PanelLeftOpen className="ico" />}
       </button>
+      <button type="button" className="bt-painel bt-procurar" onClick={() => window.dispatchEvent(new Event("pandora:procurar"))}
+        aria-label="Procurar" title="Procurar projetos, ações, estilos, vozes e telas (Ctrl K)" data-fn="barra_procurar">
+        <Search className="ico" />
+      </button>
 
+      {/* versão sem Shorts: nada de seletor; a vitrine da Pro fica num link discreto no pé do painel */}
+      {!semShorts && (
       <LayoutGroup id="seletor-estudio">
-        <div className="segmentos seg-pilula" role="tablist" aria-label="Estúdio">
-          <a href="#/" role="tab" aria-selected={!shorts} className={shorts ? "" : "ativo"}>
-            {!shorts && <motion.span className="pilula" layoutId="pilula-estudio" transition={{ duration: 0.35, ease: CURVA }} />}
-            <span className="seg-texto">Estúdio</span>
-          </a>
-          {/* versão sem Shorts: o endereço mostra a vitrine (texto, demonstração e o botão da página de vendas), ver App.jsx */}
-          <a href="#/shorts" role="tab" aria-selected={shorts} className={shorts ? "ativo" : ""}
-            title={semShorts ? "Shorts: só na versão Pro. Veja a demonstração." : "Estúdio de Shorts"} data-fn="barra_atalhos_telas">
-            {shorts && <motion.span className="pilula" layoutId="pilula-estudio" transition={{ duration: 0.35, ease: CURVA }} />}
-            <span className="seg-texto">Shorts</span>
-          </a>
-        </div>
-      </LayoutGroup>
+          <div className="segmentos seg-pilula" role="tablist" aria-label="Estúdio">
+            <a href="#/" role="tab" aria-selected={!shorts} className={shorts ? "" : "ativo"}>
+              {!shorts && <motion.span className="pilula" layoutId="pilula-estudio" transition={{ duration: 0.35, ease: CURVA }} />}
+              <span className="seg-texto">Estúdio</span>
+            </a>
+            <a href="#/shorts" role="tab" aria-selected={shorts} className={shorts ? "ativo" : ""}
+              title="Estúdio de Shorts" data-fn="barra_atalhos_telas">
+              {shorts && <motion.span className="pilula" layoutId="pilula-estudio" transition={{ duration: 0.35, ease: CURVA }} />}
+              <span className="seg-texto">Shorts</span>
+            </a>
+          </div>
+        </LayoutGroup>
+      )}
 
       <nav className="menu" aria-label="Menu principal">
         <motion.a {...HOVER} href="#/" className={rota === "/" ? "menu-item ativo" : "menu-item"} aria-current={rota === "/" ? "page" : undefined} title="Central" data-fn="barra_central">
           <Mov><House className="ico" /></Mov>Início
         </motion.a>
-        <motion.button {...HOVER} type="button" className="menu-item" onClick={() => window.dispatchEvent(new Event("pandora:procurar"))}
-          title="Procurar projetos, blocos, ações, estilos, vozes e telas (Ctrl K)" data-fn="barra_procurar">
-          <Mov><Search className="ico" /></Mov>Procurar
-        </motion.button>
         <motion.a {...HOVER} href={hrefDe("/projetos")} {...item("/projetos")} title="Projetos: todos os seus vídeos e pastas" data-fn="barra_projetos">
           <Mov><Video className="ico" /></Mov>Projetos
         </motion.a>
@@ -214,20 +213,9 @@ export default function Painel({ fila, config, rota, movimento }) {
         <motion.a {...HOVER} href={hrefDe("/voz")} {...item("/voz")} title="Vozes" data-fn="barra_atalhos_telas">
           <Mov><Mic className="ico" /></Mov>Vozes
         </motion.a>
-        <motion.a {...HOVER} href={hrefDe("/geracao-ia")} {...item("/geracao-ia")} title="Geração de IA: imagens e vídeos feitos nos sites, pela extensão" data-fn="barra_geracao_ia">
-          <Mov><Sparkles className="ico" /></Mov>Geração de IA
+        <motion.a {...HOVER} href={hrefDe("/fila")} {...item("/fila", "/geracao-ia")} title="Fila e pendências: o que roda, o que espera você e a geração de IA" data-fn="barra_fila">
+          <Mov><ListTodo className="ico" /></Mov>Fila{nFila ? <span className="conta">{nFila}</span> : null}
         </motion.a>
-        {/* versão sem o Turbo: leva à vitrine (App.jsx; "turbo" em FORA_FREE), sem prometer que ele chega nela */}
-        {semTurbo ? (
-          <motion.a {...HOVER} href={hrefDe("/turbo")} {...item("/turbo")} className={`${item("/turbo").className} turbo`} title="Turbo: em breve na versão Pro.">
-            <Mov><Zap className="ico" /></Mov>Turbo<span className="selo selo-breve" style={{ marginLeft: "auto" }}>em breve na Pro</span>
-          </motion.a>
-        ) : (
-          <span className="menu-item turbo em-breve" aria-disabled="true">
-            <Zap className="ico" />Turbo<span className="selo selo-breve">em breve</span>
-          </span>
-        )}
-        {/* abaixo do Turbo: é o lugar que ele marcou na foto do menu (08/12) */}
         {temMimico && (
           <motion.a {...HOVER} href={hrefDe("/mimico")} {...item("/mimico")} title="Mímico: copiar o estilo de um vídeo" data-fn="barra_mimico">
             <Mov><Copy className="ico" /></Mov>Mímico
@@ -255,33 +243,19 @@ export default function Painel({ fila, config, rota, movimento }) {
       {inteiro && <PainelListas fila={fila} temMimico={temMimico} />}
 
       <div className="painel-pe">
-        <motion.a {...HOVER} href={hrefDe("/fila")} {...item("/fila")} title="Fila e pendências" data-fn="barra_fila">
-          <Mov><ListTodo className="ico" /></Mov>Fila e pendências{nFila ? <span className="conta">{nFila}</span> : null}
-        </motion.a>
-        <motion.a {...HOVER} href={hrefDe("/guia")} {...item("/guia")} title="Ajuda" data-fn="barra_ajuda">
-          <Mov><LifeBuoy className="ico" /></Mov>Ajuda
-        </motion.a>
-        {gratis && (
-          <motion.button {...HOVER} type="button" className="menu-item" onClick={() => abrirConserte()}
-            title="Conserte o PANDORA: confere o seu PC e oferece consertos que você confirma" data-fn="conserte_o_pandora">
-            <Mov><Wrench className="ico" /></Mov>Conserte o PANDORA
-          </motion.button>
-        )}
-        {gratis && (
+        {/* atualizar só aparece quando há versão nova; buscar à mão e o Conserte ficam em Ajustes › Ajuda e suporte */}
+        {gratis && ((versao && versao.estado === "nova") || atualizacao) && (
           <motion.button {...HOVER} type="button" className="menu-item" onClick={buscarAtualizacao} disabled={buscando}
-            title={atualizacao || (versao && versao.msg) || "Buscar atualização: confere o GitHub e, se houver versão nova, atualiza"} data-fn="buscar_atualizacao_gratis">
-            <Mov><RefreshCw className="ico" /></Mov>Buscar atualização
-            {versao && versao.estado === "nova" && <span className="ponto lilas" role="img" aria-label="versão nova disponível" style={{ marginLeft: "auto" }} />}
+            title={atualizacao || (versao && versao.msg) || "Atualizar: busca a versão nova no GitHub"} data-fn="buscar_atualizacao_gratis">
+            <Mov><RefreshCw className="ico" /></Mov>{buscando ? "Atualizando…" : "Atualizar o PANDORA"}
+            <span className="ponto lilas" role="img" aria-label="versão nova disponível" style={{ marginLeft: "auto" }} />
           </motion.button>
         )}
-        {gratis && (atualizacao || versao) && (
-          <p className="texto-2 so-inteiro painel-aviso" role="status" title={versao ? versao.msg : undefined} data-fn="versao_confere_sozinho">
-            {atualizacao || VERSAO_CURTA[versao.estado] || versao.msg}
-          </p>
-        )}
+        {gratis && atualizacao && <p className="texto-2 so-inteiro painel-aviso" role="status">{atualizacao}</p>}
         <motion.a {...HOVER} href={hrefDe("/ajustes")} {...item("/ajustes")} title="Ajustes" data-fn="barra_ajustes">
           <Mov><SlidersHorizontal className="ico" /></Mov>Ajustes
         </motion.a>
+        {gratis && <a href={hrefDe("/paga")} className="painel-pro" data-fn="barra_versao_pro">Conheça a versão Pro</a>}
       </div>
     </aside>
   );

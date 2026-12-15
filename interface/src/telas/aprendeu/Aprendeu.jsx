@@ -81,7 +81,7 @@ export default function Aprendeu({ query }) {
           <h1 className="titulo-cursivo">O que a Pandora aprendeu</h1>
           <p className="subtitulo">Regras que ela tirou das suas conversas, por etapa. Todas as que aparecem aqui já valem onde você escolheu.</p>
           <p className="ap-titulo-breve em-breve" aria-disabled="true" data-fn="pandora_aprendeu">
-            Editar, ligar e desligar cada regra <span className="selo selo-breve">em breve</span>
+            Editar, ligar e desligar cada regra <span className="selo selo-breve breve-marca">em breve</span>
           </p>
         </div>
         <div className="fila ap-topo-acoes">
@@ -92,7 +92,7 @@ export default function Aprendeu({ query }) {
           )}
           <button type="button" className="bt" onClick={focarCampo}><MessageSquare className="ico" aria-hidden="true" />Ensinar uma regra</button>
           <button type="button" className="bt bt-principal em-breve" disabled aria-disabled="true" data-fn="pandora_aprendeu">
-            <Download className="ico" aria-hidden="true" />Importar regras ensinadas nos chats <span className="selo selo-breve">em breve</span>
+            <Download className="ico" aria-hidden="true" />Importar regras ensinadas nos chats <span className="selo selo-breve breve-marca">em breve</span>
           </button>
         </div>
       </header>
@@ -129,7 +129,7 @@ export default function Aprendeu({ query }) {
             <strong>Lições deste vídeo</strong>
             <span className="texto-p">No fim de cada vídeo, a Pandora vai olhar o que você trocou, refez ou reprovou e propor regras novas. Ainda não disponível.</span>
           </span>
-          <span className="selo selo-breve">em breve</span>
+          <span className="selo selo-breve breve-marca">em breve</span>
         </div>
       </section>
 
@@ -161,7 +161,7 @@ export default function Aprendeu({ query }) {
             <div className="cartao compacto ap-desfeita-aviso" role="status">
               <p>Regra desfeita: “{ultima.regra}”.{ultima.voltaram.length > 0 && <> Voltou a valer: {ultima.voltaram.join(" · ")}.</>}</p>
               <button type="button" className="bt bt-fantasma bt-pequeno em-breve" disabled aria-disabled="true">
-                Trazer de volta <span className="selo selo-breve">em breve</span>
+                Trazer de volta <span className="selo selo-breve breve-marca">em breve</span>
               </button>
               <button type="button" className="bt bt-fantasma bt-icone bt-pequeno" onClick={() => setUltima(null)} aria-label="Fechar o aviso" title="Fechar o aviso">
                 <X className="ico ico-p" aria-hidden="true" />

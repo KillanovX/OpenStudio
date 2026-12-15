@@ -1,9 +1,7 @@
 // PANDORA (versão gratuita) - Copyright (C) 2026 Suavi
 // SPDX-License-Identifier: LicenseRef-PANDORA-Gratuito
 import { motion, useReducedMotionConfig } from "motion/react";
-import { Check, Film, X } from "lucide-react";
-import { hrefDe } from "../../rota.js";
-import { U } from "../../projeto.js";
+import { Check, X } from "lucide-react";
 import { CASCATA, ITEM, seg } from "./comum.js";
 import { NOME_PROD, PROD, andamento, etapaDe, prodDe } from "./dadosProducao.js";
 import { Chave } from "./PdPecas.jsx";
@@ -23,14 +21,6 @@ export default function PdEtapas({ id, p, B, legOn, ocupado, aoLegenda }) {
         <span className="texto-p">{feitas} de {lista.length}</span>
       </div>
       <motion.ol className="pd-etapas" variants={CASCATA} initial={reduzir ? false : "hidden"} animate="show">
-        {!anim && <motion.li variants={ITEM} className="pd-etapa esperando">
-          <span className="pd-estado espera" />
-          <span className="pd-etapa-nome">Garimpo da mídia</span>
-          <span className="selo selo-breve">em breve</span>
-          <button type="button" className="pd-breve pd-etapa-sub" disabled aria-disabled="true" data-fn="pr_busca_antes_montagem">
-            Busca primeiro, montagem depois: o garimpo do vídeo inteiro roda antes, sem a placa
-          </button>
-        </motion.li>}
         {lista.map(e => {
           const x = etapaDe(p, e), s = x.status;
           return (
@@ -55,8 +45,6 @@ export default function PdEtapas({ id, p, B, legOn, ocupado, aoLegenda }) {
       <div className="pd-etapas-pe">
         <p role="status" aria-live="polite" data-fn="atraso_por_tipo_de_etapa">{txt}</p>
         <div className="progresso"><span style={{ "--p": (frac * 100).toFixed(1) + "%" }} /></div>
-        {!anim && <a className="bt bt-pequeno" href={hrefDe("/p/" + U(id) + "/linha")} data-fn="pr_linha_atalho"
-          title="Editar o vídeo à mão ou pela IA nas trilhas (cortar, mover, aparar, apagar pela fala)"><Film className="ico ico-p" />Abrir a linha do tempo</a>}
       </div>
     </section>
   );

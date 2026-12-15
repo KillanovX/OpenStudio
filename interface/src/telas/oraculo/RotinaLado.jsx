@@ -18,7 +18,7 @@ export default function RotinaLado({ oraculo, reduzir }) {
         <div className="ro-lado-vazio" data-fn="turbo_rotinas">
           <p>Ainda não disponível: as próximas execuções da rotina aparecem aqui, com dia, hora e o conteúdo que entra.</p>
           <button type="button" className="bt bt-fantasma bt-pequeno" disabled aria-disabled="true">
-            <SkipForward className="ico ico-p" />Pular esta<span className="selo selo-breve">em breve</span>
+            <SkipForward className="ico ico-p" />Pular esta<span className="selo selo-breve breve-marca">em breve</span>
           </button>
         </div>
       </motion.section>
@@ -32,10 +32,10 @@ export default function RotinaLado({ oraculo, reduzir }) {
           <p>Ainda não disponível: cada vídeo que a rotina fizer aparece aqui, pronto, esperando você ou parado. Quando parar, você tenta de novo ou lê o registro do que houve.</p>
           <div className="fila">
             <button type="button" className="bt bt-pequeno" disabled aria-disabled="true">
-              <Repeat className="ico ico-p" />Tentar de novo<span className="selo selo-breve">em breve</span>
+              <Repeat className="ico ico-p" />Tentar de novo<span className="selo selo-breve breve-marca">em breve</span>
             </button>
             <button type="button" className="bt bt-fantasma bt-pequeno" disabled aria-disabled="true">
-              <FileText className="ico ico-p" />Ver log<span className="selo selo-breve">em breve</span>
+              <FileText className="ico ico-p" />Ver log<span className="selo selo-breve breve-marca">em breve</span>
             </button>
           </div>
         </div>

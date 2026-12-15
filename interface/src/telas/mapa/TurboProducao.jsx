@@ -38,17 +38,17 @@ export default function TurboProducao() {
         <span className="tb-estado" role="status"><span className="ponto lilas" />Turbo desligado <span>· ainda não disponível</span></span>
         <div className="tb-pedido-acoes">
           <button type="button" className="bt bt-pequeno" disabled aria-disabled="true" title="Para a produção; Continuar retoma de onde parou" data-fn="turbo_producao">
-            <Pause className="ico ico-p" />Pausar<span className="selo selo-breve">em breve</span>
+            <Pause className="ico ico-p" />Pausar<span className="selo selo-breve breve-marca">em breve</span>
           </button>
           <button type="button" className="bt bt-pequeno tb-bt-parar" disabled aria-disabled="true" data-fn="turbo_producao">
-            <CircleStop className="ico ico-p" />Parar<span className="selo selo-breve">em breve</span>
+            <CircleStop className="ico ico-p" />Parar<span className="selo selo-breve breve-marca">em breve</span>
           </button>
           <details className="tb-mais" ref={mais}>
             <summary className="bt bt-pequeno">Mais<ChevronDown className="ico ico-p" /></summary>
             <div className="tb-mais-menu">
-              <button type="button" disabled aria-disabled="true" data-fn="turbo_producao"><Folder className="ico ico-p" />Abrir a pasta<span className="selo selo-breve">em breve</span></button>
-              <button type="button" disabled aria-disabled="true" data-fn="turbo_producao"><ScrollText className="ico ico-p" />Ver log<span className="selo selo-breve">em breve</span></button>
-              <button type="button" disabled aria-disabled="true" data-fn="turbo_producao"><Package className="ico ico-p" />Exportar diagnóstico<span className="selo selo-breve">em breve</span></button>
+              <button type="button" disabled aria-disabled="true" data-fn="turbo_producao"><Folder className="ico ico-p" />Abrir a pasta<span className="selo selo-breve breve-marca">em breve</span></button>
+              <button type="button" disabled aria-disabled="true" data-fn="turbo_producao"><ScrollText className="ico ico-p" />Ver log<span className="selo selo-breve breve-marca">em breve</span></button>
+              <button type="button" disabled aria-disabled="true" data-fn="turbo_producao"><Package className="ico ico-p" />Exportar diagnóstico<span className="selo selo-breve breve-marca">em breve</span></button>
             </div>
           </details>
         </div>
@@ -70,7 +70,7 @@ export default function TurboProducao() {
         <section className="cartao" aria-label="Diário da diretora">
           <div className="cartao-cab">
             <h2 className="titulo-secao">Diário da diretora</h2>
-            <span className="selo selo-breve">em breve</span>
+            <span className="selo selo-breve breve-marca">em breve</span>
           </div>
           <p className="texto-p tb-diretora-sub">Ela acompanha, confere e só então libera a montagem. Quando o Turbo existir, cada passo aparece aqui com a hora em que ela fez.</p>
           <ol className="tb-tempo">
@@ -95,23 +95,23 @@ export default function TurboProducao() {
           <div className="tb-precisa-titulo">
             <h2>Uma coisa precisa de você</h2>
             <span className="selo">Diretor de troca</span>
-            <span className="selo selo-breve">em breve</span>
+            <span className="selo selo-breve breve-marca">em breve</span>
           </div>
           <p>Quando a Pandora não achar imagem ou vídeo com licença livre para uma cena, ela pergunta aqui qual troca fazer e segue nas outras cenas enquanto você decide.</p>
           <span className="tb-precisa-prazo"><Clock className="ico ico-p" />Se você não responder até o prazo que ela disser, ela usa a troca sugerida.</span>
         </div>
         <div className="tb-precisa-acoes">
           <button type="button" className="bt bt-principal" disabled aria-disabled="true" data-fn="turbo_producao">
-            <Mapa className="ico ico-p" />Usar a troca sugerida<span className="selo selo-breve">em breve</span>
+            <Mapa className="ico ico-p" />Usar a troca sugerida<span className="selo selo-breve breve-marca">em breve</span>
           </button>
           <button type="button" className="bt" disabled aria-disabled="true" data-fn="turbo_producao">
-            <Sparkles className="ico ico-p" />Gerar a cena<span className="selo selo-breve">em breve</span>
+            <Sparkles className="ico ico-p" />Gerar a cena<span className="selo selo-breve breve-marca">em breve</span>
           </button>
           <button type="button" className="bt" disabled aria-disabled="true" data-fn="turbo_producao">
-            <Upload className="ico ico-p" />Trocar a cena (enviar a sua)<span className="selo selo-breve">em breve</span>
+            <Upload className="ico ico-p" />Trocar a cena (enviar a sua)<span className="selo selo-breve breve-marca">em breve</span>
           </button>
           <button type="button" className="bt bt-fantasma" disabled aria-disabled="true" data-fn="turbo_producao">
-            <Eye className="ico ico-p" />Ver a cena<span className="selo selo-breve">em breve</span>
+            <Eye className="ico ico-p" />Ver a cena<span className="selo selo-breve breve-marca">em breve</span>
           </button>
         </div>
       </section>

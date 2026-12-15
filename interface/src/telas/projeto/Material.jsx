@@ -24,7 +24,7 @@ export default function Material({ params }) {
   );
 }
 
-function Miolo({ p, id, recarregar }) {
+export function Miolo({ p, id, recarregar, embutido }) {
   const avisar = useAvisar();
   const [ocupado, rodar] = useAcao(avisar);
   const base = tiposDe(p), chave = JSON.stringify(base), r = (p.entrada || {}).ritmo || {};
@@ -54,7 +54,7 @@ function Miolo({ p, id, recarregar }) {
       <section className="cartao" aria-labelledby="pp-mat-tit">
         <div className="cartao-cab">
           <div>
-            <span className="rotulo">5 · Material · soma sempre 100%</span>
+            <span className="rotulo">Soma sempre 100%</span>
             <h2 id="pp-mat-tit" className="titulo-secao">De que é feita cada cena</h2>
           </div>
           {ocupado === "mat" && <span className="texto-p" role="status">Salvando…</span>}
@@ -73,7 +73,7 @@ function Miolo({ p, id, recarregar }) {
 
         <div className="pp-barra" aria-hidden="true">
           {MAT.filter(([k]) => atual[k]).map(([k, n, , c]) => (
-            <span key={k} style={{ width: atual[k] + "%", background: c, color: k === "video_gerado" ? "#fff" : undefined }} title={`${n} ${atual[k]}%`}>
+            <span key={k} style={{ width: atual[k] + "%", background: c }} title={`${n} ${atual[k]}%`}>
               {atual[k] >= 8 ? `${n.split(" ")[0].toLowerCase()} ${atual[k]}` : ""}
             </span>
           ))}
@@ -96,7 +96,7 @@ function Miolo({ p, id, recarregar }) {
             <div className="pp-linha-valor">
               <button type="button" className="chip em-breve" disabled aria-disabled="true"
                 title="Falta construir no PANDORA: recomendar o material pela referência anexada">
-                pela referência anexada<span className="selo selo-breve">em breve</span>
+                pela referência anexada<span className="selo selo-breve breve-marca">em breve</span>
               </button>
             </div>
           </div>
@@ -112,10 +112,10 @@ function Miolo({ p, id, recarregar }) {
         </p>
       </section>
 
-      <footer className="pp-rodape">
+      {!embutido && <footer className="pp-rodape">
         <span className="texto-p">Cada escolha grava sozinha no projeto.</span>
         <a className="bt bt-principal" href={hrefDe("/p/" + U(id) + "/roteiro")}>Seguir para o Roteiro<ArrowRight className="ico ico-p" /></a>
-      </footer>
+      </footer>}
     </div>
   );
 }

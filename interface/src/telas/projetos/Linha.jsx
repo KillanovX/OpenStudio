@@ -14,7 +14,7 @@ function Breve({ icone: Icone, texto, sub }) {
   return (
     <button type="button" role="menuitem" className="em-breve" disabled aria-disabled="true">
       <Icone className="ico" /><span className="mi"><span>{texto}</span>{sub && <small>{sub}</small>}</span>
-      <span className="selo selo-breve">em breve</span>
+      <span className="selo selo-breve breve-marca">em breve</span>
     </button>
   );
 }

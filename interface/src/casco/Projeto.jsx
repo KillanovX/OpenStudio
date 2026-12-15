@@ -2,10 +2,10 @@
 // SPDX-License-Identifier: LicenseRef-PANDORA-Gratuito
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotionConfig } from "motion/react";
-import { ArrowLeft, BookOpen, Check, Film, CircleHelp as HelpCircle, Info, MessageCircle, Pencil, TriangleAlert as AlertTriangle, X } from "lucide-react";
-import { hrefDe } from "../rota.js";
+import { ArrowLeft, BookOpen, Check, CircleHelp as HelpCircle, Info, MessageCircle, Pencil, TriangleAlert as AlertTriangle, X } from "lucide-react";
+import { hrefDe, useRota } from "../rota.js";
 import { U } from "../projeto.js";
-import { CAP_DA_ETAPA, ETAPAS, ETAPA_NOME, FAIXA, ROTULO_ETAPA, SEM_IA, TRILHA_DE, feitoDe, frase, loginDoErro, resumoFeito, subDe, useNomesEstilo } from "../telas/projeto/comum.js";
+import { ABAS_PRODUCAO, CAP_DA_ETAPA, ETAPAS, ETAPA_NOME, FAIXA, ROTULO_ETAPA, SEM_IA, TRILHA_DE, feitoDe, frase, loginDoErro, subDe, useNomesEstilo } from "../telas/projeto/comum.js";
 import { retomar } from "../telas/projeto/dadosProducao.js";
 import { useAvisar } from "./avisos.jsx";
 import ProjetoMenu, { JanelaPasta, JanelaRenomear } from "./ProjetoMenu.jsx";
@@ -131,12 +131,15 @@ function AvisosProjeto({ p }) {
 
 // moldura comum das telas de um vídeo longo: trilha, título, estado, avisos e o miolo da etapa
 export default function Projeto({ p, id, etapa, children, recarregar }) {
-  const nomes = useNomesEstilo(true);
   const reduzir = useReducedMotionConfig();
+  const { caminho } = useRota();
   const [faixa, setFaixa] = useState(() => lerFaixa(etapa));
   const [janela, setJanela] = useState("");
   const e = p.entrada || {};
-  const feitos = resumoFeito(p, etapa, nomes);
+  // a aba da Produção vem do endereço (Cenas e Direção desenham a moldura com etapa "producao")
+  const aba = (caminho.match(/\/(\w+)$/) || [])[1] || etapa;
+  const naProducao = (TRILHA_DE[etapa] || etapa) === "producao";
+  const abas = ABAS_PRODUCAO.filter(([, , soMidia]) => !(soMidia && e.animado));
   const mudarFaixa = sim => {
     setFaixa(sim);
     try { localStorage.setItem("pandora.faixa." + etapa, sim ? "aberta" : "fechada"); } catch (er) { /* sem armazenamento: vale só nesta visita */ }
@@ -150,18 +153,14 @@ export default function Projeto({ p, id, etapa, children, recarregar }) {
           <a href={hrefDe("/")} className="bt bt-fantasma bt-pequeno voltar"><ArrowLeft className="ico ico-p" />Início</a>
           <Trilha p={p} id={id} etapa={etapa} />
           <div className="topo-acoes">
+            <a className={"bt bt-fantasma bt-pequeno" + (etapa === "conversa" ? " ativo" : "")} href={hrefDe("/p/" + U(id) + "/conversa")}
+              aria-current={etapa === "conversa" ? "page" : undefined} title="Conversa sobre este vídeo: peça mudanças, tire dúvidas" data-fn="pr_aba_conversa">
+              <MessageCircle className="ico ico-p" />Conversa</a>
             <button type="button" className="bt bt-fantasma bt-icone bt-pequeno" aria-label="O que esta tela faz" title="O que esta tela faz"
               aria-expanded={faixa} aria-controls="proj-faixa" onClick={() => mudarFaixa(!faixa)}><HelpCircle className="ico ico-p" /></button>
             <ProjetoMenu id={id} aoRenomear={() => setJanela("renomear")} aoPasta={() => setJanela("pasta")} />
           </div>
         </div>
-        <nav className="proj-abas" aria-label="Deste vídeo" data-fn="pr_abas_projeto">
-          <span className="rotulo">Deste vídeo</span>
-          {!e.animado && <a className="chip" href={hrefDe("/p/" + U(id) + "/linha")} aria-current={etapa === "linha" ? "page" : undefined}>
-            <Film className="ico ico-p" />Linha do tempo</a>}
-          <a className="chip" href={hrefDe("/p/" + U(id) + "/conversa")} aria-current={etapa === "conversa" ? "page" : undefined} data-fn="pr_aba_conversa">
-            <MessageCircle className="ico ico-p" />Conversa sobre este vídeo</a>
-        </nav>
 
         <AnimatePresence initial={false}>
           {faixa && (
@@ -195,12 +194,14 @@ export default function Projeto({ p, id, etapa, children, recarregar }) {
           </p>
         </div>
 
-        {feitos.length > 0 && (
-          <ul className="proj-feito" aria-label="O que já foi feito">
-            {feitos.map(([r, t]) => <li key={r}><b>{r} <Check className="ico" aria-hidden="true" /></b>{t}</li>)}
-          </ul>
-        )}
         <AvisosProjeto p={p} />
+        {naProducao && (
+          <nav className="abas proj-abas-producao" aria-label="Partes da produção" data-fn="pr_abas_projeto">
+            {abas.map(([k, nome]) => (
+              <a key={k} className={aba === k ? "aba ativo" : "aba"} href={hrefDe("/p/" + U(id) + "/" + k)} aria-current={aba === k ? "page" : undefined}>{nome}</a>
+            ))}
+          </nav>
+        )}
       </header>
 
       {children}

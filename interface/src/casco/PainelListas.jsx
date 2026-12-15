@@ -144,7 +144,7 @@ export default function PainelListas({ fila, temMimico }) {
       <details className="secao-painel">
         <summary data-fn="nav_secoes_recolher">Atalhos</summary>
         <ul>
-          <li><a href={hrefDe("/novo/longo")} title="Novo vídeo" data-fn="barra_novo_video"><Plus className="ico ico-p" />Novo vídeo</a></li>
+          <li><a href="#/?novo=longo" title="Novo vídeo" data-fn="barra_novo_video"><Plus className="ico ico-p" />Novo vídeo</a></li>
           <li><a href="#procurar" role="button" onClick={procurar} title="Procurar projetos, blocos, ações, estilos, vozes e telas" data-fn="barra_procurar"><Search className="ico ico-p" />Procurar · Ctrl K</a></li>
           <li><a href="#procurar" role="button" onClick={procurar} title="Aprovar o bloco, mudar para aprovar automaticamente, trocar a IA de texto e trocar a voz" data-fn="barra_procurar_acoes"><Search className="ico ico-p" />Ações rápidas · Ctrl K</a></li>
           <li><a href={hrefDe("/bibliotecas")} title="Motores, músicas e sons" data-fn="barra_atalhos_telas"><Layers className="ico ico-p" />Bibliotecas</a></li>
@@ -158,7 +158,7 @@ export default function PainelListas({ fila, temMimico }) {
           <li><a href={hrefDe("/inteligencia")} data-fn="barra_atalhos_telas"><Sparkles className="ico ico-p" />Inteligência</a></li>
           <li><a href={hrefDe("/navegador")} data-fn="barra_atalhos_telas"><Globe className="ico ico-p" />Geração no navegador</a></li>
           <li><a href="#/marlene" title="Marlene · parceria: buscador de nichos (abre a página com o botão Acessar)" data-fn="marlene_parceira"><Coffee className="ico ico-p" />Marlene</a></li>
-          <li><span className="item-breve em-breve" aria-disabled="true" data-fn="nav_estudios"><Film className="ico ico-p" />Faixa de estúdios<span className="selo selo-breve">em breve</span></span></li>
+          <li><span className="item-breve em-breve" aria-disabled="true" data-fn="nav_estudios"><Film className="ico ico-p" />Faixa de estúdios<span className="selo selo-breve breve-marca">em breve</span></span></li>
           {!SO_NOVA && <li><a href="/chat" title="Volta para a tela de antes (a interface anterior continua no programa)" data-fn="interface_nova_react"><ExternalLink className="ico ico-p" />Abrir a tela de antes</a></li>}
         </ul>
       </details>

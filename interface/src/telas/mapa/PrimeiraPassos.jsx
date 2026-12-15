@@ -126,7 +126,7 @@ function Comunidade() {
           <p className="texto-2">Entre com a sua conta da comunidade. Leva menos de um minuto.</p>
           <div className="fila">
             <button type="button" className="bt" disabled aria-disabled="true" data-fn="primeira_abertura_nova">
-              Entrar pela comunidade<ArrowRight className="ico ico-p" /><span className="selo selo-breve">em breve</span>
+              Entrar pela comunidade<ArrowRight className="ico ico-p" /><span className="selo selo-breve breve-marca">em breve</span>
             </button>
             <span className="texto-p">Abre no seu navegador.</span>
           </div>
@@ -186,7 +186,7 @@ function Pasta() {
       </div>
       <label className="pa-marcar">
         <input type="checkbox" disabled aria-disabled="true" data-fn="primeira_abertura_nova" />
-        Guardar cópia dos roteiros numa subpasta<span className="selo selo-breve">em breve</span>
+        Guardar cópia dos roteiros numa subpasta<span className="selo selo-breve breve-marca">em breve</span>
       </label>
     </>
   );

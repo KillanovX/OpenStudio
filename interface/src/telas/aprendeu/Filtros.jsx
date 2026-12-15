@@ -40,7 +40,7 @@ export default function Filtros({ etapa, setEtapa, alcance, setAlcance, busca, s
             <button type="button" disabled aria-pressed="false">Lições de vídeo</button>
             <button type="button" disabled aria-pressed="false">Do chat</button>
           </span>
-          <span className="selo selo-breve">em breve</span>
+          <span className="selo selo-breve breve-marca">em breve</span>
         </span>
         <div className="segmentos seg-pilula ap-seg" role="group" aria-label="Onde vale">
           {ALCANCES.map(([k, n]) => {

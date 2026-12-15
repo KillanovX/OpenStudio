@@ -4,8 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { History, Plug } from "lucide-react";
 import { hrefDe } from "../../rota.js";
 import { Erro } from "../fila/comuns.jsx";
-import { Topo } from "../fila/Topo.jsx";
-import { haQuanto, lerNavegador, verificarExtensao } from "../fila/dados.js";
+import { AbasFila, Topo } from "../fila/Topo.jsx";
+import { haQuanto, lerEstado, lerNavegador, verificarExtensao } from "../fila/dados.js";
 import GiOpcoes from "./GiOpcoes.jsx";
 import GiPedir from "./GiPedir.jsx";
 import GiProduzidos from "./GiProduzidos.jsx";
@@ -51,7 +51,7 @@ function Situacao({ nav }) {
   );
 }
 
-export default function GeracaoIA() {
+export default function GeracaoIA({ fila }) {
   const [nav, setNav] = useState(null);
   const [tela, setTela] = useState(null);
   const [erro, setErro] = useState("");
@@ -73,6 +73,7 @@ export default function GeracaoIA() {
   return (
     <div className="conteudo fl-tela">
       <Topo titulo="Geração de IA" selo={<span className="selo">pela extensão</span>} sub={SUB} semSino faixa="Mostra o que você pediu pelo PANDORA e a extensão gerou em cada site, com a imagem, o prompt e a pasta, e deixa mudar as configurações do site por aqui." />
+      <AbasFila atual="geracao" esperando={lerEstado(fila && fila.dados).esperando} />
       {erro && <Erro texto="Não deu para ler a Geração de IA" msg={erro} aoTentar={ler} />}
       {!tela ? (!erro && <p className="texto-p" role="status">Lendo a Geração de IA…</p>) : (
         <>

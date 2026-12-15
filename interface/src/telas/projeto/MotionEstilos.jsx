@@ -37,7 +37,7 @@ export default function MotionEstilos({ p, id, base, ocupado, rodar, gravar, avi
     <section className="cartao" aria-labelledby="pp-motion-tit">
       <div className="cartao-cab">
         <div>
-          <span className="rotulo">4 · Motion · a Pandora recomenda</span>
+          <span className="rotulo">A Pandora recomenda</span>
           <h2 id="pp-motion-tit" className="titulo-secao">{sel ? nome(sel) + (lista.length > 1 ? ` + ${lista.length - 1}` : "") : "Pelo seu pedido"}</h2>
         </div>
       </div>
@@ -124,10 +124,10 @@ export default function MotionEstilos({ p, id, base, ocupado, rodar, gravar, avi
           </button>
         )}
         <button type="button" className="bt" onClick={() => sugerir("sug-ref", false, true)} disabled={!temRef || !!ocupado} data-fn="nv_estilo_pela_referencia"
-          title={temRef ? "compara o começo das referências anexadas com as folhas dos estilos, na placa de vídeo, sem gastar IA" : "Anexe uma referência na etapa 2 primeiro"}>
+          title={temRef ? "compara o começo das referências anexadas com as folhas dos estilos, na placa de vídeo, sem gastar IA" : "Anexe uma referência primeiro (em Roteiros de referência)"}>
           <FileText className="ico ico-p" />{rotuloSug("sug-ref", "Recomendar pela referência")}
         </button>
-        {!temRef && <a className="texto-p" href={hrefDe("/p/" + U(id) + "/referencia")}>Anexe uma referência na etapa 2 primeiro</a>}
+        {!temRef && <a className="texto-p" href={hrefDe("/p/" + U(id) + "/referencia")}>Anexe uma referência primeiro (em Roteiros de referência)</a>}
       </div>
     </section>
   );

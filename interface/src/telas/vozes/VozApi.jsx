@@ -74,7 +74,7 @@ export default function VozApi({ texto, idioma, avisar }) {
       <button type="button" className="bt bt-principal" onClick={gerar} disabled={!escolhida || ocupado || gerando}>
         {gerando ? "Narrando pela internet…" : "Gerar a narração"}
       </button>
-      <p className="texto-p">O texto vai pela internet ao Google e volta narrado; não usa a placa de vídeo. Para narrar um vídeo, escolha a mesma voz na etapa Voz do projeto.</p>
+      <p className="texto-p">O texto vai pela internet ao Google e volta narrado; não usa a placa de vídeo. Para narrar um vídeo, escolha a mesma voz no Roteiro do projeto (Voz e narração).</p>
       {job && job.situacao === "falhou" && <p className="texto-p dica-erro" role="alert">Não narrou: {job.erro}</p>}
       {job && job.situacao === "pronto" && (
         <>

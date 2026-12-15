@@ -77,6 +77,7 @@ export function AbasFila({ atual, esperando }) {
       {aba("navegador", "/navegador", "Geração no navegador",
         esperando > 0 && <span className="fl-conta ambar" title={`${esperando} esperando o seu aceite`}>{esperando}</span>)}
       {aba("historico", "/fila/historico", "Histórico", null, "fi_historico_navegador")}
+      {aba("geracao", "/geracao-ia", "Geração de IA", null, "barra_geracao_ia")}
     </nav>
   );
 }

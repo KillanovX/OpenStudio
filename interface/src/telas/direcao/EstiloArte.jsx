@@ -139,7 +139,7 @@ export default function EstiloArte({ id, p, bloqueado, aoMudou }) {
                   </>
                 )}
                 <button type="button" className="bt bt-pequeno" disabled aria-disabled="true" title="Nenhum gerador com adaptador configurado">
-                  <LayoutGrid className="ico ico-p" />Gerar amostras<span className="selo selo-breve">em breve</span></button>
+                  <LayoutGrid className="ico ico-p" />Gerar amostras<span className="selo selo-breve breve-marca">em breve</span></button>
               </div>
             </>
           )}

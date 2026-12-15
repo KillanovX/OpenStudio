@@ -7,7 +7,7 @@ import { altura, entrada } from "./comum.js";
 import { AVISO_FIM, AVISOS_ROTINA, CAPRICHO, DIAS } from "./dados_b.js";
 
 const off = { disabled: true, "aria-disabled": "true" };
-const BREVE = <span className="selo selo-breve">em breve</span>;
+const BREVE = <span className="selo selo-breve breve-marca">em breve</span>;
 
 // o cartão da rotina como o protótipo desenha; nada liga nem grava porque o servidor ainda não tem rotinas
 export default function RotinaCartao({ reduzir }) {

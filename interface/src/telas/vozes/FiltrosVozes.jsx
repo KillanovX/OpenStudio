@@ -33,7 +33,7 @@ export default function FiltrosVozes({ res, F, setF, busca, setBusca, m }) {
       )}
 
       <div className="vb-filtro">
-        <span className="rotulo">Estilo <span className="selo selo-breve">em breve</span></span>
+        <span className="rotulo">Estilo <span className="selo selo-breve breve-marca">em breve</span></span>
         <div className="chips vb-chips">
           {ESTILOS.map(e => <button key={e} type="button" className="chip" disabled aria-disabled="true">{e}</button>)}
         </div>

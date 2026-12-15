@@ -83,7 +83,7 @@ export default function CerebrosAlvo({ alvo, g, pr, i, menos, aoInstalado }) {
                 <Plug className="ico ico-p" aria-hidden="true" />{inst ? "Instalar de novo" : "Instalar o plugue"}
               </button>
               <button type="button" className="bt bt-fantasma bt-pequeno" disabled aria-disabled="true" title={FALTA}>
-                <RefreshCw className="ico ico-p" aria-hidden="true" />Validar<span className="selo selo-breve">em breve</span>
+                <RefreshCw className="ico ico-p" aria-hidden="true" />Validar<span className="selo selo-breve breve-marca">em breve</span>
               </button>
             </motion.div>
           )}

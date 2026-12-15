@@ -54,7 +54,7 @@ export default function Player({ t, temAnterior, temProximo, aoAnterior, aoProxi
           <button type="button" className="bt bt-pequeno" onClick={() => aoUsar(it)}><Video className="ico ico-p" />Usar num projeto</button>
         ) : (
           <button type="button" className="bt bt-pequeno" disabled aria-disabled="true" title="Escolher como música de fundo ou efeito de um vídeo">
-            <Video className="ico ico-p" />Usar num vídeo<span className="selo selo-breve">em breve</span>
+            <Video className="ico ico-p" />Usar num vídeo<span className="selo selo-breve breve-marca">em breve</span>
           </button>
         )}
       </div>

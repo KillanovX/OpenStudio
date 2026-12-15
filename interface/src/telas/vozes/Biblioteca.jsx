@@ -147,7 +147,7 @@ export default function Biblioteca({ query, ir, favoritas = false }) {
           <div className="vb-parecidas-cab">
             <div className="vb-ref-texto">
               <span className="rotulo">Canal de referência</span>
-              <h2 className="titulo-secao">Vozes parecidas com a referência <span className="selo selo-breve">em breve</span></h2>
+              <h2 className="titulo-secao">Vozes parecidas com a referência <span className="selo selo-breve breve-marca">em breve</span></h2>
               <p className="texto-p">Comparar tom, timbre e ritmo de uma narração com as vozes prontas da biblioteca, sem clonar. Ainda não disponível.</p>
             </div>
             <button type="button" className="bt bt-pequeno" disabled aria-disabled="true">Escolher a referência</button>

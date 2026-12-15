@@ -12,7 +12,7 @@ export function useEntrada() {
   return i => (reduzir ? {} : { initial: { opacity: 0, y: 6 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.3, delay: i * 0.04, ease: [0.2, 0.7, 0.2, 1] } });
 }
 
-export const Breve = () => <span className="selo selo-breve">em breve</span>;
+export const Breve = () => <span className="selo selo-breve breve-marca">em breve</span>;
 
 export function IaIco({ k }) {
   const [, ic, cc] = CER[k] || ["", "•", "#9aa0a6"];

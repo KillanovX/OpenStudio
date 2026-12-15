@@ -21,7 +21,7 @@ export default function Motion({ params }) {
   );
 }
 
-function Miolo({ p, id, recarregar }) {
+export function Miolo({ p, id, recarregar, embutido }) {
   const avisar = useAvisar();
   const [ocupado, rodar] = useAcao(avisar);
   const [base, setBase] = useState(null);
@@ -58,10 +58,10 @@ function Miolo({ p, id, recarregar }) {
           <MotionAjustes {...kit} base={base} />
         </>
       )}
-      <footer className="pp-rodape">
+      {!embutido && <footer className="pp-rodape">
         <span className="texto-p">Cada escolha grava sozinha no projeto.</span>
         <a className="bt bt-principal" href={hrefDe("/p/" + U(id) + "/material")}>Seguir para o Material<ArrowRight className="ico ico-p" /></a>
-      </footer>
+      </footer>}
     </div>
   );
 }
