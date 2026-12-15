@@ -220,11 +220,11 @@ export default function Painel({ fila, config, rota, movimento }) {
         {/* versão sem o Turbo: leva à vitrine (App.jsx; "turbo" em FORA_FREE), sem prometer que ele chega nela */}
         {semTurbo ? (
           <motion.a {...HOVER} href={hrefDe("/turbo")} {...item("/turbo")} className={`${item("/turbo").className} turbo`} title="Turbo: em breve na versão Pro.">
-            <Mov><Zap className="ico" /></Mov>Turbo<span className="selo selo-breve" style={{ marginLeft: "auto" }}>em breve na Pro</span>
+            <Mov><Zap className="ico" /></Mov>Turbo<span className="selo selo-breve breve-marca" style={{ marginLeft: "auto" }}>em breve na Pro</span>
           </motion.a>
         ) : (
           <span className="menu-item turbo em-breve" aria-disabled="true">
-            <Zap className="ico" />Turbo<span className="selo selo-breve">em breve</span>
+            <Zap className="ico" />Turbo<span className="selo selo-breve breve-marca">em breve</span>
           </span>
         )}
         {/* abaixo do Turbo: é o lugar que ele marcou na foto do menu (08/12) */}

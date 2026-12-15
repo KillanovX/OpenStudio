@@ -80,7 +80,7 @@ export default function RoteiroCab({ p, id, blocos, editado, aprov, temRefs, aoL
         <label className="chave em-breve">
           <input type="checkbox" disabled aria-disabled="true" />
           <span className="trilho" aria-hidden="true" />
-          <span className="chave-texto"><strong>Revisão uma a uma <span className="selo selo-breve">em breve</span></strong>
+          <span className="chave-texto"><strong>Revisão uma a uma <span className="selo selo-breve breve-marca">em breve</span></strong>
             <span>As revisões viram sugestões; nada é aplicado sem você.</span></span>
         </label>
         <div className="pilha rt-dicas">

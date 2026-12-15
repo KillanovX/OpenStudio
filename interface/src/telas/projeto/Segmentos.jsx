@@ -15,7 +15,7 @@ export default function Segmentos({ nome, rotulo, rotuloId, opcoes, valor, aoEsc
             {ativo && <motion.span layoutId={"seg-" + nome} className="seg-pilula" aria-hidden="true"
               transition={reduzir ? { duration: 0 } : { type: "spring", stiffness: 500, damping: 40 }} />}
             <span>{o.rotulo}</span>
-            {o.breve && <span className="selo selo-breve">em breve</span>}
+            {o.breve && <span className="selo selo-breve breve-marca">em breve</span>}
           </button>
         );
       })}

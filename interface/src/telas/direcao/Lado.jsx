@@ -76,7 +76,7 @@ export default function Lado({ id, p, sb, cs, c, aba, aoAba, bloqueado, aoMudou,
               <section className="cartao compacto em-breve" aria-disabled="true">
                 <div className="cartao-cab"><span className="rotulo">Regra do canal</span><ShieldCheck className="ico ico-p" /></div>
                 <p className="texto-p">As regras do canal ainda não aparecem aqui.</p>
-                <button type="button" className="bt bt-fantasma bt-pequeno" disabled aria-disabled="true">Editar regra<span className="selo selo-breve">em breve</span></button>
+                <button type="button" className="bt bt-fantasma bt-pequeno" disabled aria-disabled="true">Editar regra<span className="selo selo-breve breve-marca">em breve</span></button>
               </section>
               <Guias {...comum} sb={sb} />
               <Takes {...comum} />

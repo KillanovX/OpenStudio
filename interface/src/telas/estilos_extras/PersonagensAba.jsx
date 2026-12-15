@@ -12,7 +12,7 @@ export default function PersonagensAba() {
         <section className="cartao ek-refinar-cartao" aria-label="Refinar personagem">
           <div className="cartao-cab">
             <h2 className="titulo-secao">Refinar personagem</h2>
-            <span className="selo selo-breve">em breve</span>
+            <span className="selo selo-breve breve-marca">em breve</span>
           </div>
           <div className="ek-refinar">
             <span className="ek-palco" aria-hidden="true"><User className="ek-palco-ico" /></span>
@@ -25,10 +25,10 @@ export default function PersonagensAba() {
               </div>
               <div className="fila">
                 <button type="button" className="bt bt-fantasma" disabled aria-disabled="true" data-fn="turbo_personagens_3d">
-                  <Plus className="ico" />Nova pose<span className="selo selo-breve">em breve</span>
+                  <Plus className="ico" />Nova pose<span className="selo selo-breve breve-marca">em breve</span>
                 </button>
                 <button type="button" className="bt bt-principal" disabled aria-disabled="true" data-fn="turbo_personagens_3d">
-                  <Sparkles className="ico" />Refinar<span className="selo selo-breve">em breve</span>
+                  <Sparkles className="ico" />Refinar<span className="selo selo-breve breve-marca">em breve</span>
                 </button>
               </div>
               <p className="texto-p">Vai rodar na sua placa · ~3 min, estimativa. A gravação das cenas 3D é feita pelo navegador.</p>
@@ -42,13 +42,13 @@ export default function PersonagensAba() {
             <span className="ek-nova-ico"><User className="ico" /></span>
             <strong>3 fotos ou um desenho</strong>
             <button type="button" className="bt bt-pequeno" disabled aria-disabled="true" data-fn="turbo_personagens_3d">
-              Escolher os arquivos<span className="selo selo-breve">em breve</span>
+              Escolher os arquivos<span className="selo selo-breve breve-marca">em breve</span>
             </button>
           </div>
           <label className="rotulo" htmlFor="ek-nome-personagem">Nome</label>
           <input className="campo ek-nome" id="ek-nome-personagem" disabled placeholder="ex.: Vovó Iracema" />
           <button type="button" className="bt ek-largura" disabled aria-disabled="true" data-fn="turbo_personagens_3d">
-            Criar personagem<span className="selo selo-breve">em breve</span>
+            Criar personagem<span className="selo selo-breve breve-marca">em breve</span>
           </button>
         </aside>
       </div>

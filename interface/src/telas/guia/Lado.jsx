@@ -17,7 +17,7 @@ export default function Lado() {
           <div><dt>Processador</dt><dd>Só organização</dd></div>
         </dl>
         <button type="button" className="bt bt-pequeno gu-largo" disabled aria-disabled="true" data-fn="si_perfil_da_maquina">
-          Medir o perfil da máquina <span className="selo selo-breve">em breve</span>
+          Medir o perfil da máquina <span className="selo selo-breve breve-marca">em breve</span>
         </button>
         <p className="texto-p gu-dica">O estado da placa agora aparece no painel, à esquerda.</p>
       </section>
@@ -36,7 +36,7 @@ export default function Lado() {
         <div className="cartao-cab gu-cab-curta"><span className="rotulo">Ainda com dúvida?</span><MessageCircle className="ico ico-p texto-2" /></div>
         <p>A Pandora responde com o passo a passo e abre a tela certa para você.</p>
         <button type="button" className="bt bt-principal" disabled aria-disabled="true">
-          <MessageCircle className="ico" />Falar com a Pandora <span className="selo selo-breve">em breve</span>
+          <MessageCircle className="ico" />Falar com a Pandora <span className="selo selo-breve breve-marca">em breve</span>
         </button>
         <a className="bt bt-fantasma" href={hrefDe(TELA.ajustes)} title="O botão fica em Ajustes">
           <Download className="ico" />Exportar diagnóstico

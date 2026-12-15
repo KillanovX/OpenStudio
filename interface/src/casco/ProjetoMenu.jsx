@@ -42,8 +42,8 @@ export default function ProjetoMenu({ id, aoRenomear, aoPasta }) {
               </>
             )}
             <button type="button" role="menuitem" onClick={escolher(aoRenomear)}><Pencil className="ico ico-p" />Renomear</button>
-            <button type="button" role="menuitem" disabled aria-disabled="true"><Copy className="ico ico-p" />Duplicar configurações<span className="selo selo-breve">em breve</span></button>
-            <button type="button" role="menuitem" disabled aria-disabled="true"><Save className="ico ico-p" />Salvar como predefinição<span className="selo selo-breve">em breve</span></button>
+            <button type="button" role="menuitem" disabled aria-disabled="true"><Copy className="ico ico-p" />Duplicar configurações<span className="selo selo-breve breve-marca">em breve</span></button>
+            <button type="button" role="menuitem" disabled aria-disabled="true"><Save className="ico ico-p" />Salvar como predefinição<span className="selo selo-breve breve-marca">em breve</span></button>
             <button type="button" role="menuitem" onClick={escolher(aoPasta)}><Folder className="ico ico-p" />Pôr numa pasta</button>
             <hr />
             <a role="menuitem" className="perigo" href={hrefDe("/projetos")} title="Abre Pastas e projetos, onde você escreve deletar para confirmar">

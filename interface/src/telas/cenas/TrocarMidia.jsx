@@ -17,7 +17,7 @@ function EmBreve({ ico: Ico, titulo, meta }) {
     <button type="button" className="cn-opcao em-breve" disabled aria-disabled="true">
       <span className="cn-opcao-ico"><Ico className="ico ico-p" /></span>
       <span className="cn-opcao-texto"><span className="cn-opcao-titulo">{titulo}</span><span className="cn-opcao-meta">{meta}</span></span>
-      <span className="selo selo-breve">em breve</span>
+      <span className="selo selo-breve breve-marca">em breve</span>
     </button>
   );
 }
@@ -109,11 +109,11 @@ export default function TrocarMidia({ id, p, c, aoBuscar, aoTrocado, bloqueado }
             <Play className="ico ico-p" /><span>Gerar prévia desta cena</span>
           </Renderizar>
           <button type="button" className="bt bt-pequeno cn-largo em-breve" disabled aria-disabled="true">
-            <RefreshCw className="ico ico-p" /><span>Regerar a cena</span><span className="selo selo-breve">em breve</span></button>
+            <RefreshCw className="ico ico-p" /><span>Regerar a cena</span><span className="selo selo-breve breve-marca">em breve</span></button>
           <button type="button" className="bt bt-pequeno cn-largo em-breve" disabled aria-disabled="true">
-            <Mic className="ico ico-p" /><span>Regerar só a voz</span><span className="selo selo-breve">em breve</span></button>
+            <Mic className="ico ico-p" /><span>Regerar só a voz</span><span className="selo selo-breve breve-marca">em breve</span></button>
           <button type="button" className="bt bt-pequeno cn-largo em-breve" disabled aria-disabled="true">
-            <Scissors className="ico ico-p" /><span>Refazer um trecho</span><span className="selo selo-breve">em breve</span></button>
+            <Scissors className="ico ico-p" /><span>Refazer um trecho</span><span className="selo selo-breve breve-marca">em breve</span></button>
           <a className="bt bt-pequeno cn-largo" href={mapa} target="_blank" rel="noopener noreferrer" data-fn="pr_mapa">
             <IcoMapa className="ico ico-p" /><span>Conferir mapa</span><span className="selo selo-breve">opcional</span></a>
           <a className="bt bt-pequeno cn-largo" href={mapa} target="_blank" rel="noopener noreferrer" data-fn="pr_mapa_regiao">

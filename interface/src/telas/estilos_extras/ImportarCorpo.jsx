@@ -92,7 +92,7 @@ export default function ImportarCorpo() {
             <Wrench className="ico" aria-hidden="true" />
             <span className="ek-cresce">Se faltar algo no pacote (por exemplo, cores da paleta), o PANDORA vai poder consertar.</span>
             <button type="button" className="bt bt-pequeno" disabled aria-disabled="true" data-fn="turbo_kit_estilo">
-              Consertar<span className="selo selo-breve">em breve</span>
+              Consertar<span className="selo selo-breve breve-marca">em breve</span>
             </button>
           </li>
         </ul>
@@ -124,7 +124,7 @@ export default function ImportarCorpo() {
           </figure>
         </div>
         <button type="button" className="bt ek-previa-bt" disabled aria-disabled="true" data-fn="turbo_kit_estilo">
-          <Zap className="ico" />Gerar teste com a minha cena<span className="selo selo-breve">em breve</span>
+          <Zap className="ico" />Gerar teste com a minha cena<span className="selo selo-breve breve-marca">em breve</span>
         </button>
         <p className="texto-p ek-centro">A prévia usa a sua placa de vídeo: grave pelo botão da ficha do estilo, em Estilos.</p>
       </aside>

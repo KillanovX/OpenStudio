@@ -6,7 +6,7 @@ import { motion, useReducedMotionConfig } from "motion/react";
 const FACIL = [0.2, 0.7, 0.2, 1];
 
 export function Breve() {
-  return <span className="selo selo-breve">em breve</span>;
+  return <span className="selo selo-breve breve-marca">em breve</span>;
 }
 
 // entrada em cascata curta (0,04 s entre itens); cartão sobe um pouco com o mouse

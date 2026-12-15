@@ -26,7 +26,7 @@ export default function PdEtapas({ id, p, B, legOn, ocupado, aoLegenda }) {
         {!anim && <motion.li variants={ITEM} className="pd-etapa esperando">
           <span className="pd-estado espera" />
           <span className="pd-etapa-nome">Garimpo da mídia</span>
-          <span className="selo selo-breve">em breve</span>
+          <span className="selo selo-breve breve-marca">em breve</span>
           <button type="button" className="pd-breve pd-etapa-sub" disabled aria-disabled="true" data-fn="pr_busca_antes_montagem">
             Busca primeiro, montagem depois: o garimpo do vídeo inteiro roda antes, sem a placa
           </button>

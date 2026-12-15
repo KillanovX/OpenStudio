@@ -9,7 +9,7 @@ function Ir({ para, children }) {
   return <a className="gu-ir" href={hrefDe(para)}>{children}<ArrowRight className="ico ico-p" /></a>;
 }
 
-const Breve = () => <span className="selo selo-breve">em breve</span>;
+const Breve = () => <span className="selo selo-breve breve-marca">em breve</span>;
 const Fixa = () => <span className="selo selo-ok">regra fixa</span>;
 
 export default function Extra({ qual }) {

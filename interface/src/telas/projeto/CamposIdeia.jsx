@@ -44,7 +44,7 @@ export default function CamposIdeia({ v, mudar, sair = () => {}, canais, canaisE
           <div className="campo-com-bt">
             <input className="campo" id="c-tom" type="text" maxLength={160} placeholder="Ex.: documental, emocionante" {...campo("tom")} />
             <button type="button" className="bt bt-pequeno" disabled aria-disabled="true" title="Ainda não existe no PANDORA">
-              <Sparkles className="ico ico-p" />Sugerir tom com IA<span className="selo selo-breve">em breve</span>
+              <Sparkles className="ico ico-p" />Sugerir tom com IA<span className="selo selo-breve breve-marca">em breve</span>
             </button>
           </div>
           <span className="campo-nota">Escreva do seu jeito. Na etapa Referência, a Pandora também lê o tom dos roteiros que você anexar.</span>

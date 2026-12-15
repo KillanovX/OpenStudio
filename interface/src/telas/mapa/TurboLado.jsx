@@ -11,7 +11,7 @@ export default function TurboLado() {
       <section className="cartao compacto tb-previa" aria-label="Prévia">
         <div className="cartao-cab">
           <span className="rotulo">Prévia</span>
-          <span className="selo selo-breve">em breve</span>
+          <span className="selo selo-breve breve-marca">em breve</span>
         </div>
         <div className="mini-169 tom-noite">
           <span className="mini-rotulo">Prévia ainda não disponível</span>
@@ -19,7 +19,7 @@ export default function TurboLado() {
         <div className="tb-previa-controles">
           <button type="button" className="bt bt-icone bt-pequeno" disabled aria-disabled="true" aria-label="Tocar ou pausar (em breve)" title="Tocar ou pausar" data-fn="turbo_producao"><Play className="ico ico-p" /></button>
           <button type="button" className="bt bt-icone bt-pequeno" disabled aria-disabled="true" aria-label="Aproximar (em breve)" title="Aproximar" data-fn="turbo_producao"><ZoomIn className="ico ico-p" /></button>
-          <span className="selo selo-breve">em breve</span>
+          <span className="selo selo-breve breve-marca">em breve</span>
           <button type="button" className="bt bt-pequeno bt-fantasma" disabled aria-disabled="true" title="Abrir a linha do tempo da produção" data-fn="turbo_producao">
             <Film className="ico ico-p" />Linha do tempo
           </button>
@@ -45,15 +45,15 @@ export default function TurboLado() {
           <span className="progresso destaque"><span style={{ "--p": "0%" }} /></span>
         </div>
         <div className="fila tb-uso-links">
-          <button type="button" className="bt bt-pequeno bt-fantasma" disabled aria-disabled="true" data-fn="turbo_producao">Estimar créditos e tokens<span className="selo selo-breve">em breve</span></button>
-          <button type="button" className="bt bt-pequeno bt-fantasma" disabled aria-disabled="true" data-fn="turbo_producao">Registrar uma medição<span className="selo selo-breve">em breve</span></button>
+          <button type="button" className="bt bt-pequeno bt-fantasma" disabled aria-disabled="true" data-fn="turbo_producao">Estimar créditos e tokens<span className="selo selo-breve breve-marca">em breve</span></button>
+          <button type="button" className="bt bt-pequeno bt-fantasma" disabled aria-disabled="true" data-fn="turbo_producao">Registrar uma medição<span className="selo selo-breve breve-marca">em breve</span></button>
         </div>
       </section>
 
       <section className="cartao compacto" aria-label="Como ela segue">
         <div className="cartao-cab">
           <span className="rotulo">Como ela segue</span>
-          <span className="selo selo-breve">em breve</span>
+          <span className="selo selo-breve breve-marca">em breve</span>
         </div>
         <div className="tb-ajustes">
           <div className="tb-ajuste">
@@ -89,7 +89,7 @@ export default function TurboLado() {
       <section className="cartao compacto" aria-label="Placa de vídeo">
         <div className="cartao-cab">
           <span className="rotulo">Placa de vídeo</span>
-          <span className="selo selo-breve">em breve</span>
+          <span className="selo selo-breve breve-marca">em breve</span>
         </div>
         <p className="tb-placa-nome">{PENDENTE}</p>
         <dl className="tb-uso">
@@ -98,7 +98,7 @@ export default function TurboLado() {
           <div className="tb-uso-item"><dt>Fila e pendências</dt><dd>{PENDENTE}</dd></div>
         </dl>
         <button type="button" className="bt bt-pequeno tb-bt-inteiro" disabled aria-disabled="true" data-fn="turbo_producao">
-          <Cpu className="ico ico-p" />Liberar a placa (descarregar a voz)<span className="selo selo-breve">em breve</span>
+          <Cpu className="ico ico-p" />Liberar a placa (descarregar a voz)<span className="selo selo-breve breve-marca">em breve</span>
         </button>
         <p className="texto-p tb-placa-nota">Libera a memória da placa quando não estiver narrando.</p>
       </section>

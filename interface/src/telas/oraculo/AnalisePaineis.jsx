@@ -15,7 +15,7 @@ export default function AnalisePaineis({ oraculo, reduzir }) {
           <motion.article key={rotulo} className="cartao compacto an-metrica" {...entrada(reduzir, i, true)}>
             <div className="an-metrica-cab"><Ico className="ico ico-p" aria-hidden="true" /><span className="rotulo">{rotulo}</span></div>
             <strong className="an-num" aria-label="sem número">—</strong>
-            <div className="an-var"><span className="selo selo-breve">em breve</span><span className="texto-p">ainda não disponível</span></div>
+            <div className="an-var"><span className="selo selo-breve breve-marca">em breve</span><span className="texto-p">ainda não disponível</span></div>
           </motion.article>
         ))}
       </section>
@@ -45,13 +45,13 @@ export default function AnalisePaineis({ oraculo, reduzir }) {
           <p className="texto-p">Ainda não disponível: com os números do canal, a Pandora conta aqui o que segurou o público, o que perdeu gente cedo e os melhores dias para publicar.</p>
           <div className="fila an-acoes">
             <button type="button" className="bt bt-principal bt-pequeno" disabled aria-disabled="true" data-fn="turbo_analise_youtube">
-              <Sparkles className="ico ico-p" />Criar vídeo com essa ideia<span className="selo selo-breve">em breve</span>
+              <Sparkles className="ico ico-p" />Criar vídeo com essa ideia<span className="selo selo-breve breve-marca">em breve</span>
             </button>
             <BotaoOraculo oraculo={oraculo} className="bt bt-pequeno" dica="Novo conteúdo do canal" data-fn="oraculo_conteudos">
               <Plus className="ico ico-p" />Novo conteúdo
             </BotaoOraculo>
             <button type="button" className="bt bt-fantasma bt-pequeno" disabled aria-disabled="true">
-              <MessageCircle className="ico ico-p" />Perguntar à Pandora<span className="selo selo-breve">em breve</span>
+              <MessageCircle className="ico ico-p" />Perguntar à Pandora<span className="selo selo-breve breve-marca">em breve</span>
             </button>
           </div>
         </motion.section>

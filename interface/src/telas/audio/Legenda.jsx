@@ -94,10 +94,10 @@ export default function Legenda({ refSecao, realce, p, id, leg, mudarLeg, salvar
         </div>
         <div className="fila">
           <button type="button" className="bt bt-pequeno" disabled aria-disabled="true" data-fn="pr_legendas_tela">
-            <Pencil className="ico ico-p" />Editar texto e tempos<span className="selo selo-breve">em breve</span>
+            <Pencil className="ico ico-p" />Editar texto e tempos<span className="selo selo-breve breve-marca">em breve</span>
           </button>
           <button type="button" className="bt bt-pequeno" disabled aria-disabled="true" data-fn="pr_legendas_tela">
-            <ListChecks className="ico ico-p" />Revisar texto e tempos<span className="selo selo-breve">em breve</span>
+            <ListChecks className="ico ico-p" />Revisar texto e tempos<span className="selo selo-breve breve-marca">em breve</span>
           </button>
         </div>
         <EstiloLegenda leg={leg} mudarLeg={mudarLeg} />
@@ -133,10 +133,10 @@ export default function Legenda({ refSecao, realce, p, id, leg, mudarLeg, salvar
                 {i === sel && (
                   <div className="au-bloco-acoes">
                     <button type="button" className="bt bt-pequeno" disabled aria-disabled="true" data-fn="pr_legendas_tela">
-                      <Scissors className="ico ico-p" />Dividir aqui<span className="selo selo-breve">em breve</span>
+                      <Scissors className="ico ico-p" />Dividir aqui<span className="selo selo-breve breve-marca">em breve</span>
                     </button>
                     <button type="button" className="bt bt-pequeno" disabled aria-disabled="true" data-fn="pr_legendas_tela">
-                      <Link2 className="ico ico-p" />Unir ao próximo<span className="selo selo-breve">em breve</span>
+                      <Link2 className="ico ico-p" />Unir ao próximo<span className="selo selo-breve breve-marca">em breve</span>
                     </button>
                   </div>
                 )}
@@ -157,7 +157,7 @@ export default function Legenda({ refSecao, realce, p, id, leg, mudarLeg, salvar
           <Download className="ico ico-p" />Exportar SRT
         </button>
         <button type="button" className="bt bt-pequeno" disabled aria-disabled="true" title="O arquivo .vtt ainda não existe no PANDORA" data-fn="pr_legendas_tela">
-          <Download className="ico ico-p" />.vtt<span className="selo selo-breve">em breve</span>
+          <Download className="ico ico-p" />.vtt<span className="selo selo-breve breve-marca">em breve</span>
         </button>
         {editada && (restaurar ? (
           <>

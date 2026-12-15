@@ -18,7 +18,7 @@ export default function Secretaria() {
       </div>
       <p className="texto-p or-pendente">
         Os lembretes do dia (revisar o roteiro, escolher a miniatura, postar) ainda não estão disponíveis.
-        <span className="selo selo-breve">em breve</span>
+        <span className="selo selo-breve breve-marca">em breve</span>
       </p>
       <div className="fila or-sec-acoes">
         <Breve className="bt bt-fantasma bt-pequeno"><Plus className="ico ico-p" />Novo lembrete</Breve>

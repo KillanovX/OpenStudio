@@ -85,7 +85,7 @@ function Miolo({ p, id, ir, recarregar }) {
                   <button type="button" disabled>Metade</button>
                   <button type="button" disabled>Tudo</button>
                 </div>
-                <span className="selo selo-breve">em breve</span>
+                <span className="selo selo-breve breve-marca">em breve</span>
               </div>
             </div>
             <p className="pp-aviso"><Info className="ico ico-p" />
@@ -114,12 +114,12 @@ function Miolo({ p, id, ir, recarregar }) {
               </button>
             )}
             <button type="button" className="bt bt-pequeno bt-fantasma" disabled aria-disabled="true">
-              <Sparkles className="ico ico-p" />Sugerir tom com IA sem referência<span className="selo selo-breve">em breve</span>
+              <Sparkles className="ico ico-p" />Sugerir tom com IA sem referência<span className="selo selo-breve breve-marca">em breve</span>
             </button>
             {/* na versão sem o Mímico o botão some: lá "em breve" seria promessa que não se cumpre */}
             {!semMimico && (
               <button type="button" className="bt bt-pequeno bt-fantasma" disabled aria-disabled="true">
-                <Layers className="ico ico-p" />Usar um estudo do Mímico<span className="selo selo-breve">em breve</span>
+                <Layers className="ico ico-p" />Usar um estudo do Mímico<span className="selo selo-breve breve-marca">em breve</span>
               </button>
             )}
           </nav>

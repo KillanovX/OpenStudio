@@ -66,7 +66,7 @@ export function MenuTrilha({ e, tid, x, y, dono, aoFechar, fazer, setRenomeando 
       )}
       <div className="sep" />
       <div className="linha-breve em-breve" data-fn="li_legenda_trilha" title="Legenda própria por trilha chega depois">
-        <Captions className="ico" />Legenda própria por trilha<span className="selo selo-breve">em breve</span>
+        <Captions className="ico" />Legenda própria por trilha<span className="selo selo-breve breve-marca">em breve</span>
       </div>
       <div className="sep" />
       <button type="button" role="menuitem" data-fn="li_trilha_apagar" className={"perigo" + (armado ? " confirmar" : "")}
@@ -98,7 +98,7 @@ export function MenuClipe({ e, c, agulha, ed, x, y, aoFechar, dividir, duplicar,
         <RefreshCw className="ico" /><span>{o.bloco ? `Refazer o bloco ${o.bloco} pelo PANDORA` : "Refazer o bloco"}</span></button>
       <button type="button" role="menuitem" data-fn="li_trocar_midia" disabled={!ed || o.cena == null} onClick={fazer(trocarMidia)}>
         <Repeat className="ico" /><span>Trocar a mídia da cena</span></button>
-      <div className="linha-breve em-breve" title="Chega depois">Copiar e colar efeitos · velocidade · marcador<span className="selo selo-breve">em breve</span></div>
+      <div className="linha-breve em-breve" title="Chega depois">Copiar e colar efeitos · velocidade · marcador<span className="selo selo-breve breve-marca">em breve</span></div>
     </div>
   );
 }

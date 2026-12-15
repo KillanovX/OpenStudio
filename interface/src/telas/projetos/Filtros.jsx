@@ -18,7 +18,7 @@ export default function Filtros({ filtro, pastas, aoMudar }) {
       <div className="chips">
         <span className="fila em-breve" aria-disabled="true">
           <button type="button" className="chip" disabled><Tv className="ico" />Canal</button>
-          <span className="selo selo-breve">em breve</span>
+          <span className="selo selo-breve breve-marca">em breve</span>
         </span>
         <Escolha id="estado" icone={ListFilter} rotulo="Estado" valor={filtro.estado} opcoes={ESTADOS} aoMudar={v => aoMudar({ estado: v })} />
         <Escolha id="formato" icone={Video} rotulo="Formato" valor={filtro.formato} opcoes={formatos} aoMudar={v => aoMudar({ formato: v })} />

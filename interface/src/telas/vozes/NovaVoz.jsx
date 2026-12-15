@@ -137,7 +137,7 @@ export default function NovaVoz({ modoInicial, refInicial, v, mudar, som, aoFech
                 <span className="texto-p">fala limpa, sem música · WAV, FLAC ou OGG · de 10 a 30 s</span>
                 <div className="fila vb-centro">
                   <button type="button" className="bt bt-pequeno" disabled={ocupado === "enviar"} onClick={() => arquivo.current && arquivo.current.click()}>Escolher arquivo</button>
-                  <button type="button" className="bt bt-pequeno" disabled aria-disabled="true"><Mic className="ico ico-p" aria-hidden="true" />Gravar agora <span className="selo selo-breve">em breve</span></button>
+                  <button type="button" className="bt bt-pequeno" disabled aria-disabled="true"><Mic className="ico ico-p" aria-hidden="true" />Gravar agora <span className="selo selo-breve breve-marca">em breve</span></button>
                   <button type="button" className="bt bt-pequeno bt-fantasma" onClick={aoArquivos}><FolderOpen className="ico ico-p" aria-hidden="true" />Meus arquivos</button>
                 </div>
               </div>

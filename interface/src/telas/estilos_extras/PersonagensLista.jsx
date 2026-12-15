@@ -22,7 +22,7 @@ export default function PersonagensLista({ mostrarAbrir, aoAbrir }) {
           <span className="ek-palco"><span className="ek-nova-ico"><Plus className="ico" /></span></span>
           <span className="ek-personagem-nome">+ Personagem</span>
           <span className="ek-personagem-meta">De 3 fotos ou um desenho</span>
-          <span className="selo selo-breve">em breve</span>
+          <span className="selo selo-breve breve-marca">em breve</span>
         </button>
         <p className="texto-p ek-vazio-texto">Os personagens que você criar aparecem aqui, com as poses de cada um. A criação de personagens 3D ainda está sendo construída.</p>
       </div>

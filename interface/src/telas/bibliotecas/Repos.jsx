@@ -55,7 +55,7 @@ export default function Repos({ r, erro, conferindo, hora, aoConferir }) {
                   <div className="linha-fim">
                     <span className={s[0]}>{s[1]}</span>
                     {x.situacao === "novidade" && (
-                      <button type="button" className="bt bt-pequeno" disabled aria-disabled="true"><Download className="ico ico-p" />Atualizar<span className="selo selo-breve">em breve</span></button>
+                      <button type="button" className="bt bt-pequeno" disabled aria-disabled="true"><Download className="ico ico-p" />Atualizar<span className="selo selo-breve breve-marca">em breve</span></button>
                     )}
                     {seguro(x.url) && (
                       <a className="bt bt-fantasma bt-pequeno" href={x.url} target="_blank" rel="noopener noreferrer" aria-label={`Abrir ${x.nome} na internet`}>

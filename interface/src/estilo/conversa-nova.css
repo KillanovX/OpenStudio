@@ -14,7 +14,7 @@
 }
 .conversa-escolha select:hover { color: var(--texto); }
 .conversa-escolha select:disabled { cursor: not-allowed; opacity: .6; }
-.conversa-escolha option { background: #1e142c; color: var(--texto); }
+.conversa-escolha option { background: #1b1b1b; color: var(--texto); }
 
 /* avisos, estado vazio e confirmação em dois toques */
 .cv-alerta {

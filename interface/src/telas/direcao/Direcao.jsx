@@ -48,7 +48,7 @@ function MenuMais({ id, cs }) {
             <button type="button" onClick={copiar}><Copy className="ico ico-p" />Copiar prompts para o Flow</button>
             <a href={hrefDe("/p/" + U(id) + "/linha")}><Film className="ico ico-p" />Abrir a linha do tempo</a>
             <a href={hrefDe("/p/" + U(id) + "/producao")}><Play className="ico ico-p" />Criar vídeo completo (na Produção)</a>
-            <button type="button" disabled aria-disabled="true"><Ruler className="ico ico-p" />Registrar uma medição<span className="selo selo-breve">em breve</span></button>
+            <button type="button" disabled aria-disabled="true"><Ruler className="ico ico-p" />Registrar uma medição<span className="selo selo-breve breve-marca">em breve</span></button>
           </motion.div>
         )}
       </AnimatePresence>

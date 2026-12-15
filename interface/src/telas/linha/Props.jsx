@@ -104,7 +104,7 @@ function PropsClipe({ x, cs, c }) {
           </div>
         )}
         <div className="prop">
-          <div className="prop-cab"><span className="rotulo">Câmera</span><span className="selo selo-breve">em breve</span></div>
+          <div className="prop-cab"><span className="rotulo">Câmera</span><span className="selo selo-breve breve-marca">em breve</span></div>
           <div className="lt-opcoes" role="group" aria-label="Câmera">
             <button type="button" className="lt-opcao" disabled aria-disabled="true"><Crosshair className="ico" /><span>Estática</span></button>
             <button type="button" className="lt-opcao" disabled aria-disabled="true"><Camera className="ico" /><span>Câmera 2.5D</span></button>
@@ -134,7 +134,7 @@ function PropsClipe({ x, cs, c }) {
                 </DoisToques>
               )}
               <button type="button" className="bt bt-pequeno" disabled aria-disabled="true" title="Renderiza na placa só esta cena">
-                <Play className="ico ico-p" />Gerar prévia desta cena<span className="selo selo-breve">em breve</span>
+                <Play className="ico ico-p" />Gerar prévia desta cena<span className="selo selo-breve breve-marca">em breve</span>
               </button>
             </div>
           </div>

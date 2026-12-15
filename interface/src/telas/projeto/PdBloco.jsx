@@ -154,10 +154,10 @@ export default function PdBloco({ id, p, B, k, aoSel, player, ocupado, aoAprovar
                   <a className="bt bt-pequeno bt-fantasma" href={linha} data-fn="pr_previa_cena" title="Renderiza na placa só o que mudou"><Eye className="ico ico-p" />Gerar prévia desta cena</a>
                 </div>
                 <button type="button" className="pd-breve" disabled aria-disabled="true" data-fn="pr_ordem_da_reserva_de_midia">
-                  Ordem quando falta material: Real, depois outros canais, depois gerada. Nunca foto de outro lugar.<span className="selo selo-breve">em breve</span></button>
+                  Ordem quando falta material: Real, depois outros canais, depois gerada. Nunca foto de outro lugar.<span className="selo selo-breve breve-marca">em breve</span></button>
                 <LinhasFlow />
                 <button type="button" className="pd-breve" disabled aria-disabled="true" data-fn="pr_trocar_uma_peca_do_video">
-                  Regravar só uma peça do vídeo e encaixar no lugar<span className="selo selo-breve">em breve</span></button>
+                  Regravar só uma peça do vídeo e encaixar no lugar<span className="selo selo-breve breve-marca">em breve</span></button>
                 {/* já existe: Cenas › Buscar e a aba de mídia da linha do tempo mostram o que o juiz viu (li_trocar_midia_tela) */}
                 <a className="bt bt-pequeno bt-fantasma" href={linha}><Eye className="ico ico-p" />O que a IA viu em cada opção (na linha do tempo)</a>
               </div>

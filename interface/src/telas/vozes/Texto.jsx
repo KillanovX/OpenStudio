@@ -54,7 +54,7 @@ export default function Texto({ v, mudar, texto, aoTexto, cpm, campoRef, erro, n
         <div className="audio-cab">
           <Film className="ico" />
           <div>
-            <div className="linha-titulo">Já tem a narração gravada num vídeo? <span className="selo selo-breve">em breve</span></div>
+            <div className="linha-titulo">Já tem a narração gravada num vídeo? <span className="selo selo-breve breve-marca">em breve</span></div>
             <div className="texto-p">O áudio do arquivo vira a narração (MP4, MOV, WEBM).</div>
           </div>
         </div>

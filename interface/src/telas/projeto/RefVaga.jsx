@@ -79,7 +79,7 @@ export default function RefVaga({ i, texto, p, ocupado, aoAbrir, aoTirar }) {
           <Link2 className="ico" /><span>Link de vídeo</span>
         </button>
         <button type="button" className="pp-opcao em-breve" disabled aria-disabled="true" data-fn="nv_enviar_audio_ref">
-          <AudioLines className="ico" /><span>Enviar áudio</span><span className="selo selo-breve">em breve</span>
+          <AudioLines className="ico" /><span>Enviar áudio</span><span className="selo selo-breve breve-marca">em breve</span>
         </button>
       </div>
     </motion.article>

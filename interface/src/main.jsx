@@ -6,6 +6,9 @@ import "./estilo/base-v2.css";
 import "./estilo/conversa.css";
 import "./estilo/extra.css";
 import App from "./App.jsx";
+import { faixasFechadasPorPadrao } from "./faixas.js";
+
+faixasFechadasPorPadrao();
 
 createRoot(document.getElementById("raiz")).render(
   <StrictMode>

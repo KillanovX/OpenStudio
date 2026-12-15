@@ -55,7 +55,7 @@ export default function JanelaSom({ aoFechar, aoEnviado }) {
         </label>
       </div>
       <fieldset className="sn-breve" disabled aria-disabled="true">
-        <legend className="rotulo">Mais detalhes <span className="selo selo-breve">em breve</span></legend>
+        <legend className="rotulo">Mais detalhes <span className="selo selo-breve breve-marca">em breve</span></legend>
         <div className="sn-campos">
           <label className="sn-campo-bloco"><span className="rotulo">Nome</span><input type="text" className="campo" placeholder="ex.: Porta rangendo" /></label>
           <label className="sn-campo-bloco"><span className="rotulo">Tipo</span><select className="campo"><option>Efeito</option><option>Música</option><option>Ambiente</option></select></label>

@@ -70,7 +70,7 @@ export default function RoteiroInstrucoes({ p, id, aberta, aoAlternar, refBotao,
                 aria-label="Instruções para o roteirista" aria-describedby="rt-instr-dica rt-instr-conta" data-fn="ro_instrucoes_roteirista" />
               <div className="chips">
                 {CHIPS.map(c => <button key={c} type="button" className="chip" onClick={() => acrescentar(c + ".")} disabled={instr.length >= MAX}><Plus className="ico" />{c}</button>)}
-                <button type="button" className="chip chip-lilas" disabled aria-disabled="true"><Sparkles className="ico" />Sugerir tom com IA<span className="selo selo-breve">em breve</span></button>
+                <button type="button" className="chip chip-lilas" disabled aria-disabled="true"><Sparkles className="ico" />Sugerir tom com IA<span className="selo selo-breve breve-marca">em breve</span></button>
               </div>
               <div className="instrucoes-pe">
                 <span className="texto-p rt-conta" id="rt-instr-conta">{fmt(instr.length)} / 1.000 caracteres{sujo ? " · não salvo" : ""}</span>
@@ -83,7 +83,7 @@ export default function RoteiroInstrucoes({ p, id, aberta, aoAlternar, refBotao,
               </div>
 
               <div className="divisor" />
-              <span className="rotulo">Instruções salvas <span className="selo selo-breve">em breve</span></span>
+              <span className="rotulo">Instruções salvas <span className="selo selo-breve breve-marca">em breve</span></span>
               <div className="salvas">
                 <select className="campo" disabled aria-disabled="true" aria-label="Instruções salvas"><option>Nenhuma instrução salva</option></select>
                 <button type="button" className="bt bt-pequeno" disabled aria-disabled="true">Salvar a instrução</button>

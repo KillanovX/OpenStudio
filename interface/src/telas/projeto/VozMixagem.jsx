@@ -8,7 +8,7 @@ import { PROVEDOR } from "./dadosVoz.js";
 
 const Breve = ({ icone: Ico, children }) => (
   <button type="button" className="bt bt-pequeno em-breve" disabled aria-disabled="true">
-    {Ico && <Ico className="ico ico-p" />}{children}<span className="selo selo-breve">em breve</span>
+    {Ico && <Ico className="ico ico-p" />}{children}<span className="selo selo-breve breve-marca">em breve</span>
   </button>
 );
 
@@ -37,7 +37,7 @@ export default function VozMixagem({ p }) {
             <span>{p.voz ? `${PROVEDOR[p.voz.provedor] || p.voz.provedor || ""} · ${seg(p.voz.duracao)}` : "ainda não narrada"}</span></span>
         </div>
         <div className={"onda" + (p.voz ? "" : " voz-onda-vazia")} aria-hidden="true">{p.voz && <span className="onda-forma" />}</div>
-        <div className="faixa-vol"><span className="selo selo-breve">volume em breve</span></div>
+        <div className="faixa-vol"><span className="selo selo-breve breve-marca">volume em breve</span></div>
       </div>
 
       <AnimatePresence initial={false}>
@@ -51,7 +51,7 @@ export default function VozMixagem({ p }) {
                   <span className="faixa-txt"><strong>{n}</strong><span>ainda não disponível</span></span>
                 </div>
                 <div className="onda voz-onda-vazia" aria-hidden="true" />
-                <div className="faixa-vol"><span className="selo selo-breve">em breve</span></div>
+                <div className="faixa-vol"><span className="selo selo-breve breve-marca">em breve</span></div>
               </div>
             ))}
             <div className="faixas-pe">

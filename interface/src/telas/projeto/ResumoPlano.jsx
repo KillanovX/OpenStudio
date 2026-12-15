@@ -23,11 +23,11 @@ export default function ResumoPlano({ nome, estado, linhas, children }) {
         {/* versão sem o Turbo: abre a vitrine dele (App.jsx) em vez de prometer que ele chega aqui */}
         {estaFora("turbo") ? (
           <a href={hrefDe("/turbo")} className="bt bt-pequeno" title="Turbo: em breve na versão Pro.">
-            <Zap className="ico ico-p" />Conhecer o Turbo<span className="selo selo-breve">em breve na Pro</span>
+            <Zap className="ico ico-p" />Conhecer o Turbo<span className="selo selo-breve breve-marca">em breve na Pro</span>
           </a>
         ) : (
           <button type="button" className="bt bt-pequeno" disabled aria-disabled="true">
-            <Zap className="ico ico-p" />Conhecer o Turbo<span className="selo selo-breve">em breve</span>
+            <Zap className="ico ico-p" />Conhecer o Turbo<span className="selo selo-breve breve-marca">em breve</span>
           </button>
         )}
       </div>

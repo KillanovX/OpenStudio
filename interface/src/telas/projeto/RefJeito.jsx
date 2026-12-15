@@ -69,14 +69,14 @@ export default function RefJeito({ p, id, jeito, aoDescartar, rodar, ocupado, re
         <div className="pp-molde-cab">
           <span className="rotulo">Molde da estrutura</span>
           <button type="button" className="bt bt-fantasma bt-pequeno" disabled><Pencil className="ico ico-p" />Editar</button>
-          <span className="selo selo-breve">em breve</span>
+          <span className="selo selo-breve breve-marca">em breve</span>
         </div>
         <p className="texto-p">As partes do molde e o tamanho de cada uma ainda não disponíveis.</p>
       </div>
 
       <div className="fila pp-acoes">
         <button type="button" className="bt bt-pequeno" disabled aria-disabled="true">
-          <Save className="ico ico-p" />Salvar como predefinição<span className="selo selo-breve">em breve</span>
+          <Save className="ico ico-p" />Salvar como predefinição<span className="selo selo-breve breve-marca">em breve</span>
         </button>
       </div>
     </section>

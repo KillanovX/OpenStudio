@@ -43,7 +43,7 @@ export default function EmBreve() {
       </header>
 
       <section className="eb-secao" aria-labelledby="eb-turbo">
-        <h2 className="titulo-secao" id="eb-turbo">PANDORA Turbo{turbo && <> <span className="selo selo-breve">em breve na versão Pro</span></>}</h2>
+        <h2 className="titulo-secao" id="eb-turbo">PANDORA Turbo{turbo && <> <span className="selo selo-breve breve-marca">em breve na versão Pro</span></>}</h2>
         <ul className="eb-grade">
           <Cartao Icone={Zap} nome="Produção no Turbo" frase="Planeja, constrói e confere o vídeo inteiro de uma vez, sozinho." i={0} ponte={ponteTurbo}>
             <Acao pro={turbo} vitrine="#/turbo" data-fn="turbo_producao">Produzir</Acao>
@@ -67,13 +67,13 @@ export default function EmBreve() {
         <h2 className="titulo-secao" id="eb-celular">No celular</h2>
         <ul className="eb-grade">
           <Cartao Icone={QrCode} nome="Ligar o celular" frase="Liga o celular ao PANDORA por um código." i={5}>
-            <button type="button" className="bt bt-pequeno" disabled aria-disabled="true" data-fn="celular_ligar">Ligar<span className="selo selo-breve">em breve</span></button>
+            <button type="button" className="bt bt-pequeno" disabled aria-disabled="true" data-fn="celular_ligar">Ligar<span className="selo selo-breve breve-marca">em breve</span></button>
           </Cartao>
           <Cartao Icone={LayoutList} nome="Projetos no celular" frase="A lista dos seus projetos, no celular." i={6}>
-            <button type="button" className="bt bt-pequeno" disabled aria-disabled="true" data-fn="celular_projetos">Ver os projetos<span className="selo selo-breve">em breve</span></button>
+            <button type="button" className="bt bt-pequeno" disabled aria-disabled="true" data-fn="celular_projetos">Ver os projetos<span className="selo selo-breve breve-marca">em breve</span></button>
           </Cartao>
           <Cartao Icone={MessageSquare} nome="Conversa no celular" frase="O chat do projeto no celular: aprovar, ver a prévia e receber os avisos." i={7}>
-            <button type="button" className="bt bt-pequeno" disabled aria-disabled="true" data-fn="celular_chat">Abrir a conversa<span className="selo selo-breve">em breve</span></button>
+            <button type="button" className="bt bt-pequeno" disabled aria-disabled="true" data-fn="celular_chat">Abrir a conversa<span className="selo selo-breve breve-marca">em breve</span></button>
           </Cartao>
         </ul>
       </section>
@@ -82,7 +82,7 @@ export default function EmBreve() {
         <h2 className="titulo-secao" id="eb-canais">Canais, personagens e primeira vez</h2>
         <ul className="eb-grade">
           <Cartao Icone={Tv} nome="Canais" frase="Idioma, voz, molde, próximos títulos e regras de cada canal." i={8}>
-            <button type="button" className="bt bt-pequeno" disabled aria-disabled="true" data-fn="canais">Abrir os canais<span className="selo selo-breve">em breve</span></button>
+            <button type="button" className="bt bt-pequeno" disabled aria-disabled="true" data-fn="canais">Abrir os canais<span className="selo selo-breve breve-marca">em breve</span></button>
           </Cartao>
           <Cartao Icone={UserRound} nome="Personagens" frase="A folha de expressões de cada personagem, onde ele vale e quando aparece com ou sem." i={9}>
             <Acao pro={fora.includes("shorts")} vitrine="#/personagens" data-fn="personagens_tela">Abrir os personagens</Acao>
@@ -103,7 +103,7 @@ export default function EmBreve() {
           {/* versão sem o Mímico: a vitrine dele já é a demonstração */}
           <Cartao Icone={Sparkles} nome="Demonstração do Mímico" frase="Uma demonstração do Mímico para quem ainda não tem o PANDORA pago." i={12} ponte={fora.includes("mimico") ? null : "/mimico"}>
             {fora.includes("mimico") ? <a href="#/mimico" className="bt bt-pequeno" data-fn="mi_demo_vendas">Ver a demonstração</a>
-              : <button type="button" className="bt bt-pequeno" disabled aria-disabled="true" data-fn="mi_demo_vendas">Ver a demonstração<span className="selo selo-breve">em breve</span></button>}
+              : <button type="button" className="bt bt-pequeno" disabled aria-disabled="true" data-fn="mi_demo_vendas">Ver a demonstração<span className="selo selo-breve breve-marca">em breve</span></button>}
           </Cartao>
         </ul>
       </section>

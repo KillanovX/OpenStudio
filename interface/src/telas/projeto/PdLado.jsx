@@ -44,9 +44,9 @@ export default function PdLado({ id, p, ocupado, aoConferir, aoAuto }) {
             <Check className="ico ico-p" />Conferir o vídeo agora
           </DoisToques>
           <button type="button" className="pd-breve" disabled aria-disabled="true" data-fn="prod_conferencia_automatica">
-            Conferência da produção: lugar e assunto certos cena a cena, ritmo e continuidade<span className="selo selo-breve">em breve</span></button>
+            Conferência da produção: lugar e assunto certos cena a cena, ritmo e continuidade<span className="selo selo-breve breve-marca">em breve</span></button>
           <button type="button" className="pd-breve" disabled aria-disabled="true" data-fn="prod_diretor_de_troca">
-            Cena recusada 2 vezes vai para o Diretor de troca<span className="selo selo-breve">em breve</span></button>
+            Cena recusada 2 vezes vai para o Diretor de troca<span className="selo selo-breve breve-marca">em breve</span></button>
         </div>
       </section>
 
@@ -71,7 +71,7 @@ export default function PdLado({ id, p, ocupado, aoConferir, aoAuto }) {
         </div>
         <div className="pd-opcao-linha">
           <div><strong>Avisar quando terminar</strong><span>Aviso no computador: pronto, falhou ou parou</span></div>
-          <span className="fila"><span className="selo selo-breve">em breve</span>
+          <span className="fila"><span className="selo selo-breve breve-marca">em breve</span>
             <button type="button" className="pd-chave" role="switch" aria-checked="false" disabled aria-disabled="true" aria-label="Avisar quando terminar" /></span>
         </div>
       </section>
@@ -84,7 +84,7 @@ export default function PdLado({ id, p, ocupado, aoConferir, aoAuto }) {
           <div><dt>Regra</dt><dd>Uma tarefa pesada por vez</dd></div>
         </dl>
         <button type="button" className="bt bt-pequeno pd-largo" disabled aria-disabled="true">
-          Liberar a placa (descarregar a voz)<span className="selo selo-breve">em breve</span></button>
+          Liberar a placa (descarregar a voz)<span className="selo selo-breve breve-marca">em breve</span></button>
       </section>
     </div>
   );

@@ -49,7 +49,7 @@ export default function Procurar({ capitulos, aoFechar, aoIr }) {
                 <button type="button" className="linha gu-p-item" key={t} disabled aria-disabled="true">
                   <Ico className="ico" />
                   <span className="linha-texto"><span className="linha-titulo">{t}</span></span>
-                  <span className="selo selo-breve">em breve</span>
+                  <span className="selo selo-breve breve-marca">em breve</span>
                 </button>
               ))}
             </div>
@@ -62,7 +62,7 @@ export default function Procurar({ capitulos, aoFechar, aoIr }) {
             <button type="button" className="linha gu-p-item" disabled aria-disabled="true">
               <Video className="ico" />
               <span className="linha-texto"><span className="linha-titulo">Procurar nos seus projetos, blocos, estilos e vozes</span></span>
-              <span className="selo selo-breve">em breve</span>
+              <span className="selo selo-breve breve-marca">em breve</span>
             </button>
           </div>
         </div>

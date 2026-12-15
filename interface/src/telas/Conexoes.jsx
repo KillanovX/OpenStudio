@@ -170,9 +170,9 @@ export default function Conexoes({ config: casco }) {
           <div className="cx-fn" data-fn="cx_youtube">{linha("youtube", 3)}</div>
           <div className="cx-fn" data-fn="cx_bancos_unsplash_europeana">{linha("unsplash", 4)}{linha("europeana", 5)}</div>
           <div className="cx-fn" data-fn="cx_chaves_bancos_extras">{linha("openverse", 6)}{linha("mapillary", 7)}</div>
-          <div className="cx-breve em-breve" aria-disabled="true" data-fn="cx_painel_fontes"><span>Ligar ou desligar cada fonte e ver quanto sobra do limite do dia</span><span className="selo selo-breve">em breve</span></div>
-          <div className="cx-breve em-breve" aria-disabled="true" data-fn="cx_banco_flickr"><span>Flickr: fotos em volta do lugar, só licença comercial</span><span className="selo selo-breve">em breve</span></div>
-          <div className="cx-breve em-breve" aria-disabled="true" data-fn="cx_fonte_videos_curtos"><span>Vídeos curtos (TikTok, Instagram) e sites de notícia</span><span className="selo selo-breve">em breve</span></div>
+          <div className="cx-breve em-breve" aria-disabled="true" data-fn="cx_painel_fontes"><span>Ligar ou desligar cada fonte e ver quanto sobra do limite do dia</span><span className="selo selo-breve breve-marca">em breve</span></div>
+          <div className="cx-breve em-breve" aria-disabled="true" data-fn="cx_banco_flickr"><span>Flickr: fotos em volta do lugar, só licença comercial</span><span className="selo selo-breve breve-marca">em breve</span></div>
+          <div className="cx-breve em-breve" aria-disabled="true" data-fn="cx_fonte_videos_curtos"><span>Vídeos curtos (TikTok, Instagram) e sites de notícia</span><span className="selo selo-breve breve-marca">em breve</span></div>
         </div>
       </section>
 
@@ -192,9 +192,9 @@ export default function Conexoes({ config: casco }) {
           <span className="rotulo grupo-rotulo">Contas nos sites</span>
           <div className="cx-fn" data-fn="cx_flow">{linha("flow", 0)}</div>
           <div className="cx-fn" data-fn="cx_entrar_chatgpt">{linha("chatgpt", 1)}</div>
-          <div className="cx-breve em-breve" aria-disabled="true" data-fn="cx_veo"><span>Vídeo no Flow (Veo 3.1 lite): gasta crédito</span><span className="selo selo-breve">em breve</span></div>
-          <div className="cx-breve em-breve" aria-disabled="true" data-fn="ext_pro_lote"><span>Lote automático (versão pro): envia a lista de prompts sozinho</span><span className="selo selo-breve">em breve</span></div>
-          <div className="cx-breve em-breve" aria-disabled="true" data-fn="nv_navegador_embutido"><span>Navegador do PANDORA, já com a extensão, minimizado</span><span className="selo selo-breve">em breve</span></div>
+          <div className="cx-breve em-breve" aria-disabled="true" data-fn="cx_veo"><span>Vídeo no Flow (Veo 3.1 lite): gasta crédito</span><span className="selo selo-breve breve-marca">em breve</span></div>
+          <div className="cx-breve em-breve" aria-disabled="true" data-fn="ext_pro_lote"><span>Lote automático (versão pro): envia a lista de prompts sozinho</span><span className="selo selo-breve breve-marca">em breve</span></div>
+          <div className="cx-breve em-breve" aria-disabled="true" data-fn="nv_navegador_embutido"><span>Navegador do PANDORA, já com a extensão, minimizado</span><span className="selo selo-breve breve-marca">em breve</span></div>
         </div>
       </section>
 

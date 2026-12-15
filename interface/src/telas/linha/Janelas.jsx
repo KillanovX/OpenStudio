@@ -71,7 +71,7 @@ export function JanelaAtalhos({ aoFechar }) {
       <table className="tabela lt-atalhos" data-fn="li_atalhos">
         <tbody>
           {ATALHOS_TXT.map(([t, n]) => <tr key={t}><td>{n}</td><td><span className="tecla">{t}</span></td></tr>)}
-          {ATALHOS_BREVE.map(([t, n]) => <tr key={t} className="em-breve"><td>{n} <span className="selo selo-breve">em breve</span></td><td><span className="tecla">{t}</span></td></tr>)}
+          {ATALHOS_BREVE.map(([t, n]) => <tr key={t} className="em-breve"><td>{n} <span className="selo selo-breve breve-marca">em breve</span></td><td><span className="tecla">{t}</span></td></tr>)}
         </tbody>
       </table>
       <p className="texto-p">Não disparam enquanto você escreve num campo de texto.</p>
@@ -96,7 +96,7 @@ export function JanelaNovaTrilha({ fazer, aoFechar }) {
         <button type="button" className="bt bt-pequeno" data-fn="li_trilhas" disabled={indo} onClick={() => criar("video")}><Film className="ico ico-p" />Vídeo</button>
         <button type="button" className="bt bt-pequeno" data-fn="li_trilhas" disabled={indo} onClick={() => criar("audio")}><Music className="ico ico-p" />Áudio</button>
         <button type="button" className="bt bt-pequeno" data-fn="li_legenda_trilha" disabled aria-disabled="true"
-          title="Legenda própria por trilha chega depois; hoje a legenda segue a voz sozinha"><Captions className="ico ico-p" />Legenda<span className="selo selo-breve">em breve</span></button>
+          title="Legenda própria por trilha chega depois; hoje a legenda segue a voz sozinha"><Captions className="ico ico-p" />Legenda<span className="selo selo-breve breve-marca">em breve</span></button>
       </div>
     </Janela>
   );

@@ -64,7 +64,7 @@ export default function Paga({ params }) {
                 </span>
                 <p className="texto-p pg-nota"><Info className="ico ico-p" />O vídeo de apresentação ainda não está disponível.</p>
                 <button type="button" className="bt bt-fantasma" disabled aria-disabled="true">
-                  <ExternalLink className="ico ico-p" />Assistir o vídeo<span className="selo selo-breve">em breve</span>
+                  <ExternalLink className="ico ico-p" />Assistir o vídeo<span className="selo selo-breve breve-marca">em breve</span>
                 </button>
               </>
             ) : <span className="selo selo-breve vt-breve">Demonstração em breve</span>)}

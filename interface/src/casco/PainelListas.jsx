@@ -158,7 +158,7 @@ export default function PainelListas({ fila, temMimico }) {
           <li><a href={hrefDe("/inteligencia")} data-fn="barra_atalhos_telas"><Sparkles className="ico ico-p" />Inteligência</a></li>
           <li><a href={hrefDe("/navegador")} data-fn="barra_atalhos_telas"><Globe className="ico ico-p" />Geração no navegador</a></li>
           <li><a href="#/marlene" title="Marlene · parceria: buscador de nichos (abre a página com o botão Acessar)" data-fn="marlene_parceira"><Coffee className="ico ico-p" />Marlene</a></li>
-          <li><span className="item-breve em-breve" aria-disabled="true" data-fn="nav_estudios"><Film className="ico ico-p" />Faixa de estúdios<span className="selo selo-breve">em breve</span></span></li>
+          <li><span className="item-breve em-breve" aria-disabled="true" data-fn="nav_estudios"><Film className="ico ico-p" />Faixa de estúdios<span className="selo selo-breve breve-marca">em breve</span></span></li>
           {!SO_NOVA && <li><a href="/chat" title="Volta para a tela de antes (a interface anterior continua no programa)" data-fn="interface_nova_react"><ExternalLink className="ico ico-p" />Abrir a tela de antes</a></li>}
         </ul>
       </details>

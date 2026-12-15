@@ -26,7 +26,7 @@ function VolumeBreve({ nome }) {
   return (
     <>
       <button type="button" className="au-mudo" disabled aria-disabled="true" aria-label={`Silenciar ${nome} (em breve)`} title="Em breve"><Volume2 className="ico ico-p" /></button>
-      <span className="selo selo-breve">em breve</span>
+      <span className="selo selo-breve breve-marca">em breve</span>
     </>
   );
 }
@@ -113,7 +113,7 @@ export default function Faixas({ p, id, mus, mudarMus, musicas, eventos, salvarM
           <Play className="ico ico-p" />{ouvindo ? "Mixando na placa de vídeo…" : "Ouvir mixagem (30 s, placa de vídeo)"}
         </button>
         <button type="button" className="bt" disabled aria-disabled="true">
-          <Cpu className="ico ico-p" />Prévia real (placa de vídeo)<span className="selo selo-breve">em breve</span>
+          <Cpu className="ico ico-p" />Prévia real (placa de vídeo)<span className="selo selo-breve breve-marca">em breve</span>
         </button>
         <button type="button" className="bt bt-principal au-empurra" onClick={aplicar} disabled={!podeAplicar || aplicando}
           title={etapaOk(p, "render_cenas") ? "Leva a nova mixagem para a montagem" : "Disponível depois do render das cenas"} data-fn="so_mixagem_video">

@@ -41,7 +41,7 @@ export default function CalResumo({ doMes, atrasados, mostrarCanal, aoEditar }) 
         <p className="texto-p">Nenhum conteúdo atrasado.</p>
       )}
       {atrasados.length > 6 && <p className="texto-p">E mais {atrasados.length - 6} na grade, em destaque.</p>}
-      <p className="texto-p or-pendente">Os lembretes da Secretária ainda não estão disponíveis.<span className="selo selo-breve">em breve</span></p>
+      <p className="texto-p or-pendente">Os lembretes da Secretária ainda não estão disponíveis.<span className="selo selo-breve breve-marca">em breve</span></p>
       <div className="or-sec-pe">
         <Breve className="bt bt-fantasma bt-pequeno">Abrir a Secretária</Breve>
       </div>

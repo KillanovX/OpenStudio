@@ -84,7 +84,7 @@ export default function MotionAjustes({ p, base, ocupado, gravar }) {
             {!camV && <small className="pp-dica">sem escolha: segue o estilo</small>}
             {!cam.dinamica && <small className="pp-dica">Câmera dinâmica não disponível nesta instalação</small>}
             <button type="button" className="bt bt-pequeno em-breve" disabled aria-disabled="true" data-fn="nv_camera_25d">
-              <Camera className="ico ico-p" />Câmera 2.5D nas cenas prontas<span className="selo selo-breve">em breve</span>
+              <Camera className="ico ico-p" />Câmera 2.5D nas cenas prontas<span className="selo selo-breve breve-marca">em breve</span>
             </button>
           </div>
         </div>

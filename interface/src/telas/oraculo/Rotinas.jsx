@@ -29,7 +29,7 @@ export default function Rotinas() {
         </div>
         <div className="ob-topo-acoes">
           <button type="button" className="bt bt-fantasma" disabled aria-disabled="true" title="Procurar tudo (em breve)">
-            <Search className="ico" />Procurar<span className="ob-tecla">Ctrl K</span><span className="selo selo-breve">em breve</span>
+            <Search className="ico" />Procurar<span className="ob-tecla">Ctrl K</span><span className="selo selo-breve breve-marca">em breve</span>
           </button>
           <button type="button" className="bt bt-fantasma bt-icone" onClick={() => setFaixa(!faixa)} aria-expanded={faixa}
             aria-label="O que esta tela faz" title="O que esta tela faz"><CircleHelp className="ico" /></button>
@@ -50,7 +50,7 @@ export default function Rotinas() {
             <ExternalLink className="ico" />Ver os canais
           </BotaoOraculo>
           <button type="button" className="chip" disabled aria-disabled="true" data-fn="turbo_rotinas">
-            <Plus className="ico" />Nova rotina<span className="selo selo-breve">em breve</span>
+            <Plus className="ico" />Nova rotina<span className="selo selo-breve breve-marca">em breve</span>
           </button>
         </div>
         <BotaoOraculo oraculo={oraculo} className="ob-link" dica="Carteira de canais" data-fn="oraculo_carteira">Carteira de canais</BotaoOraculo>

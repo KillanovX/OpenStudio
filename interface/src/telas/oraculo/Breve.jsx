@@ -4,7 +4,7 @@
 export default function Breve({ className = "bt", children, ...resto }) {
   return (
     <button type="button" className={className + " em-breve"} disabled aria-disabled="true" {...resto}>
-      {children}<span className="selo selo-breve">em breve</span>
+      {children}<span className="selo selo-breve breve-marca">em breve</span>
     </button>
   );
 }

@@ -78,7 +78,7 @@ export default function Motores() {
         </div>
         <div className="bb-topo-acoes">
           <button type="button" className="bt bt-fantasma" disabled aria-disabled="true" title="Procurar projetos, blocos, ações, estilos, vozes, telas">
-            <Search className="ico" />Procurar tudo<span className="mt-tecla">Ctrl K</span><span className="selo selo-breve">em breve</span>
+            <Search className="ico" />Procurar tudo<span className="mt-tecla">Ctrl K</span><span className="selo selo-breve breve-marca">em breve</span>
           </button>
           <Reabrir estado={explica} />
           <button type="button" className="bt" onClick={conferir} disabled={conferindo} data-fn="es_repositorios"
@@ -103,7 +103,7 @@ export default function Motores() {
               <p className="mt-aviso-titulo">As atualizações dos motores ainda não aparecem aqui</p>
               <p className="texto-p">Ainda não disponível: o PANDORA ainda não informa quais motores mudaram. Quando informar, cada um aparece aqui com o que mudou e o que precisa.</p>
             </div>
-            <button type="button" className="bt" disabled aria-disabled="true"><Check className="ico" />Aprovar todas<span className="selo selo-breve">em breve</span></button>
+            <button type="button" className="bt" disabled aria-disabled="true"><Check className="ico" />Aprovar todas<span className="selo selo-breve breve-marca">em breve</span></button>
           </section>
 
           <div className="vazio mt-vazio">
@@ -115,7 +115,7 @@ export default function Motores() {
                 <button type="button" disabled aria-disabled="true">Aprovar</button>
                 <button type="button" disabled aria-disabled="true">Manter a atual</button>
               </div>
-              <button type="button" className="bt bt-pequeno" disabled aria-disabled="true"><Download className="ico ico-p" />Baixar o que falta<span className="selo selo-breve">em breve</span></button>
+              <button type="button" className="bt bt-pequeno" disabled aria-disabled="true"><Download className="ico ico-p" />Baixar o que falta<span className="selo selo-breve breve-marca">em breve</span></button>
             </div>
           </div>
 
@@ -124,7 +124,7 @@ export default function Motores() {
               <p><strong>Nenhuma</strong> aprovada</p>
               <p className="texto-p">O que faltar é baixado antes de aplicar. Os estilos que usam cada motor mudam juntos.</p>
             </div>
-            <button type="button" className="bt bt-principal" disabled aria-disabled="true"><Check className="ico" />Aplicar as aprovadas<span className="selo selo-breve">em breve</span></button>
+            <button type="button" className="bt bt-principal" disabled aria-disabled="true"><Check className="ico" />Aplicar as aprovadas<span className="selo selo-breve breve-marca">em breve</span></button>
           </div>
 
           <section className="cartao mt-instalados" aria-label="Motores instalados">

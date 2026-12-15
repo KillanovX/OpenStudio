@@ -96,7 +96,7 @@ function Miolo({ p, id, recarregar }) {
             <div className="pp-linha-valor">
               <button type="button" className="chip em-breve" disabled aria-disabled="true"
                 title="Falta construir no PANDORA: recomendar o material pela referência anexada">
-                pela referência anexada<span className="selo selo-breve">em breve</span>
+                pela referência anexada<span className="selo selo-breve breve-marca">em breve</span>
               </button>
             </div>
           </div>

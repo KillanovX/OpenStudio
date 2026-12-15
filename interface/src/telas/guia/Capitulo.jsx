@@ -25,7 +25,7 @@ function Funcao({ item }) {
   return (
     <div className={breve ? "gu-funcao em-breve" : "gu-funcao"} aria-disabled={breve ? "true" : undefined}>
       <b>{b}</b><small>{s}</small>
-      {breve && <span className="selo selo-breve">em breve</span>}
+      {breve && <span className="selo selo-breve breve-marca">em breve</span>}
       {marca === "turbo" && (estaFora("turbo") ? PRO : TURBO)}
       {estaFora(marca?.pro) && PRO}
     </div>

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-PANDORA-Gratuito
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
-import { AlignLeft, ArrowUp, ChevronDown, Clapperboard, ExternalLink, Film, Info, LifeBuoy, Play, Plus, Scissors, Shapes, Smartphone, Sparkles, Video } from "lucide-react";
+import { AlignLeft, ArrowUp, ChevronDown, Clapperboard, ExternalLink, Film, Info, Play, Plus, Scissors, Shapes, Smartphone, Sparkles, Video } from "lucide-react";
 import { api } from "../api.js";
 import { abrirAtual, hrefDe } from "../rota.js";
 import { semSinal } from "./projeto/comum.js";
@@ -196,11 +196,7 @@ export default function Inicio({ fila, config }) {
     <div className="inicio-col">
       <FaixaPreparo />
       <CartaoConfiguracoes />
-      <div className="aviso-movimento" data-fn="suporte_aviso_inicio">
-        <LifeBuoy className="ico ico-p" aria-hidden="true" />
-        <span>{"Problemas com o PANDORA? Converse com o chat do PANDORA, que olha o seu PC e explica o que pode estar errado."}</span>
-        <a className="bt bt-pequeno" href={hrefDe("/ajustes?secao=suporte")}>Abrir o chat de suporte</a>
-      </div>
+      {/* o aviso fixo de suporte saiu daqui: o menu já tem "Conserte o PANDORA" e "Ajuda" (Ajustes > Suporte) */}
       <h1 className="titulo-cursivo">O que vamos criar hoje?</h1>
 
       <section className="pedido" aria-label="Novo pedido">
@@ -295,7 +291,7 @@ export default function Inicio({ fila, config }) {
           {fora && <span className="selo">só na versão Pro</span>}
         </motion.a>
         <motion.span {...ITEM} className="cartao compacto porta-inicio em-breve" aria-disabled="true" data-fn="inicio_porta_filmagem">
-          <Clapperboard className="ico" /><strong>Filmagem narrada</strong><span className="selo selo-breve">em breve</span>
+          <Clapperboard className="ico" /><strong>Filmagem narrada</strong><span className="selo selo-breve breve-marca">em breve</span>
         </motion.span>
       </motion.nav>
 
@@ -323,7 +319,7 @@ export default function Inicio({ fila, config }) {
       <section className="cartao compacto secretaria em-breve" aria-label="Secretária" aria-disabled="true">
         <div className="cartao-cab">
           <span className="rotulo">Secretária · hoje</span>
-          <span className="selo selo-breve">em breve</span>
+          <span className="selo selo-breve breve-marca">em breve</span>
         </div>
         <p className="texto-p">Os lembretes do dia ainda não estão disponíveis aqui.</p>
       </section>

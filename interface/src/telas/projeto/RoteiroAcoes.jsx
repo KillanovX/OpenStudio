@@ -51,7 +51,7 @@ export default function RoteiroAcoes({ temRefs, editado, podeDesfazer, desligado
             <Columns2 className="ico" /><span>Ver ao lado da referência</span>
           </button>
           <button type="button" className="mais-item" role="menuitem" disabled aria-disabled="true">
-            <AlignLeft className="ico" /><span>Instruções salvas</span><span className="selo selo-breve">em breve</span>
+            <AlignLeft className="ico" /><span>Instruções salvas</span><span className="selo selo-breve breve-marca">em breve</span>
           </button>
           <button type="button" className="mais-item" role="menuitem" onClick={escolher(() => aoAbrir("minhas"))} disabled={desligado} data-fn="ro_minhas_skills">
             <Settings className="ico" /><span>Minhas skills</span>

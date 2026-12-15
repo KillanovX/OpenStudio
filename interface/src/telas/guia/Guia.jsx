@@ -189,7 +189,7 @@ export default function Guia({ query }) {
               <div className="fila gu-centro">
                 <button type="button" className="bt bt-pequeno" onClick={() => escolherBusca("")}>Limpar a busca</button>
                 <button type="button" className="bt bt-pequeno bt-fantasma" disabled aria-disabled="true">
-                  Falar com a Pandora <span className="selo selo-breve">em breve</span>
+                  Falar com a Pandora <span className="selo selo-breve breve-marca">em breve</span>
                 </button>
               </div>
             </div>

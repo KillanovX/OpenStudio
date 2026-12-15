@@ -25,11 +25,11 @@ a.etapa:hover { color: var(--texto); border-color: var(--borda-ativa); }
 .etapa.feito b { color: var(--verde); }
 .etapa.ativo { color: var(--texto); border-color: transparent; background: transparent; }
 .etapa.ativo b { color: var(--lilas); }
-.etapa.ativo::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--lilas); box-shadow: 0 0 10px var(--lilas); }
+.etapa.ativo::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--lilas); box-shadow: none; }
 .etapa-pilula {
   position: absolute; inset: -1px; z-index: -1; border-radius: inherit;
   background: var(--roxo-ativo); border: 1px solid var(--borda-ativa);
-  box-shadow: 0 0 16px rgba(124, 77, 189, .3), var(--brilho-topo);
+  box-shadow: none;
 }
 .topo-acoes { flex: none; display: flex; align-items: center; gap: var(--e1); }
 
@@ -58,9 +58,8 @@ a.etapa:hover { color: var(--texto); border-color: var(--borda-ativa); }
   width: 300px; max-width: calc(100vw - 64px); padding: var(--e1);
   display: flex; flex-direction: column; gap: 2px;
   border-radius: var(--r-medio); border: 1px solid var(--borda-forte);
-  background: rgba(30, 20, 44, .96);
-  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-  box-shadow: var(--brilho-topo), var(--sombra-flutuante);
+  background: rgba(27, 27, 27, .96);
+  box-shadow: var(--sombra-flutuante);
 }
 .menu-mais-lista button, .menu-mais-lista a {
   display: flex; align-items: center; gap: 12px; min-width: 0; height: 40px; padding: 0 12px;
@@ -80,8 +79,8 @@ a.etapa:hover { color: var(--texto); border-color: var(--borda-ativa); }
 /* faixa "O que esta tela faz" */
 .faixa-tela {
   display: flex; align-items: center; gap: var(--e2); min-width: 0; padding: 12px var(--e2);
-  border-radius: var(--r-medio); border: 1px solid rgba(203, 163, 255, .28);
-  background: linear-gradient(90deg, rgba(124, 62, 200, .22), rgba(92, 42, 153, .06));
+  border-radius: var(--r-medio); border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--superficie-3);
 }
 .faixa-tela > .ico { color: var(--lilas); }
 .faixa-tela p { flex: 1 1 auto; min-width: 0; font-size: 13px; color: var(--texto-2); }
@@ -139,12 +138,12 @@ a.etapa:hover { color: var(--texto); border-color: var(--borda-ativa); }
 .grupo-num {
   width: 24px; height: 24px; flex: none; display: grid; place-items: center; border-radius: 50%;
   font-size: 11px; letter-spacing: 0; color: var(--lilas);
-  background: rgba(92, 42, 153, .35); border: 1px solid rgba(203, 163, 255, .3);
+  background: rgba(255, 255, 255, 0.052); border: 1px solid rgba(255, 255, 255, 0.15);
 }
 .bloco-cab { display: flex; align-items: flex-start; gap: var(--e2); margin-bottom: var(--e2); min-width: 0; }
 .bloco-ico {
   width: 40px; height: 40px; border-radius: 12px; flex: none; display: grid; place-items: center;
-  color: var(--lilas); background: rgba(92, 42, 153, .35); border: 1px solid rgba(203, 163, 255, .25);
+  color: var(--lilas); background: rgba(255, 255, 255, 0.052); border: 1px solid rgba(255, 255, 255, 0.125);
 }
 .bloco-tit { flex: 1 1 auto; min-width: 0; }
 .bloco-tit h3 { display: flex; align-items: center; flex-wrap: wrap; gap: var(--e1); font-size: 16px; font-weight: 600; line-height: 1.4; }
@@ -154,7 +153,7 @@ a.etapa:hover { color: var(--texto); border-color: var(--borda-ativa); }
 /* campos da ideia */
 .pedido {
   display: flex; align-items: flex-start; gap: 12px; min-width: 0; margin-bottom: var(--e2); padding: 12px var(--e2);
-  border-radius: var(--r-medio); border: 1px solid var(--borda); background: rgba(18, 12, 28, .45);
+  border-radius: var(--r-medio); border: 1px solid var(--borda); background: rgba(16, 16, 16, .45);
 }
 .pedido .ico { color: var(--texto-3); margin-top: 2px; }
 .pedido div { min-width: 0; flex: 1 1 auto; }
@@ -172,7 +171,7 @@ select.campo {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a79cb7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 14px, var(--vidro-escuro);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-select.campo option { background: #1e142c; color: var(--texto); }
+select.campo option { background: #1b1b1b; color: var(--texto); }
 .contador { display: flex; justify-content: space-between; gap: var(--e1); font-size: 12px; color: var(--texto-3); }
 
 /* opções em cartão (formato, jeito) */
@@ -184,9 +183,9 @@ select.campo option { background: #1e142c; color: var(--texto); }
 }
 .opcao:hover { border-color: var(--borda-ativa); }
 .opcao:disabled { cursor: not-allowed; opacity: .6; }
-.opcao.ativo { border-color: var(--borda-ativa); background: linear-gradient(180deg, rgba(124, 62, 200, .28), rgba(92, 42, 153, .14)); box-shadow: 0 0 20px rgba(124, 77, 189, .2), var(--brilho-topo); }
-.opcao-figura { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border-radius: 12px; color: var(--texto-2); background: rgba(11, 8, 16, .45); border: 1px solid var(--borda); }
-.opcao.ativo .opcao-figura { color: var(--lilas); border-color: rgba(203, 163, 255, .35); }
+.opcao.ativo { border-color: var(--borda-ativa); background: var(--superficie-3); box-shadow: none; }
+.opcao-figura { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border-radius: 12px; color: var(--texto-2); background: rgba(10, 10, 10, .45); border: 1px solid var(--borda); }
+.opcao.ativo .opcao-figura { color: var(--lilas); border-color: rgba(255, 255, 255, 0.16); }
 .forma { border: 1.6px solid currentColor; border-radius: 4px; }
 .forma.f169 { width: 32px; height: 18px; }
 .forma.f916 { width: 18px; height: 32px; }
@@ -195,7 +194,7 @@ select.campo option { background: #1e142c; color: var(--texto); }
 .opcao-texto span { display: block; font-size: 12px; line-height: 1.4; color: var(--texto-2); }
 .escolha { width: 20px; height: 20px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1.6px solid var(--borda-forte); color: transparent; }
 .escolha .ico { width: 14px; height: 14px; stroke-width: 2.2; }
-.opcao.ativo .escolha { background: var(--lilas); border-color: var(--lilas); color: #2a0f4d; box-shadow: 0 0 10px rgba(203, 163, 255, .5); }
+.opcao.ativo .escolha { background: var(--lilas); border-color: var(--lilas); color: #202020; box-shadow: none; }
 
 /* vídeo 100% animado: o cartão de cada estilo, com a prévia em cima */
 .animado-estilos { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--e2); min-width: 0; }
@@ -206,11 +205,11 @@ select.campo option { background: #1e142c; color: var(--texto); }
 }
 .animado-estilo:hover { border-color: var(--borda-ativa); }
 .animado-estilo:disabled { cursor: not-allowed; opacity: .6; }
-.animado-estilo.ativo { border-color: var(--borda-ativa); background: linear-gradient(180deg, rgba(124, 62, 200, .28), rgba(92, 42, 153, .14)); box-shadow: 0 0 20px rgba(124, 77, 189, .2), var(--brilho-topo); }
-.animado-estilo video, .animado-estilo img, .animado-sem-previa { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; background: #0b0810; }
+.animado-estilo.ativo { border-color: var(--borda-ativa); background: var(--superficie-3); box-shadow: none; }
+.animado-estilo video, .animado-estilo img, .animado-sem-previa { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; background: #0a0a0a; }
 .animado-sem-previa { display: grid; place-items: center; font-size: 12px; color: var(--texto-3); }
-.animado-estilo .escolha { position: absolute; top: 20px; right: 20px; background: rgba(11, 8, 16, .6); }
-.animado-estilo.ativo .escolha { background: var(--lilas); border-color: var(--lilas); color: #2a0f4d; box-shadow: 0 0 10px rgba(203, 163, 255, .5); }
+.animado-estilo .escolha { position: absolute; top: 20px; right: 20px; background: rgba(10, 10, 10, .6); }
+.animado-estilo.ativo .escolha { background: var(--lilas); border-color: var(--lilas); color: #202020; box-shadow: none; }
 
 /* Capricho (RoteiroCapricho.jsx), no Roteiro e na Produção: aqui e não em projeto-roteiro.css, que só vale no Roteiro
    (cada CSS de tela fica cercado na classe dela); lá ele não chegava à Produção e "Capricho" grudava em "tempo estimado" */
@@ -228,13 +227,13 @@ select.campo option { background: #1e142c; color: var(--texto); }
 .seg-anim > .ativo { background: transparent; border-color: transparent; box-shadow: none; }
 .seg-pilula {
   position: absolute; inset: -1px; z-index: -1; border-radius: inherit;
-  background: linear-gradient(180deg, rgba(124, 62, 200, .75), rgba(92, 42, 153, .75));
+  background: var(--superficie-3);
   border: 1px solid var(--borda-ativa);
-  box-shadow: 0 0 14px rgba(124, 77, 189, .35), var(--brilho-topo);
+  box-shadow: none;
 }
 
 /* modo depois da revisão */
-.modo-rev { margin-top: var(--e2); border-radius: var(--r-medio); border: 1px solid var(--borda); background: rgba(18, 12, 28, .35); }
+.modo-rev { margin-top: var(--e2); border-radius: var(--r-medio); border: 1px solid var(--borda); background: rgba(16, 16, 16, .35); }
 .modo-rev-cab {
   display: flex; align-items: center; flex-wrap: wrap; gap: 4px var(--e1); width: 100%; min-height: 48px; padding: var(--e1) var(--e2);
   font-size: 13px; color: var(--texto-2); text-align: left;
@@ -249,7 +248,7 @@ select.campo option { background: #1e142c; color: var(--texto); }
 .resumo-rascunho { display: flex; align-items: center; gap: var(--e1); margin-bottom: var(--e1); font-size: 12px; color: var(--texto-2); }
 .resumo-lista { display: flex; flex-direction: column; margin-bottom: var(--e2); }
 .resumo-lista > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: var(--e1); padding: var(--e1) 0; font-size: 13px; }
-.resumo-lista > div + div { border-top: 1px solid rgba(160, 120, 220, .10); }
+.resumo-lista > div + div { border-top: 1px solid rgba(255, 255, 255, 0.05); }
 .resumo-lista dt { color: var(--texto-3); }
 .resumo-lista dd { min-width: 0; font-weight: 500; color: var(--texto); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .resumo .bt-principal { width: 100%; height: 48px; margin-top: var(--e2); font-size: 14px; }

@@ -10,7 +10,7 @@ export default function Abas({ grupo, rotulo, abas, atual, aoTrocar }) {
         const Ico = a.ico;
         if (a.breve) return (
           <button key={a.id} type="button" className="aba" role="tab" aria-selected="false" aria-disabled="true" disabled>
-            <Ico className="ico ico-p" />{a.nome}<span className="selo selo-breve">em breve</span>
+            <Ico className="ico ico-p" />{a.nome}<span className="selo selo-breve breve-marca">em breve</span>
           </button>
         );
         const sim = a.id === atual;
