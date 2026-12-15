@@ -22,7 +22,7 @@ export default function Tamanho({ params }) {
   );
 }
 
-function Miolo({ p, id, recarregar }) {
+export function Miolo({ p, id, recarregar, embutido }) {
   const avisar = useAvisar();
   const reduzir = useReducedMotionConfig();
   const [ocupado, rodar] = useAcao(avisar);
@@ -42,7 +42,7 @@ function Miolo({ p, id, recarregar }) {
       <section className="cartao" aria-labelledby="pp-tam-tit">
         <div className="cartao-cab">
           <div>
-            <span className="rotulo">3 · Tamanho do texto</span>
+            <span className="rotulo">Tamanho do texto</span>
             <h2 id="pp-tam-tit" className="titulo-secao">Quanto tempo de vídeo?</h2>
           </div>
           {ocupado && <span className="texto-p" role="status">Salvando…</span>}
@@ -75,12 +75,12 @@ function Miolo({ p, id, recarregar }) {
         </p>
       </section>
 
-      <footer className="pp-rodape">
+      {!embutido && <footer className="pp-rodape">
         <span className="texto-p">A escolha grava sozinha no projeto.</span>
         {(p.entrada || {}).animado  // vídeo 100% animado: sem as etapas Motion e Material
           ? <a className="bt bt-principal" href={hrefDe("/p/" + U(id) + "/roteiro")}>Seguir para o Roteiro<ArrowRight className="ico ico-p" /></a>
           : <a className="bt bt-principal" href={hrefDe("/p/" + U(id) + "/motion")}>Seguir para o Motion<ArrowRight className="ico ico-p" /></a>}
-      </footer>
+      </footer>}
 
       <AnimatePresence>
         {janela && <JanelaTamanho key="tam" inicial={alvo || 10000} ocupado={ocupado} aoSalvar={escolher} aoFechar={() => setJanela(false)} />}

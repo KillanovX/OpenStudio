@@ -87,7 +87,7 @@ export default function Aplicar({ e, fixo, aoFechar }) {
       {pede && (
         <p className="es-confirma" role="alert">As cenas deste projeto já foram produzidas. Trocar o estilo refaz as cenas de motion no próximo render. Toque em "Trocar mesmo assim" para continuar.</p>
       )}
-      <p className="texto-p es-nota">A quantidade de motion se ajusta na etapa Motion de cada projeto.</p>
+      <p className="texto-p es-nota">A quantidade de motion se ajusta no plano de cada projeto (Ideia › Motion).</p>
     </Janela>
   );
 }

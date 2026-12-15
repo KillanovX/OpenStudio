@@ -1,36 +1,12 @@
 // PANDORA (versão gratuita) - Copyright (C) 2026 Suavi
 // SPDX-License-Identifier: LicenseRef-PANDORA-Gratuito
-import { useEffect, useState } from "react";
-import { api } from "../../api.js";
-import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
-import { Check, ChevronDown, ChevronLeft, ChevronRight, Eye, RefreshCw, Search } from "lucide-react";
-import { hrefDe } from "../../rota.js";
-import { U } from "../../projeto.js";
+import { Check, ChevronLeft, ChevronRight, RefreshCw } from "lucide-react";
 import { ETAPA_NOME, fmt, seg } from "./comum.js";
 import { SEM_BLOCOS, aprovado, arq, comBlocos, fazendoAgora, pendBloco, st } from "./dadosProducao.js";
 import { DoisToques } from "./PdPecas.jsx";
 
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 
-// as duas regras do Flow na mídia (informativas): lê o estado uma vez, ao abrir a dobra. Ainda não conferido no Flow de verdade.
-function LinhasFlow() {
-  const [nav, setNav] = useState(null);
-  useEffect(() => { api("/api/navegador").then(setNav).catch(() => setNav("erro")); }, []);
-  const lido = nav && nav !== "erro", f = (lido && nav.flow) || {}, viva = lido && nav.extensao && nav.extensao.vista && Date.now() / 1000 - nav.extensao.vista < 90;
-  const selo = (ligado, txt) => <span className={ligado ? "selo selo-ok" : "selo selo-breve"}>{lido ? txt : "lendo…"}</span>;
-  return (
-    <>
-      <button type="button" className="pd-breve" disabled aria-disabled="true" data-fn="pr_marca_dagua_versao_flow">
-        Tem marca d'água: versão do Flow (nunca com rosto de pessoa real)
-        {selo(!!f.login_ok_em, f.login_ok_em ? "login conferido" : "falta conferir o login do Flow")}</button>
-      <button type="button" className="pd-breve" disabled aria-disabled="true" data-fn="pr_teto_de_banco_vira_flow"
-        title={`Até ${f.teto_por_video ?? 0} por bloco, só com a extensão conectada; sem ela nada muda. Ainda não conferido no Flow de verdade.`}>
-        Passou do teto de banco: gerar no Flow
-        {selo(!!f.teto_por_video && viva, !f.teto_por_video ? "desligado" : viva ? `ligado · até ${f.teto_por_video} por bloco` : `até ${f.teto_por_video} por bloco, falta a extensão conectada`)}</button>
-      <p className="texto-p">Ainda não conferido no Flow de verdade. Sem a extensão conectada, nada muda na produção.</p>
-    </>
-  );
-}
 
 // revisor visual do bloco: passo a passo mostra cada plano recusado; automático só o resumo (ele já refaz sozinho)
 export function RevisaoVisual({ id, p, b, k, decidir, ocupado, aoRefazer }) {
@@ -68,11 +44,8 @@ export function RevisaoVisual({ id, p, b, k, decidir, ocupado, aoRefazer }) {
 }
 
 export default function PdBloco({ id, p, B, k, aoSel, player, ocupado, aoAprovar, aoRefazer, aoCorrigir, aoPlanos }) {
-  const reduzir = useReducedMotionConfig();
-  const [midia, setMidia] = useState(true);
   const rod = p.estado === "rodando", montada = st(p, "montagem") === "ok", anim = !!(p.entrada || {}).animado;
   const bs = comBlocos(B) ? B.blocos : null;
-  const linha = hrefDe("/p/" + U(id) + "/linha");
   let cab, corpo;
 
   if (bs) {
@@ -137,34 +110,6 @@ export default function PdBloco({ id, p, B, k, aoSel, player, ocupado, aoAprovar
       <div className="pd-cab">{cab}</div>
       {player}
       {corpo}
-      {!anim && <div className="pd-midia">
-        <button type="button" className="pd-dobra-bt" aria-expanded={midia} aria-controls="pd-midia-corpo" onClick={() => setMidia(!midia)}>
-          <Search className="ico ico-p" />Mídia das cenas e busca<ChevronDown className="ico ico-p pd-seta" />
-        </button>
-        <AnimatePresence initial={false}>
-          {midia && (
-            <motion.div key="midia" id="pd-midia-corpo" className="pd-dobra" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }} transition={{ duration: reduzir ? 0 : 0.25 }}>
-              <div className="pd-midia-corpo">
-                <p className="texto-p">Trocar a mídia de uma cena: use “Trocar uma cena” lá em cima ou clique na cena da linha do tempo. Na Produção, Retomar refaz só as cenas trocadas.</p>
-                <div className="fila">
-                  <a className="bt bt-pequeno" href={linha} data-fn="pr_buscar_materiais" title="Busca, confere e renderiza só as alteradas"><Search className="ico ico-p" />Buscar materiais (na linha do tempo)</a>
-                  <a className="bt bt-pequeno bt-fantasma" href={linha} data-fn="pr_modo_busca" title="Rápido (vai direto aos termos) ou Padrão (planeja o que mostrar)">Modo de busca</a>
-                  <a className="bt bt-pequeno bt-fantasma" href={linha} data-fn="pr_criterios_cena" title="O que precisa aparecer: objeto, época, lugar e fontes">Critérios de busca</a>
-                  <a className="bt bt-pequeno bt-fantasma" href={linha} data-fn="pr_previa_cena" title="Renderiza na placa só o que mudou"><Eye className="ico ico-p" />Gerar prévia desta cena</a>
-                </div>
-                <button type="button" className="pd-breve" disabled aria-disabled="true" data-fn="pr_ordem_da_reserva_de_midia">
-                  Ordem quando falta material: Real, depois outros canais, depois gerada. Nunca foto de outro lugar.<span className="selo selo-breve breve-marca">em breve</span></button>
-                <LinhasFlow />
-                <button type="button" className="pd-breve" disabled aria-disabled="true" data-fn="pr_trocar_uma_peca_do_video">
-                  Regravar só uma peça do vídeo e encaixar no lugar<span className="selo selo-breve breve-marca">em breve</span></button>
-                {/* já existe: Cenas › Buscar e a aba de mídia da linha do tempo mostram o que o juiz viu (li_trocar_midia_tela) */}
-                <a className="bt bt-pequeno bt-fantasma" href={linha}><Eye className="ico ico-p" />O que a IA viu em cada opção (na linha do tempo)</a>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>}
     </section>
   );
 }

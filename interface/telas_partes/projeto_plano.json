@@ -1,6 +1,6 @@
 {"tela": "projeto_plano",
- "rotas": {"/p/:id/referencia": "src/telas/projeto/Referencia.jsx", "/p/:id/tamanho": "src/telas/projeto/Tamanho.jsx",
-           "/p/:id/motion": "src/telas/projeto/Motion.jsx", "/p/:id/material": "src/telas/projeto/Material.jsx"},
+ "rotas": {"/p/:id/referencia": "src/telas/projeto/Ideia.jsx", "/p/:id/tamanho": "src/telas/projeto/Ideia.jsx",
+           "/p/:id/motion": "src/telas/projeto/Ideia.jsx", "/p/:id/material": "src/telas/projeto/Ideia.jsx"},
  "arquivos": ["src/telas/projeto/dadosPlano.js", "src/telas/projeto/PlanoCarga.jsx", "src/telas/projeto/Escolha.jsx",
               "src/telas/projeto/Referencia.jsx", "src/telas/projeto/RefVaga.jsx", "src/telas/projeto/RefJanela.jsx", "src/telas/projeto/RefJeito.jsx",
               "src/telas/projeto/Tamanho.jsx", "src/telas/projeto/Motion.jsx", "src/telas/projeto/MotionEstilos.jsx", "src/telas/projeto/MotionAjustes.jsx",

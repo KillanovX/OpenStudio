@@ -2,19 +2,17 @@
 // SPDX-License-Identifier: LicenseRef-PANDORA-Gratuito
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "motion/react";
-import { BookOpen, Check, Coins, Copy, Eye, Film, Layers, Map as Mapa, Pause, Play, ScrollText, Sparkles, Upload, Zap } from "lucide-react";
+import { Check, Coins, Copy, Layers, Map as Mapa, Pause, Play, ScrollText, Upload } from "lucide-react";
 import Projeto from "../../casco/Projeto.jsx";
 import { useAvisar } from "../../casco/avisos.jsx";
 import { configurar, U, useProjeto } from "../../projeto.js";
 import { hrefDe } from "../../rota.js";
-import { estaFora } from "../../dados.js";
-import { aprovado, aprovarBloco, aprovarStoryboard, arq, blocoParaVer, comBlocos, lerEfeitos, lerMinis, ligarAuto, navegador, pausar,
-  montarVideo, refazerAnimado, reprovarBloco, retomar, revisar, selInicial, st, total, useBlocos } from "./dadosProducao.js";
+import { aprovado, aprovarBloco, aprovarStoryboard, arq, blocoParaVer, comBlocos, ligarAuto, navegador, pausar,
+  montarVideo, refazerAnimado, reprovarBloco, retomar, selInicial, st, total, useBlocos } from "./dadosProducao.js";
 import PdEtapas from "./PdEtapas.jsx";
 import RoteiroCapricho from "./RoteiroCapricho.jsx";
 import PdBloco from "./PdBloco.jsx";
 import PdLado from "./PdLado.jsx";
-import PdLinha from "./PdLinha.jsx";
 import PdPlayer from "./PdPlayer.jsx";
 import { DoisToques, ItemMenu, MenuMais, SemProjeto } from "./PdPecas.jsx";
 import { JanelaCorrigir, JanelaRefazer, JanelaRetomar, JanelaTrocar } from "./PdJanelas.jsx";
@@ -28,20 +26,12 @@ export default function Producao({ params, query, fila }) {
   const { p, erro, recarregar } = useProjeto(id);
   const { B, recarregar: recBlocos } = useBlocos(id, p);
   const [sel, setSel] = useState(() => (query && query.get("b") ? Math.max(0, +query.get("b") - 1) : null));  // ?b=N: veio do Procurar
-  const [efeitos, setEfeitos] = useState([]);
-  const [minis, setMinis] = useState({});
   const [janela, setJanela] = useState(null);
   const [ocupado, setOcupado] = useState("");
   const [agora, setAgora] = useState(null);
   const videoRef = useRef(null);
   const teclaRef = useRef(null);
 
-  useEffect(() => {
-    let vivo = true;
-    lerEfeitos(id).then(x => { if (vivo) setEfeitos(x); });
-    lerMinis(id).then(x => { if (vivo) setMinis(x); });  // só o que a mídia já tem
-    return () => { vivo = false; };
-  }, [id]);
   const bs = comBlocos(B) ? B.blocos : null;
   useEffect(() => { if (bs && (sel == null || !bs[sel])) setSel(selInicial(bs)); }, [bs, sel]);
   useEffect(() => { setAgora(null); }, [sel]);
@@ -122,7 +112,6 @@ export default function Producao({ params, query, fila }) {
     await ligarAuto(id, ligar);
     avisar(ligar ? "Produção em 100% automático." : "Produção passo a passo: você aprova cada bloco.");
   });
-  const acaoConferir = () => fazer("conferir", async () => { await revisar(id); avisar("Conferência começou; os apontamentos aparecem aqui quando terminar."); });
   const abrirTroca = n => {
     if (rod) { avisar("Espere a etapa atual terminar para trocar uma cena.", "erro"); return; }
     setJanela({ tipo: "trocar", n });
@@ -145,7 +134,7 @@ export default function Producao({ params, query, fila }) {
           ) : null}
           {!rod && (
             <button type="button" className={sb ? "bt" : "bt bt-principal"} data-fn="pr_pausar" disabled={!podeRetomar || ocupado === "retomar"}
-              title={podeRetomar ? "Na Produção, Retomar refaz só as cenas trocadas" : "Narre o roteiro primeiro (etapa Voz)"}
+              title={podeRetomar ? "Na Produção, Retomar refaz só as cenas trocadas" : "Narre o roteiro primeiro (no Roteiro, em Voz e narração)"}
               onClick={() => setJanela(refaz ? { tipo: "retomar", refazer: true, titulo: "Fazer a animação de novo?",
                 texto: "A IA escreve as cenas de novo e o vídeo é gravado outra vez na placa de vídeo. O vídeo de agora fica guardado na pasta saida/versoes." }
                 : parada ? { tipo: "retomar", montar: true, titulo: "Montar o vídeo?" } : { tipo: "retomar" })}>
@@ -155,23 +144,18 @@ export default function Producao({ params, query, fila }) {
           {!anim && <button type="button" className="bt" data-fn="pr_trocar_cena" disabled={!cenas.length || rod}
             title={!cenas.length ? "Ainda não há cenas (direção visual)" : rod ? "Espere a etapa atual terminar" : "Mande uma imagem ou um vídeo seu para uma cena"}
             onClick={() => abrirTroca(null)}><Upload className="ico ico-p" />Trocar uma cena</button>}
-          {!anim && <a className="bt bt-fantasma" href={hrefDe("/p/" + U(id) + "/previa")}><Eye className="ico ico-p" />Ver a prévia de 10 s</a>}
           <MenuMais ariaLabel="Mais ações da produção">
             <ItemMenu data-fn="pr_criar_video_completo" Icone={Play} titulo="Produzir tudo" nota="Criar vídeo completo: roda as etapas que faltam"
               disabled={rod || !podeRetomar} onClick={() => setJanela({ tipo: "retomar", titulo: "Produzir tudo?", texto: "Criar vídeo completo: roda as etapas que faltam, respeitando como seguir após a revisão." })} />
             {!anim && <ItemMenu data-fn="pr_corrigir_bloco" Icone={Layers} titulo="Corrigir um bloco" nota="Depois da montagem: corrige uma cena apontada pela revisão"
               disabled={!montada || rod} onClick={() => setJanela({ tipo: "corrigir", titulo: "Corrigir um bloco" })} />}
-            {!anim && <ItemMenu data-fn="pr_linha_atalho" Icone={Film} titulo="Abrir a linha do tempo" nota="aparece depois da voz e da direção" href={hrefDe("/p/" + U(id) + "/linha")} />}
             {anim ? null : e.obra ? (
               <ItemMenu data-fn="pr_mapa" Icone={Mapa} titulo="Conferir mapa" nota="Opcional: ver as regiões do quadro, corrigir um nome, apagar ou desenhar uma caixa"
                 href={"/web/mapa.html?p=" + U(id)} target="_blank" rel="noopener noreferrer" />
             ) : <ItemMenu data-fn="pr_mapa" Icone={Mapa} titulo="Conferir mapa" nota="Só em vídeos com mapa de regiões do quadro" disabled />}
             {!anim && <ItemMenu data-fn="pr_flow_prompts" Icone={Copy} titulo="Copiar prompts para o Flow" nota="Fica na Entrega, em Imagens do Flow" href={hrefDe("/p/" + U(id) + "/entrega")} />}
-            {!anim && <ItemMenu data-fn="pr_estimar_creditos" Icone={Coins} titulo="Estimar créditos e tokens" nota="Em Cenas e materiais" href={hrefDe("/p/" + U(id) + "/cenas")} />}
+            {!anim && <ItemMenu data-fn="pr_estimar_creditos" Icone={Coins} titulo="Estimar créditos e tokens" nota="Na aba Cenas" href={hrefDe("/p/" + U(id) + "/cenas")} />}
             <hr />
-            <ItemMenu Icone={Zap} titulo="Modo turbo de produção" nota={estaFora("turbo") ? "Vai chegar na versão Pro" : "Planeja, constrói e confere tudo de uma vez"} breve />
-            <ItemMenu data-fn="auto_licoes_da_producao" Icone={Sparkles} titulo="Lições deste vídeo" nota="No fim, o que foi trocado vira regra" breve />
-            <ItemMenu data-fn="auto_importar_ensinado" Icone={BookOpen} titulo="Regras do produto" nota="O que foi ensinado vira guia das etapas" breve />
             <ItemMenu Icone={ScrollText} titulo="Ver log" nota="Na Fila e pendências: ler e copiar o registro" href={hrefDe("/fila")} />
           </MenuMais>
         </div>
@@ -184,11 +168,8 @@ export default function Producao({ params, query, fila }) {
           <PdBloco id={id} p={p} B={B} k={k} aoSel={setSel} ocupado={ocupado} aoAprovar={acaoAprovar} aoPlanos={acaoPlanos}
             aoRefazer={() => setJanela({ tipo: "refazer" })} aoCorrigir={() => setJanela({ tipo: "corrigir", titulo: "Refazer um trecho" })}
             player={<PdPlayer {...pl} T={T} videoRef={videoRef} aoTempo={setAgora} />} />
-          <PdLado id={id} p={p} ocupado={ocupado} aoConferir={acaoConferir} aoAuto={acaoAuto} />
+          <PdLado id={id} p={p} ocupado={ocupado} aoAuto={acaoAuto} />
         </div>
-
-        {!anim && <PdLinha id={id} p={p} B={B} T={T} k={k} minis={minis} efeitos={efeitos} cabeca={agora ?? cabInicial}
-          aoBloco={setSel} aoCena={abrirTroca} aoIr={irPara} />}
       </div>
 
       <AnimatePresence>

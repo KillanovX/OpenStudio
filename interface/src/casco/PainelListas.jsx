@@ -144,7 +144,7 @@ export default function PainelListas({ fila, temMimico }) {
       <details className="secao-painel">
         <summary data-fn="nav_secoes_recolher">Atalhos</summary>
         <ul>
-          <li><a href={hrefDe("/novo/longo")} title="Novo vídeo" data-fn="barra_novo_video"><Plus className="ico ico-p" />Novo vídeo</a></li>
+          <li><a href="#/?novo=longo" title="Novo vídeo" data-fn="barra_novo_video"><Plus className="ico ico-p" />Novo vídeo</a></li>
           <li><a href="#procurar" role="button" onClick={procurar} title="Procurar projetos, blocos, ações, estilos, vozes e telas" data-fn="barra_procurar"><Search className="ico ico-p" />Procurar · Ctrl K</a></li>
           <li><a href="#procurar" role="button" onClick={procurar} title="Aprovar o bloco, mudar para aprovar automaticamente, trocar a IA de texto e trocar a voz" data-fn="barra_procurar_acoes"><Search className="ico ico-p" />Ações rápidas · Ctrl K</a></li>
           <li><a href={hrefDe("/bibliotecas")} title="Motores, músicas e sons" data-fn="barra_atalhos_telas"><Layers className="ico ico-p" />Bibliotecas</a></li>

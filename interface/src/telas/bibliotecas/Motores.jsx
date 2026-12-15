@@ -31,9 +31,11 @@ function MenuMais() {
             <a href={hrefDe("/estilos")}><Images className="ico ico-p" /><span className="mt-cresce">Ver em Estilos de animação</span></a>
             <a href={hrefDe("/bibliotecas/sons")}><AudioWaveform className="ico ico-p" /><span className="mt-cresce">Abrir a biblioteca de sons</span></a>
             {/* versão sem o Turbo: o endereço mostra a vitrine (App.jsx) */}
-            <a href={hrefDe("/estilos/importar")} data-fn="es_estilo_novo_soltando_a_pasta">
-              <Upload className="ico ico-p" /><span className="mt-cresce">Importar estilo</span><span className="selo selo-turbo">{estaFora("turbo") ? "⚡ só na Pro" : "⚡ PANDORA TURBO"}</span>
-            </a>
+            {!estaFora("turbo") && (
+              <a href={hrefDe("/estilos/importar")} data-fn="es_estilo_novo_soltando_a_pasta">
+                <Upload className="ico ico-p" /><span className="mt-cresce">Importar estilo</span><span className="selo selo-turbo">⚡ PANDORA TURBO</span>
+              </a>
+            )}
             <a href={hrefDe("/guia?cap=cap-estilos")} data-fn="guia_ver_no_guia">
               <BookOpen className="ico ico-p" /><span className="mt-cresce">Ler o guia: Estilos e motion</span>
             </a>

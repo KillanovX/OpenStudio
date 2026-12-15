@@ -48,7 +48,7 @@ export default function Topo({ total, nFila, aoNovaPasta, arquivados, nArq, aoAr
             </button>
             {novo && (
               <Menu rotulo="Novo vídeo" aoFechar={fecharNovo}>
-                <a role="menuitem" href={hrefDe("/novo/longo")}>
+                <a role="menuitem" href="#/?novo=longo">
                   <Video className="ico" /><span className="mi"><span>Vídeo longo</span><small>16:9 · documentário, ensaio, história</small></span>
                 </a>
                 {!fora("shorts") && (

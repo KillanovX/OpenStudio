@@ -2,18 +2,16 @@
 // SPDX-License-Identifier: LicenseRef-PANDORA-Gratuito
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
-import { AlignLeft, ArrowUp, ChevronDown, Clapperboard, ExternalLink, Film, Info, Play, Plus, Scissors, Shapes, Smartphone, Sparkles, Video } from "lucide-react";
+import { AlignLeft, ArrowUp, ChevronDown, ExternalLink, Film, Info, Play, Plus, Sparkles } from "lucide-react";
 import { api } from "../api.js";
 import { abrirAtual, hrefDe } from "../rota.js";
 import { semSinal } from "./projeto/comum.js";
 import AVATAR from "../estilo/marca/pandorinha-avatar.png";
 import FaixaPreparo from "./preparo/FaixaPreparo.jsx";
-import CartaoConfiguracoes from "./preparo/CartaoConfiguracoes.jsx";
 
 const CURVA = [0.2, 0.7, 0.2, 1];
 const CASCATA = { initial: "fora", animate: "dentro", variants: { dentro: { transition: { staggerChildren: 0.04 } } } };
 const ITEM = { variants: { fora: { opacity: 0, y: 6 }, dentro: { opacity: 1, y: 0, transition: { duration: 0.3, ease: CURVA } } } };
-const SOBE = { whileHover: { y: -2 }, whileFocus: { y: -2 }, transition: { duration: 0.18 } };
 const TONS = ["tom-ambar", "tom-noite", "tom-coral", "tom-roxo"];
 const ETAPA_NOME = { plano_personagem: "personagem", cenas_claude: "cenas", render_personagem: "render", idiomas: "idiomas", trechos: "trechos",
   analise: "análise", plano: "plano das cenas", render_recorte: "render", lado_a_lado: "comparação", motor_pessoal: "animação", blocos3d: "animação 3D (Blocos)",
@@ -114,7 +112,7 @@ function Feitos({ fila, aoComecar }) {
   );
 }
 
-export default function Inicio({ fila, config }) {
+export default function Inicio({ fila, config, query }) {
   const [texto, setTexto] = useState("");
   const [auto, setAuto] = useState(lerAuto);
   const [forcado, setForcado] = useState(null);
@@ -138,6 +136,14 @@ export default function Inicio({ fila, config }) {
     }
     if (novos.length) setAnexos(x => [...x, ...novos]);
   };
+
+  // "Novo vídeo" de qualquer lugar chega aqui (#/?novo=longo ou animado): escolhe a aba e põe o cursor na caixa
+  const novo = query && query.get("novo");
+  useEffect(() => {
+    if (!novo) return;
+    if (novo === "longo" || novo === "animado") setForcado(novo);
+    setTimeout(() => { if (caixa.current) { caixa.current.focus(); caixa.current.scrollIntoView({ block: "center" }); } }, 60);
+  }, [novo]);
 
   // versão sem Shorts (GET /api/beta/cortes): o pedido vira sempre vídeo longo, como na tela atual
   useEffect(() => { api("/api/beta/cortes").then(r => setFora((r.fora || []).includes("shorts"))).catch(() => {}); }, []);
@@ -194,9 +200,8 @@ export default function Inicio({ fila, config }) {
 
   return (
     <div className="inicio-col">
+      {/* um aviso só, e só quando falta algo: o cartão "Leia as configurações" e o de suporte saíram (Ajustes tem os dois) */}
       <FaixaPreparo />
-      <CartaoConfiguracoes />
-      {/* o aviso fixo de suporte saiu daqui: o menu já tem "Conserte o PANDORA" e "Ajuda" (Ajustes > Suporte) */}
       <h1 className="titulo-cursivo">O que vamos criar hoje?</h1>
 
       <section className="pedido" aria-label="Novo pedido">
@@ -216,20 +221,21 @@ export default function Inicio({ fila, config }) {
                   title="16:9 · o vídeo inteiro desenhado por código, no estilo que você escolher" data-fn="longo_video_100_animado">
                   Vídeo 100% animado{formato === "animado" && <motion.span className="aba-risco" layoutId="inicio-aba" transition={{ duration: 0.35, ease: CURVA }} />}
                 </button>
-                <button type="button" role="tab" aria-selected={formato === "short"} className={formato === "short" ? "aba ativo" : "aba"} onClick={() => setForcado("short")}
-                  disabled={fora} title={fora ? "Os Shorts não estão nesta versão." : "Pedido que fala de Shorts ou cortes já vem para cá sozinho"} data-fn="inicio_pedido_shorts">
+                {/* a versão sem Shorts não mostra a aba (antes ficava desligada, como vitrine) */}
+                {!fora && <button type="button" role="tab" aria-selected={formato === "short"} className={formato === "short" ? "aba ativo" : "aba"} onClick={() => setForcado("short")}
+                  title="Pedido que fala de Shorts ou cortes já vem para cá sozinho" data-fn="inicio_pedido_shorts">
                   Shorts{formato === "short" && <motion.span className="aba-risco" layoutId="inicio-aba" transition={{ duration: 0.35, ease: CURVA }} />}
-                </button>
+                </button>}
               </div>
             </LayoutGroup>
-            <a className="chip" href={hrefDe("/inteligencia")} title={selo ? selo.detalhe || selo.texto || "" : "Inteligência"}>
+            <a className="chip" href={hrefDe("/cerebro")} title={selo ? selo.detalhe || selo.texto || "" : "Inteligência"}>
               <Sparkles className="ico" />IA de texto: <strong>{selo ? selo.curto : "ainda não disponível"}</strong><ChevronDown className="ico seta" />
             </a>
           </div>
 
           <textarea ref={caixa} rows={3} maxLength={20000} aria-label="Pedido do vídeo" placeholder="Que vídeo você quer criar? Descreva do seu jeito…"
             value={texto} disabled={enviando}
-            onChange={e => { setTexto(e.target.value); if (e.target.value.length >= 20000) setErro("O pedido vai até 20.000 caracteres. Um roteiro inteiro entra na etapa Roteiro do vídeo."); }}
+            onChange={e => { setTexto(e.target.value); if (e.target.value.length >= 20000) setErro("O pedido vai até 20.000 caracteres. Um roteiro inteiro entra no Roteiro do vídeo (“Já tenho o texto”)."); }}
             onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); enviar(); } }} />
 
           <div className="caixa-rodape">
@@ -259,7 +265,7 @@ export default function Inicio({ fila, config }) {
                   </button>
                 </div>
               </LayoutGroup>
-              {formato === "longo" && <span className="texto-p" title="Tamanho de partida do roteiro; muda na etapa Tamanho do vídeo"><AlignLeft className="ico ico-p" />Roteiro de partida: 10.000 caracteres</span>}
+              {formato === "longo" && <span className="texto-p" title="Tamanho de partida do roteiro; muda na Ideia do vídeo"><AlignLeft className="ico ico-p" />Roteiro de partida: 10.000 caracteres</span>}
             </div>
             <button type="button" className="bt-enviar" aria-label="Enviar pedido" onClick={enviar} disabled={enviando} data-fn="inicio_pedido">
               <ArrowUp className="ico" />
@@ -272,28 +278,6 @@ export default function Inicio({ fila, config }) {
             : formato === "short" ? "Enviar abre o Estúdio de Shorts com o seu pedido." : "Enviar cria o vídeo e abre a Ideia dele, para você conferir antes de produzir."}</p>}
       </section>
 
-      <motion.nav className="portas-inicio" aria-label="Ou comece por um formato" {...CASCATA}>
-        <motion.a {...ITEM} {...SOBE} className="cartao compacto interativo porta-inicio" href={hrefDe("/novo/longo")} title="Vídeo longo" data-fn="inicio_porta_longo">
-          <Video className="ico" /><strong>Vídeo longo</strong><span className="texto-p">16:9 · documentário, ensaio, história</span>
-        </motion.a>
-        <motion.a {...ITEM} {...SOBE} className="cartao compacto interativo porta-inicio" href={hrefDe("/novo/animado")} title="Vídeo 100% animado: escolha o estilo e conte a ideia" data-fn="inicio_porta_animado">
-          <Shapes className="ico" /><strong>Vídeo 100% animado</strong><span className="texto-p">16:9 · o vídeo inteiro desenhado por código</span>
-        </motion.a>
-        {/* versão sem Shorts e Cortes: a porta continua viva e abre a vitrine da função (App.jsx troca a tela pela vitrine) */}
-        <motion.a {...ITEM} {...SOBE} className="cartao compacto interativo porta-inicio"
-          href={hrefDe("/shorts")} title={fora ? "Shorts: só na versão Pro. Veja a demonstração." : "Estúdio de Shorts"} data-fn="inicio_porta_shorts">
-          <Smartphone className="ico" /><strong>Shorts</strong><span className="texto-p">9:16 · do zero ou cortes de um vídeo</span>
-          {fora && <span className="selo">só na versão Pro</span>}
-        </motion.a>
-        <motion.a {...ITEM} {...SOBE} className="cartao compacto interativo porta-inicio"
-          href={fora ? "#/cortes" : hrefDe("/shorts?c=cortes")} title={fora ? "Cortes: só na versão Pro. Veja a demonstração." : "Cortes: abre a frente de cortes no Estúdio de Shorts"} data-fn="inicio_porta_cortes">
-          <Scissors className="ico" /><strong>Cortes</strong><span className="texto-p">9:16 · Shorts tirados de um vídeo seu</span>
-          {fora && <span className="selo">só na versão Pro</span>}
-        </motion.a>
-        <motion.span {...ITEM} className="cartao compacto porta-inicio em-breve" aria-disabled="true" data-fn="inicio_porta_filmagem">
-          <Clapperboard className="ico" /><strong>Filmagem narrada</strong><span className="selo selo-breve breve-marca">em breve</span>
-        </motion.span>
-      </motion.nav>
 
       <section className="continuar" aria-label="Continuar de onde parei">
         <div className="cartao-cab">
@@ -316,13 +300,6 @@ export default function Inicio({ fila, config }) {
 
       <Feitos fila={fila} aoComecar={() => { if (caixa.current) caixa.current.focus(); }} />
 
-      <section className="cartao compacto secretaria em-breve" aria-label="Secretária" aria-disabled="true">
-        <div className="cartao-cab">
-          <span className="rotulo">Secretária · hoje</span>
-          <span className="selo selo-breve breve-marca">em breve</span>
-        </div>
-        <p className="texto-p">Os lembretes do dia ainda não estão disponíveis aqui.</p>
-      </section>
     </div>
   );
 }

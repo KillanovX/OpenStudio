@@ -229,7 +229,7 @@ export default function Conexoes({ config: casco }) {
                 const m = (f.efetiva || [])[0] || (f.id === "diretor" ? "" : config.modelo_llm);
                 return <tr key={f.id}><td>{AREA[f.id] || f.nome}</td><td className="cx-quem-ia">{m ? NOME_IA[m] || m : "desligado"}</td></tr>;
               })}
-              <tr><td title="Vale para o projeto que não escolheu a voz; a etapa Voz do projeto pode trocar">Voz (padrão)</td>
+              <tr><td title="Vale para o projeto que não escolheu a voz; o Roteiro do projeto pode trocar">Voz (padrão)</td>
                 <td><Seletor campo="voz_motor" valor={config.voz_motor || "vozlab"} rotulo="Quem atende a voz" aoMudar={mudar} /></td></tr>
               <tr><td>Imagens geradas</td>
                 <td><Seletor campo="imagem_ia" valor={config.imagem_ia || "auto"} rotulo="Quem gera as imagens" aoMudar={mudar} data-fn="cx_imagem_externo" /></td></tr>
@@ -240,7 +240,7 @@ export default function Conexoes({ config: casco }) {
             </tbody>
           </table>
           {["google_tts", "elevenlabs", "gemini_tts"].includes(config.voz_motor) && (
-            <p className="texto-p">Com {{ google_tts: "o Google", gemini_tts: "o Gemini" }[config.voz_motor] || "a ElevenLabs"}, cada projeto escolhe a voz na etapa Voz. Se o projeto não tiver voz escolhida, a produção para e mostra um aviso; nunca troca de voz sozinha.</p>
+            <p className="texto-p">Com {{ google_tts: "o Google", gemini_tts: "o Gemini" }[config.voz_motor] || "a ElevenLabs"}, cada projeto escolhe a voz no Roteiro (Voz e narração). Se o projeto não tiver voz escolhida, a produção para e mostra um aviso; nunca troca de voz sozinha.</p>
           )}
           {config.voz_motor === "google_tts" && <AvisoGoogle />}
           {config.voz_motor === "gemini_tts" && <AvisoGemini />}

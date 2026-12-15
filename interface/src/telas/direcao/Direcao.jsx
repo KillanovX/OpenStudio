@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-PANDORA-Gratuito
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
-import { TriangleAlert as AlertTriangle, ArrowLeft, ChevronDown, Clock, Copy, Film, History, Play, RefreshCw, Ruler } from "lucide-react";
+import { TriangleAlert as AlertTriangle, ChevronDown, Clock, Copy, Film, History, Play, RefreshCw, Ruler } from "lucide-react";
 import Projeto from "../../casco/Projeto.jsx";
 import { useAvisar } from "../../casco/avisos.jsx";
 import { useProjeto, U } from "../../projeto.js";
@@ -121,7 +121,6 @@ export default function Direcao({ params }) {
         )}
         <header className="topo-tela dv-topo">
           <div className="dv-topo-titulo">
-            <a href={producao} className="bt bt-fantasma bt-pequeno"><ArrowLeft className="ico ico-p" />Voltar à Produção</a>
             <h2 className="titulo-secao dv-titulo">Direção visual</h2>
             <p className="dv-projeto-linha">
               <strong>Longo</strong>
@@ -171,7 +170,7 @@ export default function Direcao({ params }) {
               <div className="vazio-ico"><Film className="ico" /></div>
               <h3>Ainda não há cenas</h3>
               <p>{voz ? "Prepare o storyboard a partir do roteiro, na Produção: as cenas seguem os tempos reais da narração."
-                : "Gere a narração (etapa Voz) antes: o storyboard segue os tempos reais da fala."}</p>
+                : "Gere a narração antes (no Roteiro, em Voz e narração): o storyboard segue os tempos reais da fala."}</p>
               {voz ? <a className="bt" href={producao}>Ir para a Produção</a> : <a className="bt" href={hrefDe("/p/" + U(id) + "/voz")}>Ir para a Voz</a>}
               <p className="texto-p">Enquanto isso, ajuste guias, estilo, personagens e avatar ao lado: tudo vale no próximo storyboard.</p>
             </section>

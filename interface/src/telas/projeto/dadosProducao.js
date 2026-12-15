@@ -91,7 +91,7 @@ export function situacaoPrevia(p, B, b, pronta) {
   const e = p.entrada || {};
   if (e.animado) return ["r", "O vídeo 100% animado é feito inteiro: não tem prévia de 10 s."];
   if (!B || !B.ligado) return ["r", e.formato === "9:16" ? "Shorts saem inteiros (até 60 s): a prévia é do vídeo longo." : "Este projeto produz inteiro (narração importada ou já narrado inteiro): não tem prévia."];
-  if (!b) return ["", "Ainda não começou. Gere a prévia na etapa Voz."];
+  if (!b) return ["", "Ainda não começou. Gere a prévia no Roteiro, em Voz e narração."];
   if (b.decisao) return ["ok", "Prévia aprovada: o resto do vídeo segue sozinho."];
   if (pronta) return ["ok", `pronta · 0:${String(PREVIA_S).padStart(2, "0")}`];
   if (b.estado === "falhou") return ["r", "A prévia parou com erro: veja na produção."];

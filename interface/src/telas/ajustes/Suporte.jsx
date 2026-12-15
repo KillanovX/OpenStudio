@@ -1,7 +1,10 @@
 // PANDORA (versão gratuita) - Copyright (C) 2026 Suavi
 // SPDX-License-Identifier: LicenseRef-PANDORA-Gratuito
 import { useRef, useState } from "react";
-import { Copy, LifeBuoy } from "lucide-react";
+import { BookOpen, Copy, LifeBuoy, RefreshCw, Wrench } from "lucide-react";
+import { abrirConserte } from "../../casco/Conserte.jsx";
+import { hrefDe } from "../../rota.js";
+import { estaFora, foraRespondeu } from "../../dados.js";
 import { api } from "../../api.js";
 import { useAvisar } from "../../casco/avisos.jsx";
 import CampoConversa from "../../casco/conversa/CampoConversa.jsx";
@@ -44,12 +47,38 @@ export function ChatSuporte({ ir }) {
   );
 }
 
+// guia, conserto e atualização moravam no menu lateral; vieram para cá (o menu ficou só com o que se usa todo dia)
+function Ajuda() {
+  const [msg, setMsg] = useState("");
+  const buscando = msg === "Buscando no GitHub…";
+  const buscar = () => {
+    setMsg("Buscando no GitHub…");
+    api("/api/atualizacao/buscar", {}).then(r => setMsg(r.msg), e => setMsg(`Não consegui buscar: ${e.message}`));
+  };
+  // só a grátis se atualiza e se conserta pelo GitHub (o mesmo sinal do menu); a paga atualiza pelo pacote dela
+  const gratis = foraRespondeu() && estaFora("mimico");
+  return (
+    <>
+      <Opcao ico={BookOpen} titulo="Guia do usuário" desc="Um capítulo por tela: o que ela faz, quando usar e os cuidados.">
+        <a className="bt bt-pequeno" href={hrefDe("/guia")} data-fn="barra_ajuda">Abrir o guia</a>
+      </Opcao>
+      {gratis && <Opcao ico={Wrench} titulo="Conserte o PANDORA" desc="Confere o seu PC e oferece consertos; nada muda sem você confirmar.">
+        <button type="button" className="bt bt-pequeno" onClick={() => abrirConserte()} data-fn="conserte_o_pandora">Conferir o PC</button>
+      </Opcao>}
+      {gratis && <Opcao ico={RefreshCw} titulo="Buscar atualização" desc={msg || "Confere o GitHub e, se houver versão nova, atualiza. O menu avisa sozinho quando sair uma."}>
+        <button type="button" className="bt bt-pequeno" onClick={buscar} disabled={buscando} data-fn="buscar_atualizacao_gratis">{buscando ? "Buscando…" : "Buscar agora"}</button>
+      </Opcao>}
+    </>
+  );
+}
+
 export default function Suporte({ ir }) {
   return (
     <>
-      <Cab id="aj-t-suporte" titulo="Suporte" />
-      <Entra i={0}><ChatSuporte ir={ir} /></Entra>
-      <Entra i={1} className="cartao">
+      <Cab id="aj-t-suporte" titulo="Ajuda e suporte" />
+      <Entra i={0} className="cartao"><Ajuda /></Entra>
+      <Entra i={1}><ChatSuporte ir={ir} /></Entra>
+      <Entra i={2} className="cartao">
         <Opcao ico={LifeBuoy} titulo="Canal de suporte" breve data-fn="aj_suporte"
           desc="Aqui vai ficar o canal para tirar dúvidas e pedir ajuda com o PANDORA. Ainda não existe: o endereço entra quando o canal for criado.">
           <button type="button" className="bt bt-pequeno" disabled>Pedir ajuda</button>

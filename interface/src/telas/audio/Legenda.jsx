@@ -108,7 +108,7 @@ export default function Legenda({ refSecao, realce, p, id, leg, mudarLeg, salvar
       )}
 
       {!temVoz ? (
-        <div className="vazio au-vazio"><p>Gere a narração na etapa Voz: a legenda sai das palavras dela.</p>
+        <div className="vazio au-vazio"><p>Gere a narração no Roteiro: a legenda sai das palavras dela.</p>
           <a className="bt bt-pequeno" href={hrefDe("/p/" + U(id) + "/voz")}>Ir para a Voz</a></div>
       ) : segErro && !segs ? (
         <div className="au-pend" role="alert">

@@ -1,28 +1,50 @@
 // PANDORA (versão gratuita) - Copyright (C) 2026 Suavi
 // SPDX-License-Identifier: LicenseRef-PANDORA-Gratuito
-import { useEffect, useState } from "react";
-import { motion, useReducedMotionConfig } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { useAvisar } from "../../casco/avisos.jsx";
 import Projeto from "../../casco/Projeto.jsx";
-import { hrefDe } from "../../rota.js";
+import { hrefDe, useRota } from "../../rota.js";
 import { U, configurar, useProjeto } from "../../projeto.js";
 import CamposIdeia from "./CamposIdeia.jsx";
 import FormatoJeito from "./FormatoJeito.jsx";
-import ResumoPlano from "./ResumoPlano.jsx";
-import { CASCATA, ITEM, estruturaDe, fmt, frase, minutos, refsCheias, useNomesEstilo } from "./comum.js";
-import { TIPOS, canaisDe, lerPedido, mudarAutomatico, valoresDe } from "./dados.js";
+import { Miolo as MioloReferencia } from "./Referencia.jsx";
+import { Miolo as MioloTamanho } from "./Tamanho.jsx";
+import { Miolo as MioloMotion } from "./Motion.jsx";
+import { Miolo as MioloMaterial } from "./Material.jsx";
+import { MAT, refsCheias, useNomesEstilo } from "./comum.js";
+import { canaisDe, lerPedido, mudarAutomatico, valoresDe } from "./dados.js";
 import "../../estilo/projeto.css";
+import "../../estilo/projeto-plano.css";
 
-// /p/:id/ideia: cada linha grava sozinha quando a pessoa sai dela (POST /api/projetos/<id>/config)
-export default function Ideia({ params, config, fila }) {
+// o plano do vídeo numa tela só: a ideia, o tamanho e o jeito à mostra; referências, motion e material dobrados,
+// cada um já com o padrão. Os endereços antigos (/referencia, /tamanho, /motion, /material) abrem esta tela na parte deles.
+const PARTES = ["referencia", "tamanho", "motion", "material"];
+
+function Dobra({ k, aberta, titulo, resumo, children }) {
+  return (
+    <details className="plano-dobra" id={"plano-" + k} open={aberta || undefined}>
+      <summary>
+        <span className="plano-dobra-tit">{titulo}</span>
+        <span className="plano-dobra-resumo">{resumo}</span>
+        <ChevronDown className="ico ico-p plano-dobra-seta" aria-hidden="true" />
+      </summary>
+      <div className="plano-dobra-corpo">{children}</div>
+    </details>
+  );
+}
+
+export default function Ideia({ params, config, fila, ir }) {
   const id = params.id;
   const { p, erro, recarregar } = useProjeto(id);
   const avisar = useAvisar();
-  const reduzir = useReducedMotionConfig();
   const nomes = useNomesEstilo(!!p);
+  const { caminho } = useRota();
+  const parte = PARTES.find(k => caminho.endsWith("/" + k)) || "";
   const [v, setV] = useState(null);
   const [pedido, setPedido] = useState("");
   const [ocupado, setOcupado] = useState("");
+  const rolou = useRef("");
 
   useEffect(() => { setV(null); }, [id]);
   useEffect(() => {
@@ -30,6 +52,17 @@ export default function Ideia({ params, config, fila }) {
     lerPedido(id).then(t => { if (vivo) setPedido(t); }).catch(() => { if (vivo) setPedido(""); });
     return () => { vivo = false; };
   }, [id]);
+  // endereço de uma parte (/motion…): abre a dobra dela e rola até lá, uma vez por endereço
+  useEffect(() => {
+    if (!p || !parte || rolou.current === caminho) return;
+    rolou.current = caminho;
+    setTimeout(() => {
+      const el = document.getElementById("plano-" + parte);
+      if (!el) return;
+      if (el.tagName === "DETAILS") el.open = true;
+      el.scrollIntoView({ block: "start" });
+    }, 120);
+  }, [p, parte, caminho]);
 
   if (!p) {
     return erro ? (
@@ -75,15 +108,13 @@ export default function Ideia({ params, config, fila }) {
     finally { setOcupado(""); }
   }
 
-  const n = refsCheias(e).length, estilo = (e.motion || {}).estilo;
-  const cerebro = config && config.dados && config.dados.inteligencia && config.dados.inteligencia.selo && config.dados.inteligencia.selo.curto;
-  const linhas = [["Formato", "16:9 · Longo"], ["Jeito", p.automatico ? "100% automático" : "Passo a passo"],
-    ["Tipo", (TIPOS.find(t => t[0] === e.tipo_video) || [])[1] || "não escolhido"], ["Idioma", e.idioma || "Português (Brasil)"],
-    ["Canal", e.canal || "nenhum"], ["Referências", e.sem_referencias ? "Sem referências" : n ? `${n} de 3` : "Nenhuma ainda"],
-    ["Tamanho", e.chars_alvo ? `${fmt(e.chars_alvo)} caracteres` : "ainda não escolhido"],
-    ["Duração", e.chars_alvo ? `~${minutos(e.chars_alvo, p)} min (estimativa)` : "—"], ["Estrutura", estruturaDe(e)],
-    ["Estilo", e.animado ? "Vídeo 100% animado" : estilo ? nomes[estilo] || "escolhido" : "ainda não escolhido"], ["Capa", e.texto_capa ? `“${e.texto_capa}”` : "a IA escolhe"],
-    ["IA de texto", cerebro || "ainda não disponível"]];
+  const n = refsCheias(e).length, m = e.motion || {}, t = (e.ritmo || {}).tipos;
+  const resumo = {
+    referencia: e.sem_referencias ? "sem referências" : n ? `${n} de 3 anexada${n > 1 ? "s" : ""}` : "nenhuma · opcional",
+    motion: m.estilo ? nomes[m.estilo] || "estilo escolhido" : "a Pandora escolhe",
+    material: t ? MAT.filter(([k]) => t[k]).map(([k, nome]) => `${t[k]}% ${nome.toLowerCase()}`).join(" · ") : "padrão do estúdio",
+  };
+  const kit = { p, id, recarregar, ir, embutido: true };
 
   return (
     <Projeto p={p} id={id} etapa="ideia" recarregar={recarregar}>
@@ -93,23 +124,39 @@ export default function Ideia({ params, config, fila }) {
           <button type="button" className="bt bt-pequeno" onClick={recarregar}>Tentar de novo</button>
         </div>
       )}
-      <div className="plano">
-        <motion.div className="secoes" variants={CASCATA} initial={reduzir ? false : "hidden"} animate="show">
-          <motion.h2 variants={ITEM} className="grupo-cab"><span className="grupo-num">1</span>A ideia</motion.h2>
-          <motion.section variants={ITEM} className="cartao" aria-labelledby="t-ideia">
-            <CamposIdeia v={vals} mudar={mudar} sair={sair} canais={canaisDe(config && config.dados, e.canal)} canaisErro={config && config.erro}
-              aoTentarCanais={() => config && config.recarregar && config.recarregar()}
-              tipo={e.tipo_video || ""} aoTipo={escolherTipo} ocupado={ocupado} pedido={pedido}
-              nota="Cada linha grava sozinha quando você sai dela." />
-          </motion.section>
-          <FormatoJeito auto={!!p.automatico} aoAuto={escolherAuto} ocupado={ocupado === "auto"} />
-        </motion.div>
+      <div className="plano-unico">
+        <section className="cartao" aria-labelledby="t-ideia">
+          <CamposIdeia v={vals} mudar={mudar} sair={sair} canais={canaisDe(config && config.dados, e.canal)} canaisErro={config && config.erro}
+            aoTentarCanais={() => config && config.recarregar && config.recarregar()}
+            tipo={e.tipo_video || ""} aoTipo={escolherTipo} ocupado={ocupado} pedido={pedido} dobrar />
+        </section>
 
-        <ResumoPlano nome={e.titulo || "Novo vídeo"} estado={frase(p)} linhas={linhas}>
-          <p className="resumo-nota">Você tem roteiro de referência?</p>
-          <a className="bt bt-principal" href={hrefDe("/p/" + U(id) + "/referencia")}>Sim, quero anexar</a>
-          <a className="bt bt-pequeno bt-largo" href={hrefDe("/p/" + U(id) + "/tamanho")}>Não</a>
-        </ResumoPlano>
+        <div id="plano-tamanho"><MioloTamanho {...kit} /></div>
+
+        <FormatoJeito auto={!!p.automatico} aoAuto={escolherAuto} ocupado={ocupado === "auto"} />
+
+        <div className="plano-ajustar">
+          <h2 className="titulo-secao">Ajustar o plano</h2>
+          <p className="texto-p">Opcional. Tudo já vem no padrão do estúdio; abra só o que quiser mudar.</p>
+        </div>
+        <Dobra k="referencia" aberta={parte === "referencia"} titulo="Roteiros de referência" resumo={resumo.referencia}>
+          <MioloReferencia {...kit} />
+        </Dobra>
+        {!e.animado && (
+          <Dobra k="motion" aberta={parte === "motion"} titulo="Motion e câmera" resumo={resumo.motion}>
+            <MioloMotion {...kit} />
+          </Dobra>
+        )}
+        {!e.animado && (
+          <Dobra k="material" aberta={parte === "material"} titulo="De que é feita cada cena" resumo={resumo.material}>
+            <MioloMaterial {...kit} />
+          </Dobra>
+        )}
+
+        <footer className="pp-rodape plano-pe">
+          <span className="texto-p">Cada escolha grava sozinha no projeto.</span>
+          <a className="bt bt-principal" href={hrefDe("/p/" + U(id) + "/roteiro")}>Ir para o roteiro<ArrowRight className="ico ico-p" /></a>
+        </footer>
       </div>
     </Projeto>
   );

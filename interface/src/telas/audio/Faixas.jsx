@@ -43,7 +43,7 @@ export default function Faixas({ p, id, mus, mudarMus, musicas, eventos, salvarM
   const dur = p.voz && p.voz.duracao;
   const marcas = dur ? [0, dur / 3, (2 * dur) / 3, dur].map(seg) : [];
   const podeAplicar = etapaOk(p, "render_cenas") && !bloqueado;
-  const dica = !p.voz ? "Gere a narração (etapa Voz) para ouvir a mixagem."
+  const dica = !p.voz ? "Gere a narração (no Roteiro) para ouvir a mixagem."
     : podeOuvir ? "Ouça um trecho para conferir o equilíbrio entre voz, música e efeitos." : "Escolha uma faixa para ouvir a mixagem.";
 
   // grava antes de mixar: a prévia usa o que está salvo no projeto

@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: LicenseRef-PANDORA-Gratuito
 import { useState } from "react";
 import { Plus, Video } from "lucide-react";
-import { hrefDe } from "../../rota.js";
 import Linha from "./Linha.jsx";
 import { pastaDe } from "./dados.js";
 
@@ -16,7 +15,7 @@ export default function Lista({ todos, lista, pastas, aoLimpar, acoes }) {
       <span className="vazio-ico"><Video className="ico" /></span>
       <h3>Nenhum vídeo ainda</h3>
       <p>Comece um vídeo pelo botão Novo vídeo, lá em cima. Ele aparece aqui com o estado de cada etapa.</p>
-      <a className="bt bt-principal" href={hrefDe("/novo/longo")}><Plus className="ico" />Novo vídeo longo</a>
+      <a className="bt bt-principal" href="#/?novo=longo"><Plus className="ico" />Novo vídeo longo</a>
     </div>
   );
 

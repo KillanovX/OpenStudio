@@ -172,10 +172,11 @@ export default function Estilos() {
             <Info className="ico" />
           </button>
           {/* versão sem o Turbo: o endereço mostra a vitrine (App.jsx), o servidor recusa a importação */}
-          <a href={hrefDe("/estilos/importar")} className="bt" data-fn="es_estilo_novo_soltando_a_pasta"
-            title={estaFora("turbo") ? "Importar estilo: só na versão Pro. Veja a demonstração." : "Trazer um estilo novo: solte o .zip ou a pasta dele"}>
-            <Plus className="ico" />Importar estilo{estaFora("turbo") && <span className="selo">só na Pro</span>}
-          </a>
+          {!estaFora("turbo") && (
+            <a href={hrefDe("/estilos/importar")} className="bt" data-fn="es_estilo_novo_soltando_a_pasta" title="Trazer um estilo novo: solte o .zip ou a pasta dele">
+              <Plus className="ico" />Importar estilo
+            </a>
+          )}
         </div>
       </header>
 
@@ -197,11 +198,10 @@ export default function Estilos() {
       <div className="abas-linha">
         <LayoutGroup id="estilos-abas">
           <div className="abas aba-desliza" role="tablist" aria-label="Tipo de estilo">
-            {[["animacao", "Estilos de animação", null], ["motion", "Biblioteca de motion", lista ? lista.length : null]].map(([k, t, n]) => (
+            {[["animacao", "Estilos de animação", null], ["motion", "Biblioteca de motion", lista ? lista.length : null]].filter(([k]) => k !== "animacao" || !estaFora("shorts")).map(([k, t, n]) => (
               <button key={k} type="button" role="tab" id={`aba-${k}`} aria-selected={aba === k} aria-controls="estilos-painel"
                 className={aba === k ? "aba ativo" : "aba"} onClick={() => setAba(k)} data-fn={k === "motion" ? "es_galeria" : undefined}>
                 {t}{n != null && <span className="conta-aba">{fmt(n)}</span>}
-                {k === "animacao" && estaFora("shorts") && <span className="selo">só na Pro</span>}
                 {aba === k && <motion.span className="aba-risco" layoutId="estilos-aba-risco" transition={pilula} />}
               </button>
             ))}

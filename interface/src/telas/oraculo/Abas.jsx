@@ -35,9 +35,12 @@ export default function Abas({ atual }) {
   return (
     <nav className="abas aba-desliza or-abas" aria-label="Seções do Oráculo">
       {COMUNS.map(x => aba(x, false))}
-      <span className="or-abas-sep" aria-hidden="true" />
-      {TURBO.map(x => aba(x, true))}
-      <span className="selo selo-turbo or-abas-selo">{selo}</span>
+      {/* versão sem o Turbo: as abas dele não aparecem (a vitrine da Pro é um link só, no pé do menu) */}
+      {!estaFora("turbo") && <>
+        <span className="or-abas-sep" aria-hidden="true" />
+        {TURBO.map(x => aba(x, true))}
+        <span className="selo selo-turbo or-abas-selo">{selo}</span>
+      </>}
     </nav>
   );
 }

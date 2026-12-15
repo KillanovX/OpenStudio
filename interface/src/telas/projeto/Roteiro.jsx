@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
 import { Plus } from "lucide-react";
 import { useProjeto, U } from "../../projeto.js";
+import { useRota } from "../../rota.js";
 import { useAvisar } from "../../casco/avisos.jsx";
 import Projeto from "../../casco/Projeto.jsx";
 import { CASCATA, ITEM, refsCheias, roteiroLiberado } from "./comum.js";
@@ -19,14 +20,18 @@ import RoteiroComparar from "./RoteiroComparar.jsx";
 import RoteiroLado from "./RoteiroLado.jsx";
 import RoteiroSkills from "./RoteiroSkills.jsx";
 import { JanelaNerd } from "./RoteiroNerd.jsx";
+import { VozCorpo } from "./Voz.jsx";
 import "../../estilo/projeto-roteiro.css";
 
 const VISIVEIS = 8;
 
 export default function Roteiro({ params, fila, config, ir }) {
   const id = params.id;
-  const { p, erro, recarregar } = useProjeto(id);
+  const proj = useProjeto(id);
+  const { p, erro, recarregar } = proj;
   const avisar = useAvisar();
+  const { caminho } = useRota();
+  const naVoz = caminho.endsWith("/voz");
   const reduzir = useReducedMotionConfig();
   const texto = (p && p.roteiro && p.roteiro.texto) || "";
   const salvos = useMemo(() => blocosDe(texto), [texto]);
@@ -41,6 +46,12 @@ export default function Roteiro({ params, fila, config, ir }) {
 
   // texto novo no servidor (escrito, salvo ou reescrito): a edição recomeça dele
   useEffect(() => { setBlocos(salvos); setHist([]); }, [salvos]);
+  // o endereço antigo da Voz (/p/:id/voz) abre esta tela na parte da narração
+  const temP = !!p;
+  useEffect(() => {
+    if (!temP || !naVoz) return;
+    setTimeout(() => { const el = document.getElementById("rt-narracao"); if (el) el.scrollIntoView({ block: "start", behavior: reduzir ? "auto" : "smooth" }); }, 150);
+  }, [temP, naVoz, reduzir]);
 
   if (!p) {
     return erro ? (
@@ -116,8 +127,8 @@ export default function Roteiro({ params, fila, config, ir }) {
       <div className="rt">
         <div className="topo-tela">
           <div>
-            <h2 className="titulo-secao rt-titulo">Roteiro e voz</h2>
-            <p className="subtitulo">Roteiro e voz do vídeo numa tela só. Revise, edite à mão e escolha quem narra.</p>
+            <h2 className="titulo-secao rt-titulo">Roteiro</h2>
+            <p className="subtitulo">Leia, edite à mão e aprove. A voz e a narração ficam logo abaixo.</p>
           </div>
           {rt && (
             <RoteiroAcoes temRefs={refs.length > 0} editado={editado} podeDesfazer={hist.length > 0} desligado={travado}
@@ -165,6 +176,11 @@ export default function Roteiro({ params, fila, config, ir }) {
             </div>
           </div>
         )}
+
+        <section id="rt-narracao" className="rt-narracao" aria-labelledby="rt-narracao-tit">
+          <h2 id="rt-narracao-tit" className="titulo-secao">Voz e narração</h2>
+          <VozCorpo params={params} fila={fila} config={config} ir={ir} proj={proj} embutido />
+        </section>
 
         <AnimatePresence>
           {janela === "colar" && (

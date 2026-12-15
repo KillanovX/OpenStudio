@@ -20,7 +20,7 @@ export default function Audio({ params, config }) {
     );
   }
   return (
-    <Projeto p={p} id={id} etapa="voz" recarregar={recarregar}>
+    <Projeto p={p} id={id} etapa="audio" recarregar={recarregar}>
       <Miolo key={id} p={p} id={id} config={config} />
     </Projeto>
   );

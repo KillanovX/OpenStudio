@@ -267,3 +267,33 @@ select.campo option { background: #faf9f7; color: var(--texto); }
   .faixa-tela { flex-wrap: wrap; }
   .campo-com-bt { flex-wrap: wrap; }
 }
+
+/* ---------- trilha de 4 etapas (12/2026) ---------- */
+/* o plano numa tela só: ideia, tamanho e jeito à mostra; o resto em dobras com o padrão já marcado */
+.plano-unico { display: flex; flex-direction: column; gap: var(--e3); max-width: 960px; min-width: 0; }
+.plano-unico .pp-tela { gap: var(--e2); }
+.plano-ajustar { margin-top: var(--e2); }
+.plano-ajustar .texto-p { margin: 2px 0 0; }
+.plano-dobra { border-radius: var(--r-grande); background: var(--superficie); }
+.plano-dobra > summary { display: flex; align-items: center; gap: var(--e2); min-height: 56px; padding: 0 var(--e3); cursor: pointer; list-style: none; border-radius: var(--r-grande); }
+.plano-dobra > summary::-webkit-details-marker { display: none; }
+.plano-dobra > summary:hover { background: var(--superficie-2); }
+.plano-dobra-tit { font-weight: 600; }
+.plano-dobra-resumo { flex: 1 1 auto; min-width: 0; color: var(--texto-3); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.plano-dobra-seta { flex: none; color: var(--texto-3); transition: transform .2s; }
+.plano-dobra[open] > summary .plano-dobra-seta { transform: rotate(180deg); }
+.plano-dobra[open] > summary { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.plano-dobra-corpo { padding: 0 var(--e3) var(--e3); }
+.plano-dobra-corpo .cartao { padding: 0; background: none; border: 0; box-shadow: none; }
+.plano-pe { margin-top: var(--e2); }
+.mais-ideia { margin-top: var(--e2); border-top: 1px solid var(--borda); }
+.mais-ideia > summary { padding: var(--e2) 0 0; cursor: pointer; font-weight: 500; color: var(--texto-2); }
+.mais-ideia[open] > summary { margin-bottom: var(--e2); }
+.mais-ideia > summary:hover { color: var(--texto); }
+
+/* as abas da Produção (antes eram telas soltas, com "Voltar à Produção") */
+.proj-abas-producao { margin-top: var(--e1); }
+
+/* a narração mora no Roteiro */
+.rt-narracao { display: flex; flex-direction: column; gap: var(--e2); margin-top: var(--e5); padding-top: var(--e4); border-top: 1px solid var(--borda); scroll-margin-top: var(--e3); }
+.rt-narracao > .titulo-secao { font-size: 20px; }

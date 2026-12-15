@@ -19,7 +19,7 @@ import "../../estilo/ajustes.css";
 const SECOES = {
   geral: ["Geral", Settings2], aprendeu: ["O que a Pandora aprendeu", BookOpen], projetos: ["Projetos e pastas", Folder],
   sistema: ["Sistema", Monitor], atalhos: ["Atalhos de estúdio", Keyboard], sobre: ["Sobre", ShieldCheck],
-  suporte: ["Suporte", LifeBuoy],
+  suporte: ["Ajuda e suporte", LifeBuoy],
 };
 const FACIL = [0.2, 0.7, 0.2, 1];
 const SEM = { dados: null, erro: null, recarregar: async () => {} };
@@ -81,7 +81,7 @@ export default function Ajustes({ query, fila, config = SEM, ir }) {
         <nav className="aj-nav" aria-label="Seções dos ajustes">
           {item("geral")}
           <a className="aj-item" href={hrefDe("/conexoes")}><Link2 className="ico" aria-hidden="true" /><span>Conexões</span></a>
-          <a className="aj-item" href={hrefDe("/inteligencia")}><Sparkles className="ico" aria-hidden="true" /><span>IA de texto</span></a>
+          <a className="aj-item" href={hrefDe("/cerebro")}><Sparkles className="ico" aria-hidden="true" /><span>IA de texto</span></a>
           {item("aprendeu")}
           {item("projetos")}
           <hr />
