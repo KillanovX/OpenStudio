@@ -7,7 +7,7 @@
 .secao-painel summary .conta {
   margin-left: auto; min-width: 22px; height: 20px; padding: 0 6px; border-radius: var(--r-pilula);
   display: inline-grid; place-items: center; font-size: 11px; letter-spacing: 0;
-  color: var(--texto-2); background: rgba(255, 255, 255, .06);
+  color: var(--texto-2); background: rgba(0, 0, 0, 0.045);
 }
 .secao-painel summary .conta.ambar { color: var(--ambar-texto); background: var(--ambar-grad); }
 .secao-painel summary:has(.conta)::after { margin-left: 0; }
@@ -16,7 +16,7 @@
 .item-meta { display: flex; justify-content: space-between; gap: var(--e1); font-size: 11px; color: var(--texto-2); }
 .secao-painel li a.item-espera { border: 1px solid rgba(239, 170, 69, .32); background: rgba(239, 170, 69, .08); }
 .secao-painel li a.item-espera:hover { background: rgba(239, 170, 69, .14); }
-.item-espera .item-titulo { color: #ffca85; }
+.item-espera .item-titulo { color: #8e550b; }
 /* Cancelar na lista Em produção da barra (11/12): o dois toques da Fila, repetido porque o fila.css só vale na tela dela */
 .secao-painel li.item-producao { display: flex; flex-direction: column; gap: 2px; }
 .item-cancelar { align-self: flex-end; padding: 0 var(--e1) 2px; }
@@ -72,7 +72,7 @@ button.status-placa:hover { border-color: var(--borda-ativa); }
   display: flex; align-items: center; gap: var(--e1);
   padding: 4px 8px; border-radius: 8px; font-size: 12px; color: var(--texto-2);
 }
-.painel-acoes a:hover { color: var(--texto); background: rgba(255, 255, 255, .04); }
+.painel-acoes a:hover { color: var(--texto); background: rgba(0, 0, 0, 0.03); }
 
 /* ---- Estúdio · Início: copiado do <style> do protótipo 01 (não está no base-v2.css) ---- */
 .principal.inicio { padding-top: 96px; container-type: inline-size; }
@@ -101,7 +101,7 @@ button.status-placa:hover { border-color: var(--borda-ativa); }
 .chip .seta { width: 14px; height: 14px; opacity: .7; }
 .chip strong { color: var(--texto); font-weight: 600; }
 .chip-icone { width: 32px; padding: 0; justify-content: center; }
-.chip-pede { color: var(--texto); border-style: dashed; border-color: rgba(255, 255, 255, 0.16); }
+.chip-pede { color: var(--texto); border-style: dashed; border-color: rgba(0, 0, 0, 0.12); }
 .chip-turbo .ico { color: var(--ambar); }
 .seg-mini { flex: none; width: auto; padding: 2px; border-radius: var(--r-pilula); }
 .seg-mini > * { height: 26px; padding: 0 12px; border-radius: var(--r-pilula); font-size: 12px; }
@@ -112,14 +112,14 @@ button.status-placa:hover { border-color: var(--borda-ativa); }
 .feitos-bt[aria-expanded="false"] .ico { transform: rotate(-90deg); }
 .feitos-dica { display: inline-flex; align-items: center; gap: 6px; }
 .feitos-grupos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e3); min-width: 0; }
-.grupo { min-width: 0; padding: var(--e2); border-radius: var(--r-grande); border: 1px solid var(--borda); background: rgba(16, 16, 16, .35); }
+.grupo { min-width: 0; padding: var(--e2); border-radius: var(--r-grande); border: 1px solid var(--borda); background: var(--superficie-2); }
 .grupo .rotulo { display: block; margin-bottom: var(--e2); }
 .grupo-minis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e2); min-width: 0; }
 .video { display: flex; flex-direction: column; gap: var(--e1); min-width: 0; text-align: left; border-radius: 12px; }
 .video .mini-169 { transition: border-color .2s, box-shadow .2s, transform .2s; }
 .video:hover .mini-169 { border-color: var(--borda-ativa); transform: translateY(-2px); box-shadow: none; }
 .mini-play { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; opacity: 0; transition: opacity .2s; }
-.mini-play span { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(10, 10, 10, .55); border: 1px solid rgba(255, 255, 255, .16);}
+.mini-play span { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(10, 10, 10, .55); border: 1px solid rgba(0, 0, 0, 0.12); color: #fff; }
 .video:hover .mini-play { opacity: 1; }
 .video-titulo { font-size: 13px; font-weight: 600; color: var(--texto); }
 .video-meta { font-size: 12px; color: var(--texto-2); margin-top: -4px; }
@@ -127,7 +127,7 @@ button.status-placa:hover { border-color: var(--borda-ativa); }
 .secretaria { margin-top: var(--e6); width: min(440px, 100%); }
 .secretaria .cartao-cab { margin-bottom: var(--e1); }
 .lembrete { display: flex; align-items: center; gap: 12px; min-width: 0; padding: var(--e1) 0; font-size: 13px; }
-.lembrete + .lembrete { border-top: 1px solid rgba(255, 255, 255, 0.05); }
+.lembrete + .lembrete { border-top: 1px solid rgba(0, 0, 0, 0.038); }
 .lembrete .reticencias { flex: 1 1 auto; }
 .lembrete a { flex: none; font-size: 12px; font-weight: 600; }
 
@@ -184,21 +184,21 @@ button.status-placa:hover { border-color: var(--borda-ativa); }
 }
 .aviso-google > .ico { flex: none; margin-top: 2px; color: var(--ambar); }
 .aviso-google > div { flex: 1 1 auto; min-width: 0; }
-.aviso-google strong { color: #ffca85; font-weight: 600; }
+.aviso-google strong { color: #8e550b; font-weight: 600; }
 .aviso-google ul { display: flex; flex-direction: column; gap: 4px; margin: 6px 0 10px; padding-left: 18px; list-style: disc; }
 .aviso-google .fila { flex-wrap: wrap; }
 
 /* avisos rápidos no canto (casco/avisos.jsx), o "toast" da tela atual */
 .avisos { position: fixed; right: var(--e3); bottom: var(--e3); z-index: 60; display: flex; flex-direction: column; gap: var(--e1); max-width: min(420px, calc(100vw - 48px)); pointer-events: none; }
 .aviso-rapido {
-  padding: var(--e1) var(--e2); border-radius: var(--r-medio); font-size: 13px; line-height: 1.45; color: var(--texto);
+  padding: var(--e1) var(--e2); border-radius: var(--r-medio); font-size: 13px; line-height: 1.45; color: #fff;
   background: rgba(27, 27, 27, .96); border: 1px solid var(--borda-ativa); box-shadow: none;
 }
-.aviso-rapido.erro { border-color: rgba(240, 128, 110, .55); color: #ffd3cb; }
+.aviso-rapido.erro { border-color: rgba(240, 128, 110, .55); color: #8e1f0b; }
 
 /* faixa "Falta conectar uma IA" da tela Início (telas/preparo/FaixaPreparo.jsx): usa a base do .aviso-movimento */
 /* cartão "IMPORTANTE: leia as configurações" (telas/preparo/CartaoConfiguracoes.jsx): lilás, para não parecer erro */
-.aviso-movimento.leia-config { border-color: rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.04); }
+.aviso-movimento.leia-config { border-color: rgba(0, 0, 0, 0.12); background: rgba(0, 0, 0, 0.03); }
 .leia-config-links { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: var(--e1); }
 .aviso-movimento.preparo-ok { border-color: rgba(98, 196, 140, .32); background: rgba(98, 196, 140, .08); }
 .preparo-caixa, .preparo-cartoes { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: var(--e1); align-items: center; }

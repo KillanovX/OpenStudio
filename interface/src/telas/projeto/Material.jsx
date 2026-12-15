@@ -73,7 +73,7 @@ function Miolo({ p, id, recarregar }) {
 
         <div className="pp-barra" aria-hidden="true">
           {MAT.filter(([k]) => atual[k]).map(([k, n, , c]) => (
-            <span key={k} style={{ width: atual[k] + "%", background: c, color: k === "video_gerado" ? "#fff" : undefined }} title={`${n} ${atual[k]}%`}>
+            <span key={k} style={{ width: atual[k] + "%", background: c }} title={`${n} ${atual[k]}%`}>
               {atual[k] >= 8 ? `${n.split(" ")[0].toLowerCase()} ${atual[k]}` : ""}
             </span>
           ))}

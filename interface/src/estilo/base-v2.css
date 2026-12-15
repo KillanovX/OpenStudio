@@ -1,13 +1,13 @@
 /* =========================================================
    PANDORA · base-v2.css
-   Sistema visual "vidro roxo" de todas as telas.
+   Sistema visual "Papel" de todas as telas (claro, Inter, tom em vez de borda).
    ========================================================= */
 
-/* ---------- 1. Letras locais ---------- */
+/* ---------- 1. Letras locais (Inter no texto; Pinyon só no "P" da marca) ---------- */
 @font-face {
-  font-family: "Plus Jakarta Sans";
-  src: url("marca/PlusJakartaSans-wght.ttf") format("truetype");
-  font-weight: 200 800;
+  font-family: "Inter";
+  src: url("marca/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
@@ -20,45 +20,47 @@
 }
 
 /* ---------- 2. Variáveis ---------- */
-/* Tema neutro (12/2026): superfícies chapadas em cinza quente-neutro, sem vidro fosco, sem brilho e sem degradê.
-   A cor fica para o que importa: o botão principal e os estados (pronto, atenção, erro). */
+/* Tema "Papel" (12/2026): claro, papel levemente quente e tinta quase preta. Profundidade por tom (branco sobre papel),
+   quase sem borda; âmbar escuro só no item ativo e nos links; cor de estado só onde diz algo (pronto, atenção, erro). */
 :root {
   interpolate-size: allow-keywords; /* deixa a altura do painel animar */
+  color-scheme: light;
 
   /* fundo, superfícies e texto */
-  --fundo: #0e0e10;
-  --superficie: #161618;
-  --superficie-2: #1d1d20;
-  --superficie-3: #252529;
-  --texto: #ececee;
-  --texto-2: #a3a3ab;
-  --texto-3: #74747c;
+  --fundo: #f6f5f1;
+  --superficie: #ffffff;
+  --superficie-2: #efede8;
+  --superficie-3: #e6e3dc;
+  --texto: #1b1a18;
+  --texto-2: #55534e;
+  --texto-3: #6f6d67;
 
-  /* cores de estado (o nome --lilas ficou por compatibilidade: hoje é o realce neutro) */
-  --lilas: #d4d4d8;
-  --coral: #e5806a;
-  --verde: #5fbf8a;
-  --roxo-ativo: rgba(255, 255, 255, .07);
-  --borda-ativa: rgba(255, 255, 255, .22);
+  /* realce (o nome --lilas ficou por compatibilidade: hoje é o âmbar escuro dos links e do item ativo) */
+  --acento: #8a5300;
+  --lilas: var(--acento);
+  --coral: #b8402b;
+  --verde: #1d7f48;
+  --roxo-ativo: #efe6d6;
+  --borda-ativa: rgba(138, 83, 0, .30);
 
-  /* âmbar: a única cor de marca, só no botão principal e no selo Turbo */
-  --ambar: #e8a33d;
-  --ambar-grad: #e8a33d;
-  --ambar-texto: #241500;
+  /* âmbar: aviso e selo Turbo */
+  --ambar: #9a5b00;
+  --ambar-grad: #9a5b00;
+  --ambar-texto: #ffffff;
 
-  /* destaque principal (âmbar no Estúdio e no Shorts) */
-  --destaque: var(--ambar);
-  --destaque-grad: var(--ambar);
-  --destaque-texto: var(--ambar-texto);
+  /* botão principal: tinta */
+  --destaque: #1b1a18;
+  --destaque-grad: #1b1a18;
+  --destaque-texto: #ffffff;
   --destaque-brilho: transparent;
 
   /* superfícies (os nomes "vidro" ficaram por compatibilidade: hoje são chapados) */
   --vidro-moldura: var(--fundo);
   --vidro: var(--superficie);
   --vidro-escuro: var(--superficie-2);
-  --borda-moldura: rgba(255, 255, 255, .06);
-  --borda: rgba(255, 255, 255, .08);
-  --borda-forte: rgba(255, 255, 255, .12);
+  --borda-moldura: rgba(0, 0, 0, .06);
+  --borda: rgba(0, 0, 0, .08);
+  --borda-forte: rgba(0, 0, 0, .13);
   --brilho-topo: 0 0 0 0 transparent;
 
   /* raios */
@@ -74,23 +76,24 @@
   /* sombras: só onde algo flutua por cima (menus e janelas) */
   --sombra-moldura: none;
   --sombra-cartao: none;
-  --sombra-flutuante: 0 8px 24px rgba(0, 0, 0, .35);
+  --sombra-flutuante: 0 8px 24px rgba(27, 26, 24, .12), 0 0 0 1px rgba(0, 0, 0, .06);
 
   /* painel */
-  --painel-w: 232px;
+  --painel-w: 240px;
   --transicao: .2s ease;
 }
 
-/* Shorts: mesmo tema (o destaque é o mesmo âmbar) */
-body.tema-shorts { --destaque: var(--ambar); }
+/* Shorts: mesmo tema */
+body.tema-shorts { --destaque: #1b1a18; }
 
 /* ---------- 3. Reset leve ---------- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; }
 body {
-  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.55;
+  font-feature-settings: "cv11"; /* Inter: "a" de um andar, mais leve de ler */
   color: var(--texto);
   background: var(--fundo);
   overflow: hidden;
@@ -98,18 +101,18 @@ body {
 }
 a { color: var(--texto); text-decoration: none; }
 /* link no meio de um texto: sublinhado discreto (menus e botões que são <a> ficam sem) */
-:is(p, .texto-p, .subtitulo) > a:not(.bt):not(.chip) { text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .3); text-underline-offset: 3px; }
+:is(p, .texto-p, .subtitulo) > a:not(.bt):not(.chip) { text-decoration: underline; text-decoration-color: rgba(27, 26, 24, 0.55); text-underline-offset: 3px; }
 button, input, textarea, select { font: inherit; color: inherit; }
 button { background: none; border: 0; cursor: pointer; }
 ul, ol { list-style: none; }
 img, svg { display: block; max-width: 100%; }
 [hidden] { display: none !important; }
-:focus-visible { outline: 2px solid rgba(255, 255, 255, .5); outline-offset: 2px; border-radius: 8px; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; border-radius: 8px; }
 
 /* barras de rolagem finas */
-* { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .14) transparent; }
+* { scrollbar-width: thin; scrollbar-color: rgba(0, 0, 0, 0.105) transparent; }
 ::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .14); border-radius: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.105); border-radius: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
 
 /* ícones em linha */
@@ -138,9 +141,9 @@ img, svg { display: block; max-width: 100%; }
   height: 100%;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: var(--e4) var(--e5) var(--e5);
+  padding: var(--e5) var(--e6) var(--e6);
 }
-.conteudo { max-width: 1400px; margin: 0 auto; min-width: 0; }
+.conteudo { max-width: 1280px; margin: 0 auto; min-width: 0; }
 
 /* topo de cada tela: título + ações */
 .topo-tela {
@@ -190,22 +193,22 @@ body.painel-inteiro .so-compacto { display: none !important; }
   color: var(--texto-2); border: 1px solid transparent;
   transition: background .2s, color .2s, border-color .2s;
 }
-.bt-painel:hover { color: var(--texto); background: rgba(255, 255, 255, .05); border-color: var(--borda); }
+.bt-painel:hover { color: var(--texto); background: rgba(0, 0, 0, 0.038); border-color: var(--borda); }
 
 /* menu principal */
 .menu { display: flex; flex-direction: column; gap: 2px; }
 .menu-item {
   display: flex; align-items: center; gap: 12px;
-  height: 34px; padding: 0 10px;
+  height: 38px; padding: 0 12px;
   border-radius: var(--r-pequeno);
   border: 1px solid transparent;
   color: var(--texto-2); font-weight: 500; font-size: 13.5px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   transition: background .2s, color .2s, border-color .2s;
 }
-.menu-item:hover { color: var(--texto); background: rgba(255, 255, 255, .04); }
-.menu-item.ativo { color: var(--texto); background: rgba(255, 255, 255, .07); }
-.menu-item.ativo .ico { color: var(--texto); }
+.menu-item:hover { color: var(--texto); background: rgba(0, 0, 0, 0.03); }
+.menu-item.ativo { color: var(--acento); background: var(--roxo-ativo); }
+.menu-item.ativo .ico { color: var(--acento); }
 .menu-item .conta { margin-left: auto; font-size: 12px; color: var(--texto-3); }
 
 /* cartão de status da placa */
@@ -248,7 +251,7 @@ body.painel-compacto .painel-secoes { display: none; }
   transform: rotate(-45deg); transition: transform .25s;
 }
 .secao-painel[open] summary::after { transform: rotate(45deg); }
-.secao-painel summary:hover { color: var(--texto-2); background: rgba(255, 255, 255, .03); }
+.secao-painel summary:hover { color: var(--texto-2); background: rgba(0, 0, 0, 0.022); }
 .secao-painel ul { display: flex; flex-direction: column; gap: 2px; padding: 4px 0 var(--e1); }
 .secao-painel li a {
   display: flex; align-items: center; gap: var(--e1);
@@ -256,7 +259,7 @@ body.painel-compacto .painel-secoes { display: none; }
   font-size: 13px; color: var(--texto-2);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.secao-painel li a:hover { color: var(--texto); background: rgba(255, 255, 255, .04); }
+.secao-painel li a:hover { color: var(--texto); background: rgba(0, 0, 0, 0.03); }
 
 /* ---------- 6. Barra superior do Shorts ---------- */
 body.tema-shorts .moldura { flex-direction: column; align-items: stretch; }
@@ -287,8 +290,8 @@ body.tema-shorts .principal { height: auto; flex: 1 1 auto; min-height: 0; paddi
   color: var(--texto-2); font-weight: 500; white-space: nowrap;
   transition: background .2s, color .2s;
 }
-.barra-item:hover { color: var(--texto); background: rgba(255, 255, 255, .04); }
-.barra-item.ativo { color: var(--texto); background: rgba(255, 255, 255, .07); }
+.barra-item:hover { color: var(--texto); background: rgba(0, 0, 0, 0.03); }
+.barra-item.ativo { color: var(--texto); background: rgba(0, 0, 0, 0.053); }
 .barra-dir { flex: none; display: flex; align-items: center; gap: var(--e1); }
 .avatar {
   width: 36px; height: 36px; border-radius: 50%; flex: none;
@@ -300,25 +303,25 @@ body.tema-shorts .principal { height: auto; flex: 1 1 auto; min-height: 0; paddi
 /* ---------- 7. Botões ---------- */
 .bt {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--e1);
-  height: 36px; padding: 0 14px;
+  height: 40px; padding: 0 16px;
   border-radius: var(--r-pequeno); border: 1px solid var(--borda-forte);
-  background: transparent; color: var(--texto);
-  font-size: 13.5px; font-weight: 500; white-space: nowrap;
+  background: var(--superficie); color: var(--texto);
+  font-size: 14px; font-weight: 500; white-space: nowrap;
   transition: background .15s, border-color .15s, color .15s;
 }
-.bt:hover { border-color: rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .05); }
+.bt:hover { border-color: rgba(0, 0, 0, 0.14); background: rgba(0, 0, 0, 0.038); }
 .bt-principal {
   background: var(--destaque); color: var(--destaque-texto);
   border-color: transparent; font-weight: 600;
 }
 .bt-principal:hover { background: var(--destaque); border-color: transparent; filter: brightness(1.08); }
 .bt-fantasma { background: transparent; border-color: transparent; color: var(--texto-2); }
-.bt-fantasma:hover { background: rgba(255, 255, 255, .05); border-color: transparent; color: var(--texto); }
-.bt-pequeno { height: 30px; padding: 0 10px; font-size: 13px; border-radius: var(--r-pequeno); }
-.bt-icone { width: 36px; padding: 0; }
-.bt-icone.bt-pequeno { width: 30px; }
+.bt-fantasma:hover { background: rgba(0, 0, 0, 0.038); border-color: transparent; color: var(--texto); }
+.bt-pequeno { height: 32px; padding: 0 12px; font-size: 13px; border-radius: var(--r-pequeno); }
+.bt-icone { width: 40px; padding: 0; }
+.bt-icone.bt-pequeno { width: 32px; }
 .bt-enviar {
-  width: 36px; height: 36px; border-radius: var(--r-pequeno); flex: none;
+  width: 40px; height: 40px; border-radius: var(--r-pequeno); flex: none;
   display: grid; place-items: center;
   background: var(--destaque); color: var(--destaque-texto);
   transition: filter .15s;
@@ -334,7 +337,7 @@ body.tema-shorts .principal { height: auto; flex: 1 1 auto; min-height: 0; paddi
 .chips::-webkit-scrollbar { display: none; }
 .chip {
   flex: none; display: inline-flex; align-items: center; gap: 6px;
-  height: 30px; padding: 0 10px;
+  height: 32px; padding: 0 12px;
   border-radius: var(--r-pequeno);
   border: 1px solid var(--borda);
   background: transparent; color: var(--texto-2);
@@ -343,7 +346,7 @@ body.tema-shorts .principal { height: auto; flex: 1 1 auto; min-height: 0; paddi
 }
 .chip .ico { width: 16px; height: 16px; }
 .chip:hover { color: var(--texto); border-color: var(--borda-forte); }
-.chip.ativo { color: var(--texto); background: rgba(255, 255, 255, .08); border-color: var(--borda-forte); }
+.chip.ativo { color: var(--acento); background: var(--roxo-ativo); border-color: transparent; }
 
 /* ---------- 9. Seletor de segmentos ---------- */
 .segmentos {
@@ -360,8 +363,9 @@ body.tema-shorts .principal { height: auto; flex: 1 1 auto; min-height: 0; paddi
 .segmentos > *:hover { color: var(--texto); }
 .segmentos > .ativo {
   color: var(--texto);
-  background: var(--superficie-3);
-  border-color: var(--borda);
+  background: var(--superficie);
+  border-color: transparent;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .08);
 }
 
 /* ---------- 10. Abas sublinhadas ---------- */
@@ -377,7 +381,7 @@ body.tema-shorts .principal { height: auto; flex: 1 1 auto; min-height: 0; paddi
   transition: color .2s;
 }
 .aba:hover { color: var(--texto); }
-.aba.ativo { color: var(--texto); }
+.aba.ativo { color: var(--texto); font-weight: 600; }
 .aba.ativo::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
   border-radius: 2px; background: var(--texto);
@@ -388,13 +392,13 @@ body.tema-shorts .principal { height: auto; flex: 1 1 auto; min-height: 0; paddi
   min-width: 0;
   padding: var(--e3);
   border-radius: var(--r-grande);
-  border: 1px solid var(--borda);
+  border: 1px solid transparent;
   background: var(--superficie);
 }
 .cartao-cab { display: flex; align-items: center; justify-content: space-between; gap: var(--e2); margin-bottom: var(--e2); min-width: 0; }
 .cartao.compacto { padding: var(--e2); border-radius: var(--r-medio); }
 .cartao.interativo { transition: border-color .15s, background .15s; cursor: pointer; }
-.cartao.interativo:hover { border-color: var(--borda-forte); background: var(--superficie-2); }
+.cartao.interativo:hover { border-color: var(--borda-forte); }
 
 /* grades flexíveis que não vazam */
 .grade { display: grid; gap: var(--e2); grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); min-width: 0; }
@@ -407,11 +411,11 @@ body.tema-shorts .principal { height: auto; flex: 1 1 auto; min-height: 0; paddi
 /* o nome antigo ficou: os títulos de tela eram em letra cursiva; hoje são texto normal */
 .titulo-cursivo {
   font-family: inherit; font-weight: 600;
-  font-size: 24px; line-height: 1.25; letter-spacing: -.015em;
+  font-size: 26px; line-height: 1.25; letter-spacing: -.02em;
   color: var(--texto);
 }
 .subtitulo { color: var(--texto-2); font-size: 14px; max-width: 60ch; }
-.titulo-secao { font-size: 18px; font-weight: 600; letter-spacing: -.01em; color: var(--texto); }
+.titulo-secao { font-size: 16px; font-weight: 600; letter-spacing: -.01em; color: var(--texto); }
 .rotulo { font-size: 12px; font-weight: 500; color: var(--texto-3); }
 .texto-2 { color: var(--texto-2); }
 .texto-p { font-size: 12px; color: var(--texto-2); }
@@ -425,7 +429,7 @@ body.tema-shorts .principal { height: auto; flex: 1 1 auto; min-height: 0; paddi
   background: var(--superficie);
   transition: border-color .15s;
 }
-.caixa-pedido:focus-within { border-color: rgba(255, 255, 255, .24); }
+.caixa-pedido:focus-within { border-color: rgba(0, 0, 0, 0.14); }
 .caixa-pedido .abas { padding: 0 var(--e3); gap: var(--e3); }
 .caixa-pedido textarea {
   display: block; width: 100%; min-height: 104px; resize: vertical;
@@ -443,13 +447,13 @@ body.tema-shorts .principal { height: auto; flex: 1 1 auto; min-height: 0; paddi
 
 /* campos simples */
 .campo {
-  width: 100%; height: 36px; padding: 0 12px;
+  width: 100%; height: 40px; padding: 0 12px;
   border-radius: var(--r-pequeno); border: 1px solid var(--borda-forte);
-  background: var(--superficie-2); color: var(--texto); outline: 0;
+  background: var(--superficie); color: var(--texto); outline: 0;
   transition: border-color .2s;
 }
 textarea.campo { height: auto; min-height: 96px; padding: 12px; resize: vertical; }
-.campo:focus { border-color: rgba(255, 255, 255, .28); }
+.campo:focus { border-color: rgba(0, 0, 0, 0.14); }
 .campo::placeholder { color: var(--texto-3); }
 
 /* ---------- 14. Listas em linhas ---------- */
@@ -461,7 +465,7 @@ textarea.campo { height: auto; min-height: 96px; padding: 12px; resize: vertical
   border-radius: var(--r-pequeno);
   transition: background .15s;
 }
-.linha:hover { background: rgba(255, 255, 255, .03); }
+.linha:hover { background: rgba(0, 0, 0, 0.022); }
 .linha-texto { flex: 1 1 auto; min-width: 0; }
 .linha-texto > * { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .linha-titulo { font-weight: 600; color: var(--texto); }
@@ -483,21 +487,23 @@ textarea.campo { height: auto; min-height: 96px; padding: 12px; resize: vertical
 .tabela td { border-bottom: 1px solid var(--borda); color: var(--texto-2); }
 .tabela td:first-child { color: var(--texto); font-weight: 500; }
 .tabela tbody tr { transition: background .2s; }
-.tabela tbody tr:hover { background: rgba(255, 255, 255, .03); }
+.tabela tbody tr:hover { background: rgba(0, 0, 0, 0.022); }
 .tabela tbody tr:last-child td { border-bottom: 0; }
 
 /* ---------- 16. Selos ---------- */
+/* selos viraram texto: sem pílula; estado = ponto colorido + texto (menos etiqueta na tela) */
 .selo {
-  display: inline-flex; align-items: center; gap: 4px; flex: none;
-  height: 20px; padding: 0 7px;
-  border-radius: 6px;
-  font-size: 11px; font-weight: 500; white-space: nowrap;
-  color: var(--texto-2); background: rgba(255, 255, 255, .06); border: 0;
+  display: inline-flex; align-items: center; gap: 6px; flex: none;
+  height: auto; padding: 0;
+  font-size: 12px; font-weight: 500; white-space: nowrap;
+  color: var(--texto-3); background: none; border: 0;
 }
-.selo-turbo { color: var(--ambar); background: rgba(232, 163, 61, .12); font-weight: 600; }
-.selo-breve { color: var(--texto-3); background: rgba(255, 255, 255, .04); }
-.selo-ok { color: var(--verde); background: rgba(95, 191, 138, .12); }
-.selo-atraso { color: var(--coral); background: rgba(229, 128, 106, .12); }
+.selo-turbo { color: var(--ambar); font-weight: 600; }
+.selo-breve { color: var(--texto-3); }
+.selo-ok, .selo-atraso { color: var(--texto-2); }
+.selo-ok::before, .selo-atraso::before { content: ""; width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.selo-ok::before { background: var(--verde); }
+.selo-atraso::before { background: var(--coral); }
 
 /* itens "em breve" ficam apagados */
 .em-breve { opacity: .45; filter: saturate(.5); cursor: default; pointer-events: none; }
@@ -506,7 +512,7 @@ textarea.campo { height: auto; min-height: 96px; padding: 12px; resize: vertical
 /* ---------- 17. Barras de progresso ---------- */
 .progresso {
   height: 6px; width: 100%; overflow: hidden;
-  border-radius: var(--r-pilula); background: rgba(255, 255, 255, .06);
+  border-radius: var(--r-pilula); background: rgba(0, 0, 0, 0.045);
 }
 .progresso > span {
   display: block; height: 100%; width: var(--p, 0%);
@@ -537,7 +543,7 @@ textarea.campo { height: auto; min-height: 96px; padding: 12px; resize: vertical
   height: 20px; padding: 0 6px; border-radius: 6px;
   display: inline-flex; align-items: center;
   font-size: 10px; font-weight: 700; letter-spacing: .04em;
-  color: var(--texto); background: rgba(0, 0, 0, .6); border: 0;
+  color: #fff; background: rgba(0, 0, 0, .6); border: 0;
 }
 .mini-169::after { content: "16:9"; }
 .mini-916::after { content: "9:16"; }
@@ -546,7 +552,7 @@ textarea.campo { height: auto; min-height: 96px; padding: 12px; resize: vertical
 /* textos sobre a miniatura */
 .mini-rotulo, .mini-duracao { position: absolute; z-index: 1; bottom: 8px; font-size: 12px; font-weight: 600; }
 .mini-rotulo { left: 10px; right: 64px; color: var(--texto); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 6px rgba(0, 0, 0, .6); }
-.mini-duracao { right: 8px; padding: 1px 6px; border-radius: 6px; background: rgba(0, 0, 0, .65); color: var(--texto); }
+.mini-duracao { right: 8px; padding: 1px 6px; border-radius: 6px; background: rgba(0, 0, 0, .65); color: #fff; }
 .mini-916 .mini-rotulo { right: 10px; }
 
 /* ---------- 19. Estado vazio ---------- */
@@ -569,7 +575,7 @@ textarea.campo { height: auto; min-height: 96px; padding: 12px; resize: vertical
 .janela-fundo {
   position: fixed; inset: 0; z-index: 100;
   display: flex; align-items: center; justify-content: center; padding: var(--e3);
-  background: rgba(0, 0, 0, .6);
+  background: rgba(27, 26, 24, .32);
   animation: aparecer .15s ease;
 }
 .janela {
@@ -577,7 +583,7 @@ textarea.campo { height: auto; min-height: 96px; padding: 12px; resize: vertical
   display: flex; flex-direction: column;
   border-radius: var(--r-grande); border: 1px solid var(--borda-forte);
   background: var(--superficie);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, .5);
+  box-shadow: 0 24px 64px rgba(27, 26, 24, .18);
   animation: subir .18s ease;
 }
 .janela.larga { width: min(840px, 100%); }
@@ -597,15 +603,15 @@ textarea.campo { height: auto; min-height: 96px; padding: 12px; resize: vertical
 .conserte-item { display: grid; grid-template-columns: 96px 1fr; gap: var(--e2); align-items: start; padding: 10px 12px; border-radius: var(--r-medio); border: 1px solid var(--borda); }
 .conserte-item p { font-size: 13px; line-height: 1.45; margin-top: 2px; }
 .conserte-item .msg-acoes { margin-top: 8px; }
-.conserte-estado { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: var(--r-pilula); text-align: center; background: rgba(255, 255, 255, .06); color: var(--texto-2); }
-.conserte-item.ok .conserte-estado { background: rgba(111, 220, 155, .12); color: #9fe8bb; }
-.conserte-item.atencao .conserte-estado { background: rgba(255, 200, 107, .12); color: #ffd98f; }
+.conserte-estado { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: var(--r-pilula); text-align: center; background: rgba(0, 0, 0, 0.045); color: var(--texto-2); }
+.conserte-item.ok .conserte-estado { background: rgba(111, 220, 155, .12); color: #1e7b42; }
+.conserte-item.atencao .conserte-estado { background: rgba(255, 200, 107, .12); color: #8e610b; }
 .conserte-item.problema { border-color: rgba(255, 143, 107, .4); }
-.conserte-item.problema .conserte-estado { background: rgba(255, 143, 107, .14); color: #ffbfa8; }
+.conserte-item.problema .conserte-estado { background: rgba(255, 143, 107, .14); color: #8e2e0b; }
 .conserte-cartao { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: var(--r-medio); border: 1px solid var(--borda-forte); background: var(--superficie-2); font-size: 13px; line-height: 1.45; }
-.conserte-aviso { color: #ffd3cb; }
-.conserte-feito { font-size: 13px; color: #9fe8bb; }
-.conserte-erro { font-size: 13px; color: #ffbfa8; }
+.conserte-aviso { color: #8e1f0b; }
+.conserte-feito { font-size: 13px; color: #1e7b42; }
+.conserte-erro { font-size: 13px; color: #8e2e0b; }
 .conserte-chat .cv-aba { max-height: 60vh; }
 
 @keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }

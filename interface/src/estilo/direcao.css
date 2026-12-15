@@ -32,7 +32,7 @@
   border-radius: 12px; border: 1px solid transparent;
   transition: background .2s, border-color .2s, box-shadow .2s;
 }
-.dv-cena:hover { background: rgba(255, 255, 255, .04); }
+.dv-cena:hover { background: rgba(0, 0, 0, 0.03); }
 .dv-cena.ativo { background: var(--roxo-ativo); border-color: var(--borda-ativa); box-shadow: none; }
 .dv-cena-num {
   flex: none; width: 28px; height: 28px; border-radius: 8px;
@@ -77,9 +77,9 @@
 .dv-nota { margin-top: var(--e1); }
 .dv-adicionar {
   width: 100%; height: 56px; border-radius: var(--r-grande);
-  border: 1px dashed rgba(255, 255, 255, 0.16); background: rgba(16, 16, 16, .35); color: var(--texto-2);
+  border: 1px dashed rgba(0, 0, 0, 0.12); background: var(--superficie-2); color: var(--texto-2);
 }
-.dv-adicionar:hover { color: var(--texto); background: rgba(255, 255, 255, 0.037); }
+.dv-adicionar:hover { color: var(--texto); background: rgba(0, 0, 0, 0.028); }
 .dv-nav { justify-content: space-between; }
 .dv-confirma {
   display: flex; flex-direction: column; gap: var(--e1); padding: 12px var(--e2);
@@ -121,7 +121,7 @@
 .dv-pers-det { border-radius: 12px; background: var(--vidro-escuro); border: 1px solid var(--borda); min-width: 0; }
 .dv-pers-det.aberto { border-color: var(--borda-forte); }
 .dv-pers-cab { display: flex; align-items: center; gap: 12px; width: 100%; min-width: 0; padding: 6px var(--e1); border-radius: 12px; }
-.dv-pers-cab:hover { background: rgba(255, 255, 255, .03); }
+.dv-pers-cab:hover { background: rgba(0, 0, 0, 0.022); }
 .dv-seta { color: var(--texto-3); transition: transform .25s; }
 .dv-pers-det.aberto .dv-seta { transform: rotate(180deg); }
 .dv-pers-corpo { display: flex; flex-direction: column; gap: 12px; padding: 4px 12px 12px; min-width: 0; }
@@ -162,7 +162,7 @@
 .dv-chave input {
   appearance: none; -webkit-appearance: none; flex: none; position: relative; cursor: pointer;
   width: 36px; height: 20px; border-radius: var(--r-pilula);
-  background: rgba(255, 255, 255, .08); border: 1px solid var(--borda);
+  background: rgba(0, 0, 0, 0.06); border: 1px solid var(--borda);
   transition: background .2s, border-color .2s;
 }
 .dv-chave input::after {
@@ -200,14 +200,14 @@
 .dv-ordem {
   position: absolute; top: 10px; left: 10px; width: 20px; height: 20px; border-radius: 50%;
   display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 700;
-  color: #202020; background: var(--lilas);
+  color: #827e73; background: var(--lilas);
 }
 
 /* avatar */
 .dv-avatar-linha { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.dv-avatar-vazio { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--lilas); border: 1px dashed var(--borda-ativa); background: rgba(255, 255, 255, 0.03); }
+.dv-avatar-vazio { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--lilas); border: 1px dashed var(--borda-ativa); background: rgba(0, 0, 0, 0.022); }
 .dv-av-previa { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; border: 1px solid var(--borda); background: var(--superficie-3); }
-.dv-av-caixa { position: absolute; aspect-ratio: 16 / 9; display: grid; place-items: center; font-size: 11px; border: 2px solid var(--texto); background: rgba(0, 0, 0, .5); border-radius: 4px; }
+.dv-av-caixa { position: absolute; aspect-ratio: 16 / 9; display: grid; place-items: center; font-size: 11px; border: 2px solid var(--texto); background: rgba(0, 0, 0, .5); border-radius: 4px; color: #fff; }
 
 /* janelas */
 .dv-janela { display: flex; flex-direction: column; gap: 12px; min-width: 0; }

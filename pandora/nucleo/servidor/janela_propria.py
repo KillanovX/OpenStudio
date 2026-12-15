@@ -33,12 +33,12 @@ BARRA_JS = r"""
     #pandora-janela-zona{position:fixed;top:0;left:0;right:0;height:7px;z-index:2147483646}
     #pandora-janela-barra{position:fixed;top:0;left:0;right:0;height:36px;z-index:2147483647;display:flex;justify-content:flex-end;
       align-items:center;gap:4px;padding:0 12px;transform:translateY(-100%);transition:transform .16s ease;cursor:grab;
-      background:linear-gradient(rgba(24,14,42,.96),rgba(24,14,42,.78));border-bottom:1px solid rgba(240,185,85,.22);
+      background:rgba(255,255,255,.97);border-bottom:1px solid rgba(0,0,0,.08);
       -webkit-user-select:none;user-select:none}
     #pandora-janela-barra.aberta{transform:none}
-    #pandora-janela-barra button{all:unset;width:34px;height:26px;border-radius:8px;display:grid;place-items:center;cursor:pointer;color:#d9cdf0}
-    #pandora-janela-barra button:hover{background:rgba(139,92,246,.35);color:#fff}
-    #pandora-janela-barra button:focus-visible{outline:2px solid #f0b955}
+    #pandora-janela-barra button{all:unset;width:34px;height:26px;border-radius:8px;display:grid;place-items:center;cursor:pointer;color:#55534e}
+    #pandora-janela-barra button:hover{background:rgba(0,0,0,.06);color:#1b1a18}
+    #pandora-janela-barra button:focus-visible{outline:2px solid #8a5300}
     #pandora-janela-barra button.fechar:hover{background:#c0392b;color:#fff}
     #pandora-janela-barra svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
   `;
@@ -208,7 +208,7 @@ def abrir(url: str) -> bool:
         import webview
         webview.settings["ALLOW_DOWNLOADS"] = True  # baixar a narração e a legenda: sem isto o clique não fazia nada
         _janela = webview.create_window(TITULO, url, width=1500, height=1080, min_size=(960, 620), frameless=True, easy_drag=False,
-                                        background_color="#150d24", text_select=True)
+                                        background_color="#f6f5f1", text_select=True)
         _janela.expose(minimizar, maximizar, fechar, arrastar)
         _janela.events.loaded += lambda: _janela.evaluate_js(BARRA_JS)
         _janela.events.closing += _ao_fechar

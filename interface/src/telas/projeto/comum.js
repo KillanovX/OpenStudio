@@ -43,9 +43,9 @@ export const etapaOk = (p, n) => (p.etapas || []).some(x => x.nome === n && x.st
 export const roteiroLiberado = p => !!(p.roteiro && p.roteiro.texto) && (!!(p.aprovacoes || {}).roteiro || (p.entrada || {}).revisao === "direto"
   || !!(p.entrada || {}).audio_importado || etapaOk(p, "voz"));
 
-export const MAT = [["video_real", "Vídeo real", "banco de vídeos da internet", "#6fcf97"], ["imagem_real", "Imagem real", "fotos de banco e de arquivo", "#4fa77a"],
-  ["video_gerado", "Vídeo gerado", "vídeo feito por IA", "#9563d1"], ["imagem_gerada", "Imagem gerada", "imagem feita por IA", "#b893ea"],
-  ["motion_inteiro", "Motion inteiro", "a cena inteira é motion", "#e6a43c"]];
+export const MAT = [["video_real", "Vídeo real", "banco de vídeos da internet", "#2f8a5b"], ["imagem_real", "Imagem real", "fotos de banco e de arquivo", "#1f6a45"],
+  ["video_gerado", "Vídeo gerado", "vídeo feito por IA", "#6b4fa8"], ["imagem_gerada", "Imagem gerada", "imagem feita por IA", "#8e74c4"],
+  ["motion_inteiro", "Motion inteiro", "a cena inteira é motion", "#b9761a"]];
 // as 8 famílias de estrutura do PANDORA, na mesma ordem do servidor (o índice é o que vai em "molde")
 export const MOLDES = ["investigação com revelações progressivas", "linha do tempo do começo ao fim", "contagem regressiva de itens",
   "ensaio com tese, objeções e conclusão", "história de um personagem com virada", "pergunta central respondida no fim",

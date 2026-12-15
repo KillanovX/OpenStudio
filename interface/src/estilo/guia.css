@@ -24,8 +24,8 @@
 .gu-busca-info { min-width: 0; min-height: 18px; font-size: 12px; color: var(--lilas); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gu-guia kbd {
   display: inline-flex; align-items: center; height: 22px; padding: 0 6px; flex: none;
-  border-radius: 6px; border: 1px solid var(--borda-forte); background: rgba(255, 255, 255, .05);
-  font: 600 11px/1 "Plus Jakarta Sans", sans-serif; color: var(--texto-2);
+  border-radius: 6px; border: 1px solid var(--borda-forte); background: rgba(0, 0, 0, 0.038);
+  font: 600 11px/1 "Inter", sans-serif; color: var(--texto-2);
 }
 
 /* faixa "O que esta tela faz" (a caixa de fora anima a altura) */
@@ -33,7 +33,7 @@
 .gu-faixa {
   display: flex; align-items: flex-start; gap: 12px; min-width: 0; margin-bottom: var(--e3);
   padding: 12px var(--e1) 12px var(--e2); border-radius: var(--r-medio);
-  border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(0, 0, 0, 0.105); background: rgba(0, 0, 0, 0.026);
 }
 .gu-faixa > .ico { color: var(--lilas); margin-top: 6px; }
 .gu-faixa p { flex: 1 1 auto; min-width: 0; padding-top: 4px; font-size: 13px; color: var(--texto-2); }
@@ -93,10 +93,10 @@
 .gu-funcao {
   min-width: 0; display: flex; flex-direction: column; gap: 2px;
   padding: 12px; border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.07); background: rgba(16, 16, 16, .35);
+  border: 1px solid rgba(0, 0, 0, 0.053); background: var(--superficie-2);
   transition: border-color .2s, transform .2s, background-color .2s;
 }
-.gu-funcao:hover { border-color: var(--borda-ativa); background: rgba(35, 35, 35, .45); transform: translateY(-1px); }
+.gu-funcao:hover { border-color: var(--borda-ativa); background: var(--superficie-3); transform: translateY(-1px); }
 .gu-funcao b { font-size: 13px; font-weight: 600; color: var(--texto); overflow-wrap: anywhere; }
 .gu-funcao small { font-size: 12px; line-height: 1.45; color: var(--texto-2); overflow-wrap: anywhere; }
 .gu-funcao .selo { align-self: flex-start; margin-top: 4px; }
@@ -107,7 +107,7 @@
 .gu-nota {
   display: flex; gap: 12px; align-items: flex-start; min-width: 0; margin: var(--e2) 0;
   padding: var(--e2); border-radius: var(--r-medio);
-  border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(0, 0, 0, 0.105); background: rgba(0, 0, 0, 0.026);
 }
 .gu-nota > .ico { color: var(--lilas); margin-top: 1px; }
 .gu-nota div { min-width: 0; color: var(--texto-2); font-size: 13px; }
@@ -126,11 +126,11 @@
 .gu-figs-916 { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 144px)); gap: var(--e2); }
 .gu-figura .mini-169.gu-grande { max-width: 760px; }
 .gu-esboco { position: absolute; z-index: 1; inset: 18% 16% 26%; display: flex; flex-direction: column; gap: 8px; }
-.gu-esboco span { display: block; border-radius: 6px; background: rgba(255, 255, 255, .10); border: 1px solid rgba(255, 255, 255, .10); }
+.gu-esboco span { display: block; border-radius: 6px; background: rgba(0, 0, 0, 0.075); border: 1px solid rgba(0, 0, 0, 0.075); }
 .gu-esboco .gu-e-titulo { width: 44%; height: 14px; align-self: center; background: rgba(255, 202, 133, .35); }
 .gu-esboco .gu-e-caixa { flex: 1; border-radius: 10px; }
 .gu-esboco .gu-e-chips { display: flex; gap: 6px; background: none; border: 0; }
-.gu-esboco .gu-e-chips i { width: 16%; height: 10px; border-radius: 99px; background: rgba(255, 255, 255, .12); }
+.gu-esboco .gu-e-chips i { width: 16%; height: 10px; border-radius: 99px; background: rgba(0, 0, 0, 0.09); }
 .gu-esboco .gu-e-linha { height: 6px; }
 .gu-onda { position: absolute; z-index: 1; inset: 28% 10% 30%; display: flex; align-items: center; gap: 4px; }
 .gu-onda i { flex: 1; height: var(--h); border-radius: 3px; background: var(--superficie-3); opacity: .8; }
@@ -167,7 +167,7 @@
 .gu-largo { width: 100%; margin-top: var(--e2); }
 .gu-dica { margin-top: var(--e1); }
 .gu-atalho { display: flex; align-items: center; justify-content: space-between; gap: var(--e1); min-width: 0; padding: var(--e1) 0; font-size: 13px; color: var(--texto-2); }
-.gu-atalho + .gu-atalho { border-top: 1px solid rgba(255, 255, 255, 0.05); }
+.gu-atalho + .gu-atalho { border-top: 1px solid rgba(0, 0, 0, 0.038); }
 .gu-atalho span:first-child { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gu-atalho span:last-child { display: flex; gap: 4px; flex: none; }
 .gu-duvida p { color: var(--texto-2); font-size: 13px; margin-bottom: var(--e2); }
@@ -178,8 +178,8 @@
 .gu-procurar { display: flex; flex-direction: column; gap: var(--e2); }
 .gu-procurar kbd {
   display: inline-flex; align-items: center; height: 22px; padding: 0 6px; flex: none;
-  border-radius: 6px; border: 1px solid var(--borda-forte); background: rgba(255, 255, 255, .05);
-  font: 600 11px/1 "Plus Jakarta Sans", sans-serif; color: var(--texto-2);
+  border-radius: 6px; border: 1px solid var(--borda-forte); background: rgba(0, 0, 0, 0.038);
+  font: 600 11px/1 "Inter", sans-serif; color: var(--texto-2);
 }
 .gu-p-grupo .rotulo { display: block; margin-bottom: 4px; padding: 0 var(--e2); }
 .gu-p-item { width: 100%; text-align: left; cursor: pointer; }

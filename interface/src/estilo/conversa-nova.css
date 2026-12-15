@@ -14,7 +14,7 @@
 }
 .conversa-escolha select:hover { color: var(--texto); }
 .conversa-escolha select:disabled { cursor: not-allowed; opacity: .6; }
-.conversa-escolha option { background: #1b1b1b; color: var(--texto); }
+.conversa-escolha option { background: #faf9f7; color: var(--texto); }
 
 /* avisos, estado vazio e confirmação em dois toques */
 .cv-alerta {
@@ -34,7 +34,7 @@
 .cv-anexo {
   display: flex; align-items: center; gap: var(--e1); min-width: 0; overflow: hidden;
   margin: var(--e1) var(--e1) 0; padding: 4px 4px 4px 10px;
-  border-radius: var(--r-pequeno); border: 1px solid var(--borda); background: rgba(255, 255, 255, .03);
+  border-radius: var(--r-pequeno); border: 1px solid var(--borda); background: rgba(0, 0, 0, 0.022);
   font-size: 13px; color: var(--texto);
 }
 .cv-anexo-nome { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
